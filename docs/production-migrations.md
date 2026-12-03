@@ -1,9 +1,9 @@
 # Production Database Migrations
 
-Deployment never touches the database schema. The CI/CD workflow deploys
-every successful push to `main` automatically, and it does **not** run
-migrations. A migration is therefore applied by hand, **before** the
-commit that needs it reaches `main`.
+Deployment never touches the database schema. Every successful push to
+`main` deploys automatically, and it does **not** run migrations. A
+migration is therefore applied to production by hand, **before** the change
+that needs it is committed.
 
 ## Rules
 
@@ -26,122 +26,76 @@ commit that needs it reaches `main`.
 
 ## Procedure
 
-Replace `<sha>` with the pull request's head commit. Run the VPS commands as
-`sysadmin` on `2.24.58.228`, not as `deploy` (that key can
-only run the deploy script).
+Run the VPS commands as `sysadmin`, not as `deploy` (that key can only run
+the deploy script). `myvps` below is an SSH alias for `sysadmin@2.24.58.228`.
 
-### 1. Prove it in CI
+### 1. Test the migration
 
-Open a pull request that contains the migration (`npm run db:generate`).
-CI applies every migration to an empty database and runs the full test
-suite. Do not continue unless the run is green.
+Apply it to the test database and run the tests that use it. CI has not
+seen the migration at this point, so do not skip this: once production has
+it, the file can no longer be edited (rule 2).
 
-### 2. Fetch that run's release artifact (on your computer)
-
-Pull-request runs upload the same `release` artifact as `main`. It holds
-`scripts/migrate.mjs`, the `drizzle/` folder and production `node_modules`.
+### 2. Copy it to the VPS (from the repository root)
 
 ```bash
-gh run list --branch <pr-branch> --limit 1
-gh run download <run-id> --name release --dir migrate-<sha>
-cd migrate-<sha> && sha256sum -c release.sha256
-scp release.tar.gz release.sha256 sysadmin@2.24.58.228:/tmp/
+tar czf ../migrate.tar.gz drizzle -C deploy migrate-production.sh
+scp ../migrate.tar.gz myvps:/tmp/
 ```
 
-### 3. Unpack it on the VPS
+### 3. Apply it
+
+Name the migrations you expect to be pending, separated by commas:
 
 ```bash
-cd /tmp && sha256sum -c release.sha256
-sudo install -d -m 755 /srv/myapp/migrate
-sudo /usr/local/bin/myapp-safe-extract release /tmp/release.tar.gz /srv/myapp/migrate/<sha>
+ssh -t myvps "rm -rf ~/migrate && mkdir ~/migrate && tar xzf /tmp/migrate.tar.gz -C ~/migrate && bash ~/migrate/migrate-production.sh 0058_resources"
 ```
 
-### 4. See what will run
+`deploy/migrate-production.sh` uses the migration runner of the live
+release. It:
 
-The command reads `DATABASE_URL` from the production environment file, the
-same way the services do, and prints only migration names.
+1. stops without changing the database unless exactly those migrations are
+   pending;
+2. takes a `pg_dump` into `/var/backups/myapp/` and checks that it is
+   readable. While it runs, its command line (including the connection
+   string) is visible to other local users in `ps`;
+3. applies the migrations in one transaction, while the site keeps running;
+4. checks that nothing is pending and that the site is healthy.
 
-```bash
-sudo systemd-run --wait --pipe --collect --quiet \
-  --uid=nextjs --gid=nextjs \
-  -p EnvironmentFile=/srv/myapp/env/app.env \
-  -p WorkingDirectory=/srv/myapp/migrate/<sha> \
-  /usr/bin/node --input-type=module -e '
-    import fs from "node:fs"; import pg from "pg";
-    const entries = JSON.parse(fs.readFileSync("drizzle/meta/_journal.json", "utf8")).entries;
-    const client = new pg.Client({ connectionString: process.env.DATABASE_URL });
-    await client.connect();
-    const { rows } = await client
-      .query("select max(created_at) as last from drizzle.__drizzle_migrations")
-      .catch(() => ({ rows: [{ last: 0 }] }));
-    const last = Number(rows[0].last ?? 0);
-    console.log("pending:", entries.filter((e) => e.when > last).map((e) => e.tag).join(", ") || "none");
-    await client.end();'
-```
-
-### 5. Back up
-
-Production runs on PostgreSQL 18 on the VPS (moved from Neon on
-2026-11-24; see `deploy/README.md`). There are no instant Neon branches any
-more: take a `pg_dump` right before migrating, check it with
-`pg_restore --list`, and keep it until the release is confirmed. The client
-must be at least the server's major version (`pg_dump --version`).
-
-```bash
-sudo install -d -m 700 /var/backups/myapp
-sudo systemd-run --wait --collect --quiet \
-  --uid=nextjs --gid=nextjs \
-  -p EnvironmentFile=/srv/myapp/env/app.env \
-  -p UMask=0077 \
-  -p StandardOutput=file:/var/backups/myapp/pre-<sha>.dump \
-  /bin/sh -c 'exec pg_dump --format=custom --no-owner "$$DATABASE_URL"'
-sudo pg_restore --list /var/backups/myapp/pre-<sha>.dump | head
-```
-
-`$$` stops systemd from expanding the variable itself; the shell expands
-it. While `pg_dump` runs, its command line (including the connection
-string) is visible to other local users in `ps`.
-
-### 6. Apply
-
-```bash
-sudo systemd-run --wait --pipe --collect --quiet \
-  --uid=nextjs --gid=nextjs \
-  -p EnvironmentFile=/srv/myapp/env/app.env \
-  -p WorkingDirectory=/srv/myapp/migrate/<sha> \
-  /usr/bin/node scripts/migrate.mjs
-```
-
-Expect `Running migrations against <host>/<database> ...` and then
-`Migrations complete.` Run step 4 again: it must print `pending: none`.
-The running release keeps serving throughout (rule 1).
+**Continue only when the last line is `DONE: migration applied, backup
+kept.`** Merging without it deploys code whose tables do not exist yet.
 
 If the application's database role cannot change the schema, put a
 migration-only `DATABASE_URL` in a separate root-owned, mode-600 file and
-pass that file to `EnvironmentFile=` in steps 4 to 6 instead.
+set `ENVFILE` in the script to that file.
 
-### 7. Deploy
+### 4. Commit, open the pull request and merge
 
-Merge the pull request. CI runs again on `main` and deploys automatically.
-Then check on the VPS:
+CI applies every migration to an empty database and runs the full test
+suite. If it finds a problem in the migration, add a new migration and
+repeat steps 1 to 3 for it. Merge when CI is green; `main` then deploys
+automatically.
+
+### 5. Check the live site
+
+Open the page that uses the new schema. `/api/health` only shows that the
+database answers, not that a new table exists.
+
+### 6. Clean up
 
 ```bash
-curl -s http://127.0.0.1:3000/api/health; echo
+ssh myvps "rm -rf ~/migrate /tmp/migrate.tar.gz"
 ```
 
-### 8. Clean up
-
-```bash
-sudo rm -rf /srv/myapp/migrate/<sha> /tmp/release.tar.gz /tmp/release.sha256
-```
-
-Keep the backup for as long as your retention policy says.
+Keep the backup until the release is confirmed, and for as long as your
+retention policy says.
 
 ## When something fails
 
 - **The migration fails:** its transaction is rolled back, so nothing was
-  applied. Fix it in the pull request and start again from step 1. Do not
-  merge.
+  applied. Fix the file and start again from step 1. Do not commit or merge.
+- **The code was deployed before its migration:** pages that use the new
+  schema fail until it is applied. Run steps 2 and 3; no new deploy is
+  needed.
 - **The deploy fails after a successful migration:** the deploy script
   restores the previous release, which still works on the expanded schema
   (rule 1). Fix forward with a new commit.

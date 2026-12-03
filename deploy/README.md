@@ -12,6 +12,7 @@ Server-side half of the deployment. The GitHub side is the `deploy` job in
 | `myapp-umask.conf` | `/etc/systemd/system/myapp.service.d/umask.conf` | `UMask=0002` for the existing web service, so old releases stay deletable |
 | (created in install step 6) | `/etc/systemd/system/myapp.service.d/envfile.conf` | Makes `/srv/myapp/env/app.env` **required** for `myapp.service` (no `-` prefix) |
 | `myapp-deploy.sudoers` | `/etc/sudoers.d/myapp-deploy` (root, 440) | `deploy` may restart exactly `myapp.service` and `myapp-worker.service` |
+| `migrate-production.sh` | copied for each migration, not installed | Checks what is pending, backs up, migrates and verifies (`docs/production-migrations.md`) |
 | `nginx-myapp.conf` | reference for `/etc/nginx/sites-available/myapp` | What the app needs from its single reverse proxy (compare, don't overwrite blindly) |
 | `tests/` | not installed | `bash deploy/tests/run-deploy-tests.sh`, `bash deploy/tests/test-workflow-env.sh`, `python3 -I deploy/tests/test_safe_extract.py deploy/myapp-safe-extract` |
 
@@ -55,7 +56,7 @@ fresh copy back.
 
 Neon used to make its own backups; this server does not. Nightly
 `pg_dump` backups with an off-server copy must be in place
-(`docs/production-migrations.md` step 5 shows the dump command).
+(`deploy/migrate-production.sh` shows the dump command).
 
 `APP_ENV` always replaces `app.env` on deploy. Change `DATABASE_URL` in the
 secret first, never only on the server, or the next deploy switches the app
