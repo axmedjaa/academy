@@ -2,6 +2,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getAuthContext } from "@/lib/auth/auth-context";
 import { listBatches } from "@/lib/academies/batches";
+import { getBatchReport } from "@/lib/academies/batch-report";
 import {
   listBatchEnrollments,
   listBatchTrainerAssignments,
@@ -21,11 +22,11 @@ import { canManageFeePeriodPayments } from "@/lib/academies/fee-periods";
 import { getEnrollmentFeeSchedule } from "@/lib/academies/fee-periods";
 import { listAcademyTimetable } from "@/lib/academies/timetables";
 import { DAYS_OF_WEEK, DAY_LABELS, formatTimetableTime } from "@/lib/academies/timetable-constants";
-import { formatMoney } from "@/lib/ui/money";
+import { formatMoney, formatMoneyHeadline } from "@/lib/ui/money";
 import { describePaymentPlan } from "@/lib/ui/payment-plan";
 import { BackLink, Badge, PAGE_WRAP, PageHeader, PageMessage, trHover } from "@/app/academy/_shell/ui";
 import { Icon } from "@/app/academy/_shell/icons";
-import { BlockTitle, DataTable, KvCard, NoteBlock, rtTd, rtTh } from "@/app/academy/_shell/page-blocks";
+import { BlockTitle, DataTable, KvCard, NoteBlock, StatRow, rtTd, rtTh } from "@/app/academy/_shell/page-blocks";
 import {
   BatchHeaderActions,
   EmptyCard,
@@ -41,7 +42,8 @@ import { BATCH_ENROLLMENT_MESSAGE, BATCH_STATUS_LABEL, BATCH_STATUS_TONE, accept
  * status badge in the header and an enrollment availability notice (only
  * Planned and Active take new students — the server's own rule, shown here); the batch's own name (never
  * derived from its courses) with branch, status and course count; Enroll a student / Assign trainer /
- * Edit batch; the Batch key-value card (name, code, type, program, branch,
+ * Edit batch; the Report cards (students, fees collected, exam pass rate —
+ * fees and results only for roles that may see them); the Batch key-value card (name, code, type, program, branch,
  * status — a batch has no overall dates); the
  * courses in this batch, each with its own start and end date (set in Edit
  * batch; "Not set" when missing) and how many students take it; classes by course; trainers; and enrolled
@@ -82,6 +84,7 @@ export default async function BatchDetailPage({ params }: { params: Promise<{ ba
     overviewResult,
     programBatchesResult,
     access,
+    reportResult,
   ] = await Promise.all([
     listBatchTrainerAssignments(context, batchId),
     listBatchEnrollments(context, batchId),
@@ -95,6 +98,7 @@ export default async function BatchDetailPage({ params }: { params: Promise<{ ba
     getStudentsOverview(context, { branchId: batch.branchId }),
     batch.programId ? listProgramBatchOptions(context) : Promise.resolve({ ok: true as const, batches: [] }),
     checkAcademyAccessForContext(context),
+    getBatchReport(context, batchId),
   ]);
 
   const courses = coursesResult.ok ? coursesResult.courses : [];
@@ -197,6 +201,36 @@ export default async function BatchDetailPage({ params }: { params: Promise<{ ba
     (a, b) => a.entry.courseName.localeCompare(b.entry.courseName) || a.entry.startTime.localeCompare(b.entry.startTime),
   );
 
+  const report = reportResult.ok ? reportResult.report : null;
+  const reportCards: Parameters<typeof StatRow>[0]["items"] = [];
+  if (report) {
+    const { active, completed, withdrawn } = report.students;
+    reportCards.push({
+      label: "Students",
+      value: active,
+      hint: ["studying now", completed > 0 ? `${completed} completed` : null, `${withdrawn} withdrawn`].filter(Boolean).join(" · "),
+      icon: "group",
+    });
+    if (report.fees) {
+      const { collected, overdue } = report.fees;
+      reportCards.push({
+        label: "Fees collected",
+        value: collected.map((t) => formatMoneyHeadline(t.amountCents, t.currency)).join(" + ") || "None yet",
+        hint: overdue.length > 0 ? `${overdue.map((t) => formatMoney(t.amountCents, t.currency)).join(" + ")} overdue` : "Nothing overdue",
+        icon: "payments",
+      });
+    }
+    if (report.results) {
+      const { published, passed } = report.results;
+      reportCards.push({
+        label: "Exam pass rate",
+        value: published > 0 ? `${Math.round((passed / published) * 100)}%` : "None yet",
+        hint: published > 0 ? `${passed} of ${published} published results passed` : "No published results",
+        icon: "fact_check",
+      });
+    }
+  }
+
   const branchOptions = branches.map((b) => ({ id: b.id, name: b.name, status: b.status }));
   const courseOptions = courses.map((c) => ({
     id: c.id,
@@ -252,6 +286,13 @@ export default async function BatchDetailPage({ params }: { params: Promise<{ ba
           {BATCH_ENROLLMENT_MESSAGE[batch.status]}
         </span>
       </div>
+
+      {reportCards.length > 0 && (
+        <>
+          <BlockTitle>Report</BlockTitle>
+          <StatRow items={reportCards} />
+        </>
+      )}
 
       <KvCard
         title="Batch"

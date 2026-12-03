@@ -25,6 +25,7 @@ import type { AcademyRole } from "@/lib/auth/roles";
 import type { AuthContext } from "@/lib/auth/auth-context";
 import * as academicReportsModule from "./academic-reports";
 import { getAcademicReports } from "./academic-reports";
+import { getBatchReport } from "./batch-report";
 import { courseOfBatch } from "@/lib/academies/test-batch-course";
 import { legacyAllBranchAccess } from "@/lib/testing/legacy-all-branch-access";
 
@@ -323,6 +324,10 @@ describe("getAcademicReports — aggregation correctness", () => {
     expect(result.report.resultsPassedCount).toBe(2);
     expect(result.report.byExam).toHaveLength(1);
     expect(result.report.byExam[0]).toMatchObject({ examId, enteredCount: 4, publishedCount: 3, passedCount: 2, averageMarks: 60 });
+
+    // The batch page's Report card shows the same figures.
+    const batchReport = await getBatchReport(context, batchId);
+    expect(batchReport.ok && batchReport.report.results).toEqual({ published: 3, passed: 2 });
   });
 
   it("dateFrom/dateTo narrow published results by publishedAt, inclusive", async () => {
