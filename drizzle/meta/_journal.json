@@ -407,6 +407,13 @@
       "when": 1795000000000,
       "tag": "0057_scholarships_enrollment_note",
       "breakpoints": true
+    },
+    {
+      "idx": 58,
+      "version": "7",
+      "when": 1795100000000,
+      "tag": "0058_resources",
+      "breakpoints": true
     }
   ]
 }

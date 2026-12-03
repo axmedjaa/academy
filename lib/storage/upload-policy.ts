@@ -51,19 +51,25 @@
  *   framing ("SVG, only if a safe sanitization strategy is implemented;
  *   otherwise reject it and explain why"), the reasoned answer is reject.
  *
- * Document formats (PDF/DOC/DOCX/XLS/XLSX/CSV/TXT) are deliberately NOT
- * defined as a policy here: every current upload field in this app
- * (logo, book cover, student photo, course image) is a raster-image
- * concept — none of them is a "report" or "educational document" field,
- * and no such field exists anywhere in Afoogy today. Wiring document
- * formats onto any of these four would be exactly the "enable every
- * format indiscriminately for every upload field" this task says not to
- * do; inventing a brand-new document-upload feature with no requested
- * field to attach it to is equally out of scope. If/when a real
- * document-upload field is built, it gets its own narrower policy here,
- * following this same shape — not document support bolted onto a logo
- * field.
+ * Documents: the Resources page is the one document field, and it takes
+ * PDF only (`PDF_POLICY` below). Other document formats (DOC/DOCX/XLS/
+ * XLSX/CSV/TXT) are not accepted anywhere, and PDF is not accepted by the
+ * four image fields.
  */
+
+/** What `verifyUploadedObject` needs to know about an upload field. */
+export interface UploadPolicy {
+  readonly contentTypes: readonly string[];
+  readonly maxSizeBytes: number;
+}
+
+export const PDF_CONTENT_TYPE = "application/pdf";
+
+export const PDF_POLICY = {
+  contentTypes: [PDF_CONTENT_TYPE],
+  maxSizeBytes: 20 * 1024 * 1024,
+  acceptAttribute: "application/pdf,.pdf",
+} as const satisfies UploadPolicy & { acceptAttribute: string };
 
 export const RASTER_IMAGE_CONTENT_TYPES = ["image/jpeg", "image/png", "image/webp", "image/avif"] as const;
 export type RasterImageContentType = (typeof RASTER_IMAGE_CONTENT_TYPES)[number];

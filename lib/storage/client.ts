@@ -38,9 +38,7 @@ const DOWNLOAD_URL_EXPIRES_SECONDS = 15 * 60;
 // Security/format-coverage pass — "image/avif" added alongside the three
 // raster types already here (see lib/storage/upload-policy.ts's own
 // comment for why AVIF, and why not GIF/SVG, for this app's upload
-// fields). "application/pdf" stays listed for forward-compatibility —
-// no current upload field uses it (see upload-policy.ts), but nothing
-// here assumes otherwise.
+// fields). "application/pdf" is used by the Resources page only.
 export type StorageContentType = "image/jpeg" | "image/png" | "image/webp" | "image/avif" | "application/pdf";
 
 interface R2Config {
@@ -132,6 +130,17 @@ export async function getUploadUrl(input: GetUploadUrlInput): Promise<GetUploadU
 export interface GetDownloadUrlInput {
   key: string;
   expiresInSeconds?: number;
+  /** Serve the object as a file with this name instead of the storage key.
+   * "attachment" saves it; "inline" lets the browser show it. */
+  file?: { name: string; disposition: "attachment" | "inline" };
+}
+
+/** RFC 6266: a plain ASCII fallback plus the exact UTF-8 name, so Arabic
+ * and Somali names survive and no character can break out of the header. */
+export function contentDisposition({ name, disposition }: { name: string; disposition: "attachment" | "inline" }): string {
+  const fallback = name.replace(/[^\x20-\x7e]|["\\%]/g, "_");
+  const encoded = encodeURIComponent(name.toWellFormed()).replace(/['()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`);
+  return `${disposition}; filename="${fallback}"; filename*=UTF-8''${encoded}`;
 }
 
 export type GetDownloadUrlResult = { ok: true; downloadUrl: string } | { ok: false; error: string };
@@ -145,7 +154,11 @@ export async function getDownloadUrl(input: GetDownloadUrlInput): Promise<GetDow
 
   try {
     const client = getClient(config);
-    const command = new GetObjectCommand({ Bucket: config.bucketName, Key: input.key });
+    const command = new GetObjectCommand({
+      Bucket: config.bucketName,
+      Key: input.key,
+      ...(input.file ? { ResponseContentDisposition: contentDisposition(input.file) } : {}),
+    });
     const downloadUrl = await getSignedUrl(client, command, {
       expiresIn: input.expiresInSeconds ?? DOWNLOAD_URL_EXPIRES_SECONDS,
     });

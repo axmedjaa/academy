@@ -12,7 +12,8 @@
  *
  * Browser uploads go straight to Cloudflare R2 with a presigned PUT, and
  * images are read from presigned R2 URLs, so the R2 S3 endpoint is allowed
- * for `connect-src` and `img-src`.
+ * for `connect-src` and `img-src`, and for `frame-src` so the Resources
+ * page can show a PDF in its View dialog.
  *
  * HTTPS-only policies (`upgrade-insecure-requests`, HSTS) are sent only when
  * the deployment says it is served over HTTPS (`isHttps`), never inferred
@@ -49,6 +50,7 @@ export function contentSecurityPolicy({ isDev, isHttps }: SecurityHeaderOptions)
     `img-src 'self' blob: data: ${R2_ORIGIN}`,
     "font-src 'self' data:",
     `connect-src 'self' ${R2_ORIGIN}${isDev ? " ws: wss:" : ""}`,
+    `frame-src 'self' ${R2_ORIGIN}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

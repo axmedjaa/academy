@@ -1403,6 +1403,43 @@ export const programs = pgTable(
   ],
 );
 
+// Migration 0058. PDF documents for students, parents and staff
+// (lib/academies/resources.ts). The file is in private object storage under
+// `fileKey`. A null `programId` is a "General" document; a null
+// `pageCount` means the browser could not read it from the PDF.
+export const resources = pgTable(
+  "resources",
+  {
+    id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+    academyId: uuid("academy_id")
+      .notNull()
+      .references(() => academies.id),
+    programId: uuid("program_id").references(() => programs.id, { onDelete: "set null" }),
+    name: text("name").notNull(),
+    visibility: text("visibility").$type<"public" | "staff">().notNull(),
+    /** Set exactly when `visibility` is "staff". */
+    staffAudience: text("staff_audience").$type<"all" | "trainers" | "managers">(),
+    fileKey: text("file_key").notNull(),
+    fileSizeBytes: integer("file_size_bytes").notNull(),
+    pageCount: integer("page_count"),
+    createdBy: uuid("created_by")
+      .notNull()
+      .references(() => users.id),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("resources_file_key_unique").on(table.fileKey),
+    index("resources_academy_created_idx").on(table.academyId, table.createdAt),
+    index("resources_program_id_idx").on(table.programId),
+    check(
+      "resources_visibility_valid",
+      sql`(${table.visibility} = 'public' AND ${table.staffAudience} IS NULL) OR (${table.visibility} = 'staff' AND ${table.staffAudience} IS NOT NULL AND ${table.staffAudience} IN ('all', 'trainers', 'managers'))`,
+    ),
+    check("resources_file_size_positive", sql`${table.fileSizeBytes} > 0`),
+    check("resources_page_count_positive", sql`${table.pageCount} IS NULL OR ${table.pageCount} > 0`),
+  ],
+);
+
 // Phase 3, Item 43. PLAN.md's exact column list (Phase 3 §2): "id,
 // academy_id FK NOT NULL, program_id FK programs NOT NULL, name text NOT
 // NULL, code text nullable, description text nullable, duration_weeks

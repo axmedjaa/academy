@@ -29,6 +29,7 @@ import {
   notifications,
   paymentAllocations,
   programs,
+  resources,
   resultCorrections,
   staffBranchAssignments,
   staffDocuments,
@@ -376,6 +377,12 @@ export async function deleteAcademy(
     }
     await tx.delete(gradeConfigurations).where(eq(gradeConfigurations.academyId, academy.id));
 
+    // Resources (PDF documents); their files are removed after the commit.
+    const deletedResources = await tx
+      .delete(resources)
+      .where(eq(resources.academyId, academy.id))
+      .returning({ fileKey: resources.fileKey });
+
     // batch_courses references batches and courses; every row that used it
     // (enrollments, timetable entries, exams) is already gone above.
     await tx.delete(batchCourses).where(eq(batchCourses.academyId, academy.id));
@@ -403,7 +410,12 @@ export async function deleteAcademy(
 
     await tx.delete(academies).where(eq(academies.id, academy.id));
 
-    return { ok: true, academyId: academy.id, logoRef: academy.logoRef } as const;
+    return {
+      ok: true,
+      academyId: academy.id,
+      logoRef: academy.logoRef,
+      resourceKeys: deletedResources.map((row) => row.fileKey),
+    } as const;
   });
 
   if (!result.ok) {
@@ -424,6 +436,13 @@ export async function deleteAcademy(
       logger.warn("academy deletion: logo R2 object could not be deleted (orphaned)", {
         academyId: result.academyId,
       });
+    }
+  }
+
+  for (const key of result.resourceKeys) {
+    const deleted = await deleteObject(key);
+    if (!deleted.ok) {
+      logger.warn("academy deletion: resource R2 object could not be deleted (orphaned)", { academyId: result.academyId, key });
     }
   }
 
