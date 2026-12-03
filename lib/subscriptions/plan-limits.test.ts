@@ -240,25 +240,30 @@ describe("plan management (platform owner)", () => {
   });
 
   it("reorders plans and counts current subscribers per plan", { timeout: 120_000 }, async () => {
-    const first = await plan();
-    const second = await plan();
+    // Next to each other at the end of the order. Other test files add plans at
+    // the same time, each placed after the current last one, so the later of
+    // the two is created first: nothing can then land between them.
+    const second = await plan({ sortOrder: 1_000_001 });
+    const first = await plan({ sortOrder: 1_000_000 });
     await academy(second);
     await academy(second);
     const counts = await getPlanSubscriberCounts([first, second]);
     expect(counts[second]).toBe(2);
     expect(counts[first] ?? 0).toBe(0);
 
-    // Position in the full display order (sort_order, then creation).
-    const position = async (id: string) => {
-      const ordered = await db
+    // Only their order relative to each other: absolute positions shift
+    // whenever another test file adds or removes a plan.
+    const order = async () => {
+      const rows = await db
         .select({ id: subscriptionPlans.id })
         .from(subscriptionPlans)
+        .where(inArray(subscriptionPlans.id, [first, second]))
         .orderBy(subscriptionPlans.sortOrder, subscriptionPlans.createdAt, subscriptionPlans.id);
-      return ordered.findIndex((row) => row.id === id);
+      return rows.map((row) => row.id);
     };
-    const before = await position(second);
+    expect(await order()).toEqual([first, second]);
     expect((await movePlan(owner, second, "up")).ok).toBe(true);
-    expect(await position(second)).toBe(before - 1);
+    expect(await order()).toEqual([second, first]);
     const [audit] = await db
       .select({ action: auditLogs.action })
       .from(auditLogs)
