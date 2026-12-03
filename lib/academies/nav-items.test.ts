@@ -19,19 +19,20 @@ describe("getVisibleAcademyNavItems", () => {
       ["Academy", ["Programs", "Courses", "Batches", "Timetable"]],
       ["Assessment", ["Exams", "Grades", "Results"]],
       ["Finance", ["Finance", "Fee periods", "Reports"]],
-      ["Books", ["Books"]],
+      ["Books", ["Books", "Resources"]],
       ["Records", ["Certificates", "ID cards", "Audit log"]],
       ["Account", ["Settings"]],
     ]);
   });
 
-  it("Trainer rule: shows a trainer only Dashboard, Students, Timetable, Exams and Results", () => {
+  it("Trainer rule: shows a trainer only Dashboard, Students, Timetable, Exams, Results and Resources", () => {
     expect(getVisibleAcademyNavItems("trainer").map((item) => item.label)).toEqual([
       "Dashboard",
       "Students",
       "Timetable",
       "Exams",
       "Results",
+      "Resources",
     ]);
   });
 

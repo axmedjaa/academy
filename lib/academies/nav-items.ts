@@ -7,6 +7,7 @@ import {
   ACADEMY_FEE_PERIODS_ACTION,
   ACADEMY_GRADE_BANDS_ACTION,
   ACADEMY_INCOME_ACTION,
+  ACADEMY_RESOURCES_ACTION,
   ACADEMY_RESULTS_ACTION,
   ACADEMY_SETTINGS_ACTION,
   ACADEMY_STAFF_ACTION,
@@ -26,7 +27,7 @@ import type { AcademyRole } from "@/lib/auth/roles";
  *   Academy: Programs, Courses, Batches, Timetable
  *   Assessment: Exams, Grades, Results
  *   Finance: Finance, Fee periods, Reports
- *   Books: Books (Stock and Book sales are tabs of the Books page)
+ *   Books: Books (Stock and Book sales are tabs of the Books page), Resources
  *   Records: Certificates, ID cards, Audit log
  *   Account: Settings
  *
@@ -100,6 +101,7 @@ export const ACADEMY_NAV_ITEMS: readonly AcademyNavItem[] = [
   { key: "reports", label: "Reports", href: "/academy/reports", icon: "bar_chart", group: "Finance", requiredAction: null, matchPrefixes: ["/academy/finance-reports"] },
 
   { key: "books", label: "Books", href: "/academy/books", icon: "book", group: "Books", requiredAction: ACADEMY_BOOKS_ACTION },
+  { key: "resources", label: "Resources", href: "/academy/resources", icon: "menu_book", group: "Books", requiredAction: ACADEMY_RESOURCES_ACTION },
 
   { key: "certificates", label: "Certificates", href: "/academy/certificates", icon: "workspace_premium", group: "Records", requiredAction: ACADEMY_CERTIFICATES_ACTION },
   { key: "id-cards", label: "ID cards", href: "/academy/id-cards", icon: "idcard", group: "Records", requiredAction: ACADEMY_STUDENT_ID_CARDS_ACTION },
@@ -111,10 +113,10 @@ export const ACADEMY_NAV_ITEMS: readonly AcademyNavItem[] = [
 ] as const;
 
 /** A Trainer sees only their assigned students, timetable, exams and
- * results (plus their dashboard) — nothing else, even sections whose
+ * results (plus their dashboard and the documents shared with them) — nothing else, even sections whose
  * permission row they hold for other reasons. The routes outside this list
  * also refuse a Trainer directly (app/academy/_shell/trainer-blocked.tsx). */
-export const TRAINER_NAV_KEYS: readonly string[] = ["dashboard", "students", "timetable", "exams", "results"];
+export const TRAINER_NAV_KEYS: readonly string[] = ["dashboard", "students", "timetable", "exams", "results", "resources"];
 
 function isVisible(role: AcademyRole, item: AcademyNavItem): boolean {
   if (role === "trainer" && !TRAINER_NAV_KEYS.includes(item.key)) return false;

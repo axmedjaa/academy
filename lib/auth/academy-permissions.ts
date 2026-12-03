@@ -642,3 +642,17 @@ ACADEMY_PERMISSIONS.academy_owner[ACADEMY_BOOKS_ACTION] = "manage";
 ACADEMY_PERMISSIONS.academy_admin[ACADEMY_BOOKS_ACTION] = "manage";
 ACADEMY_PERMISSIONS.manager[ACADEMY_BOOKS_ACTION] = "manage";
 ACADEMY_PERMISSIONS.finance_officer[ACADEMY_BOOKS_ACTION] = "manage";
+
+/**
+ * Resources — the PDF library (lib/academies/resources.ts). Every member can
+ * open the page, because documents are shared with staff by role; which
+ * documents a "view" role sees is decided per document. Owner, Admin and
+ * Manager add and delete documents and see all of them.
+ */
+export const ACADEMY_RESOURCES_ACTION = "academy.resources";
+ACADEMY_PERMISSIONS.academy_owner[ACADEMY_RESOURCES_ACTION] = "manage";
+ACADEMY_PERMISSIONS.academy_admin[ACADEMY_RESOURCES_ACTION] = "manage";
+ACADEMY_PERMISSIONS.manager[ACADEMY_RESOURCES_ACTION] = "manage";
+ACADEMY_PERMISSIONS.admissions_officer[ACADEMY_RESOURCES_ACTION] = "view";
+ACADEMY_PERMISSIONS.finance_officer[ACADEMY_RESOURCES_ACTION] = "view";
+ACADEMY_PERMISSIONS.trainer[ACADEMY_RESOURCES_ACTION] = "view";

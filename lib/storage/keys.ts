@@ -20,6 +20,7 @@ const ACADEMY_LOGO_SEGMENT = "logos";
 const BOOK_COVER_SEGMENT = "book-covers";
 const STUDENT_PHOTO_SEGMENT = "student-photos";
 const COURSE_IMAGE_SEGMENT = "course-images";
+const RESOURCE_SEGMENT = "resources";
 
 // Future entities (NOT implemented in this task — see lib/academies/academy-logo.ts's
 // own module comment for the current task's scope): staff, id-cards,
@@ -137,4 +138,16 @@ export function isCourseImageKey(key: string, academyId: string): boolean {
   }
   const rest = key.slice(expectedPrefix.length);
   return UUID_FILENAME_PATTERN.test(rest);
+}
+
+/** A Resources document (always a PDF). Academy-scoped, uploaded before its
+ * database row exists, same as the keys above. */
+export function getResourceKey({ academyId }: { academyId: string }): string {
+  return `academies/${academyId}/${RESOURCE_SEGMENT}/${randomUUID()}.pdf`;
+}
+
+/** Same exact-shape gate as isAcademyLogoKey — see its own doc comment. */
+export function isResourceKey(key: string, academyId: string): boolean {
+  const expectedPrefix = `academies/${academyId}/${RESOURCE_SEGMENT}/`;
+  return key.startsWith(expectedPrefix) && UUID_FILENAME_PATTERN.test(key.slice(expectedPrefix.length));
 }

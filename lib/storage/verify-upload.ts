@@ -1,6 +1,6 @@
 import { getObjectPrefix, headObject } from "@/lib/storage/client";
 import { SIGNATURE_PROBE_BYTES, matchesFileSignature } from "@/lib/storage/file-signature";
-import type { RasterImagePolicy } from "@/lib/storage/upload-policy";
+import type { UploadPolicy } from "@/lib/storage/upload-policy";
 
 /**
  * Security audit follow-up (file-upload hardening) — the one shared
@@ -32,7 +32,8 @@ export type VerifyUploadError =
   | { code: "too_large"; message: string }
   | { code: "verification_failed"; message: string };
 
-export type VerifyUploadResult = { ok: true } | { ok: false; error: VerifyUploadError };
+/** `sizeBytes` is the stored object's real size, never the browser's claim. */
+export type VerifyUploadResult = { ok: true; sizeBytes: number } | { ok: false; error: VerifyUploadError };
 
 const NOT_FOUND: VerifyUploadError = {
   code: "not_found",
@@ -44,7 +45,7 @@ const VERIFICATION_FAILED: VerifyUploadError = {
   message: "The logo upload could not be verified.",
 };
 
-export async function verifyUploadedObject(key: string, policy: RasterImagePolicy): Promise<VerifyUploadResult> {
+export async function verifyUploadedObject(key: string, policy: UploadPolicy): Promise<VerifyUploadResult> {
   const head = await headObject(key);
   if (!head.ok) {
     return { ok: false, error: VERIFICATION_FAILED };
@@ -54,7 +55,7 @@ export async function verifyUploadedObject(key: string, policy: RasterImagePolic
   }
 
   const contentType = head.info.contentType;
-  if (!contentType || !(policy.contentTypes as readonly string[]).includes(contentType)) {
+  if (!contentType || !policy.contentTypes.includes(contentType)) {
     return {
       ok: false,
       error: { code: "invalid_format", message: "That file format isn't supported." },
@@ -86,5 +87,5 @@ export async function verifyUploadedObject(key: string, policy: RasterImagePolic
     };
   }
 
-  return { ok: true };
+  return { ok: true, sizeBytes: size };
 }

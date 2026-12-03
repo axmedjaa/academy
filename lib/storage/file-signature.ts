@@ -77,6 +77,7 @@ export const SIGNATURE_PROBE_BYTES = 32;
  * rather than passing by default.
  */
 export function matchesFileSignature(contentType: string, bytes: Buffer): boolean {
+  if (contentType === "application/pdf") return matchesAsciiAt(bytes, 0, "%PDF-");
   const check = (RASTER_IMAGE_SIGNATURES as Record<string, FileSignatureCheck | undefined>)[contentType];
   return check ? check(bytes) : false;
 }
