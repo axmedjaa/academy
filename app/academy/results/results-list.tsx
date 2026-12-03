@@ -11,6 +11,7 @@ import {
 import type { ResultCorrectionRecord } from "@/lib/academies/result-corrections";
 import type { ResultRecord } from "@/lib/academies/results";
 import { NETWORK_ERROR_MESSAGE } from "@/lib/ui/guard-action";
+import { formatDate } from "@/lib/ui/date";
 import { showErrorToast, showSuccessToast } from "@/lib/ui/toast";
 import { Badge, EmptyState, PageHeader, Section, humanizeStatus, trHover } from "@/app/academy/_shell/ui";
 import { BlockTitle, DataTable, NoteBlock, rtTd, rtTh } from "@/app/academy/_shell/page-blocks";
@@ -30,8 +31,10 @@ import {
 
 /**
  * Results (design A12): search and status chips (with counts) across every
- * exam, then one section per exam with "Submit marks for review" and
- * "Publish approved results", its results table (Approve on a result under
+ * exam, then one row per exam (students and status counts) that opens to its
+ * students, so the page stays short however many exams there are. Each exam
+ * has "Submit marks for review" and "Publish approved results", its results
+ * table (Approve on a result under
  * review, Request correction on a published one), "Reject a result under
  * review", and the Corrections table. All transitions are the existing
  * server actions; grades are fixed from the active configuration when
@@ -75,6 +78,9 @@ const TONE: Record<ResultRecord["status"], "gray" | "blue" | "amber" | "green" |
   published: "green",
 };
 
+/** Exams listed at first, and added by each "Show more exams". */
+const EXAMS_STEP = 10;
+
 const ROW_BTN =
   "inline-flex h-10 items-center whitespace-nowrap rounded-lg border border-border-strong bg-surface px-3.5 text-[13px] font-semibold text-ink transition-colors duration-150 hover:bg-app disabled:cursor-not-allowed disabled:opacity-50";
 const HEAD_BTN =
@@ -106,6 +112,9 @@ export function ResultsList({
   const [pending, start] = useTransition();
   const [query, setQuery] = useState("");
   const [chip, setChip] = useState("all");
+  /** Exams opened or closed by hand; the rest follow the search. */
+  const [toggled, setToggled] = useState<Record<string, boolean>>({});
+  const [limit, setLimit] = useState(EXAMS_STEP);
   const [publishFor, setPublishFor] = useState<ResultsExam | null>(null);
   const [rejectFor, setRejectFor] = useState<ResultsExam | null>(null);
   const [correctFor, setCorrectFor] = useState<ResultsRow | null>(null);
@@ -116,10 +125,9 @@ export function ResultsList({
   );
   const needle = query.trim().toLowerCase();
   const chipStatuses = CHIPS.find((c) => c.key === chip)?.statuses;
-  const visible = (row: ResultsRow) =>
-    (!chipStatuses || chipStatuses.includes(row.status)) &&
-    (!needle || row.studentName.toLowerCase().includes(needle) || row.studentNumber.toLowerCase().includes(needle));
-  const filtering = Boolean(needle) || chip !== "all";
+  const inChip = (row: ResultsRow) => !chipStatuses || chipStatuses.includes(row.status);
+  const isStudentMatch = (row: ResultsRow) =>
+    row.studentName.toLowerCase().includes(needle) || row.studentNumber.toLowerCase().includes(needle);
   const resultById = new Map(results.map((r) => [r.id, r]));
   const examById = new Map(exams.map((e) => [e.id, e]));
 
@@ -139,7 +147,14 @@ export function ResultsList({
     });
   }
 
-  const shownExams = exams.filter((exam) => !filtering || results.some((r) => r.examId === exam.id && visible(r)));
+  // Searching an exam's name lists all its students; searching a student
+  // lists only them, with their exams already open.
+  const shownExams = exams.flatMap((exam) => {
+    const rows = results.filter((r) => r.examId === exam.id);
+    const titleMatch = !needle || exam.title.toLowerCase().includes(needle);
+    const shown = rows.filter((r) => inChip(r) && (titleMatch || isStudentMatch(r)));
+    return shown.length > 0 ? [{ exam, rows, shown, studentSearch: !titleMatch }] : [];
+  });
 
   return (
     <section className="flex flex-col">
@@ -153,15 +168,19 @@ export function ResultsList({
         <>
           <div className="mb-6 flex flex-col gap-3">
             <label className="relative block w-full max-w-[380px]">
-              <span className="sr-only">Search student</span>
+              <span className="sr-only">Search student or exam</span>
               <span aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted">
                 <Icon name="search" width={18} height={18} />
               </span>
               <input
                 type="search"
                 value={query}
-                onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search student"
+                onChange={(event) => {
+                  setQuery(event.target.value);
+                  setToggled({});
+                  setLimit(EXAMS_STEP);
+                }}
+                placeholder="Search student or exam"
                 className={`${controlClass(false)} pl-10`}
               />
             </label>
@@ -173,7 +192,10 @@ export function ResultsList({
                     key={c.key}
                     type="button"
                     aria-pressed={on}
-                    onClick={() => setChip(c.key)}
+                    onClick={() => {
+                      setChip(c.key);
+                      setLimit(EXAMS_STEP);
+                    }}
                     className={`inline-flex min-h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3.5 text-[13px] font-semibold transition-colors duration-150 ${
                       on ? "bg-surface text-brand shadow-card" : "text-[#374151] hover:text-ink"
                     }`}
@@ -194,105 +216,146 @@ export function ResultsList({
             </div>
           )}
 
-          {shownExams.map((exam) => {
-            const rows = results.filter((r) => r.examId === exam.id);
-            const shown = rows.filter(visible);
-            const entered = rows.filter((r) => r.status === "marks_entered").length;
-            const approved = rows.filter((r) => r.status === "approved").length;
-            const underReview = rows.filter((r) => r.status === "under_review" || r.status === "submitted");
-            return (
-              <div key={exam.id} className="mb-2">
-                <BlockTitle
-                  actions={
-                    <span className="flex flex-wrap gap-2">
-                      {canSubmit && (
-                        <button
-                          type="button"
-                          className={HEAD_BTN}
-                          disabled={pending || entered === 0}
-                          title={entered === 0 ? "No entered marks to submit." : undefined}
-                          onClick={() =>
-                            run(() => submitResults(exam.id), canApprove ? `Approved ${entered}. Publish when you're ready.` : `Submitted ${entered} for review.`)
-                          }
-                        >
-                          {canApprove ? "Approve entered marks" : "Submit marks for review"}
-                          {entered > 0 ? ` (${entered})` : ""}
+          <div className="mb-8 flex flex-col gap-3">
+            {shownExams.slice(0, limit).map(({ exam, rows, shown, studentSearch }) => {
+              const open = toggled[exam.id] ?? (studentSearch || shownExams.length === 1);
+              const panelId = `exam-results-${exam.id}`;
+              const entered = rows.filter((r) => r.status === "marks_entered").length;
+              const approved = rows.filter((r) => r.status === "approved").length;
+              const underReview = rows.filter((r) => r.status === "under_review" || r.status === "submitted");
+              return (
+                <div key={exam.id}>
+                  <div className="flex flex-wrap items-center gap-x-3 rounded-card border border-border bg-surface shadow-card">
+                    <h2 className="min-w-0 flex-[1_1_300px]">
+                      <button
+                        type="button"
+                        aria-expanded={open}
+                        aria-controls={open ? panelId : undefined}
+                        onClick={() => setToggled({ ...toggled, [exam.id]: !open })}
+                        className="flex min-h-16 w-full items-center gap-3 rounded-card px-4 py-3 text-left transition-colors duration-150 hover:bg-app focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+                      >
+                        <Icon
+                          name="expand_more"
+                          width={20}
+                          height={20}
+                          className={`shrink-0 text-muted transition-transform duration-150 ${open ? "" : "-rotate-90"}`}
+                        />
+                        <span className="min-w-0">
+                          <span className="block text-[15px] font-semibold text-ink [overflow-wrap:anywhere]">{exam.title}</span>
+                          <span className="mt-0.5 block text-xs font-normal text-muted">
+                            {[
+                              exam.examDate ? formatDate(exam.examDate) : null,
+                              `${shown.length < rows.length ? `${shown.length} of ` : ""}${rows.length} ${rows.length === 1 ? "student" : "students"}`,
+                              ...CHIPS.map((c) => {
+                                const count = rows.filter((r) => c.statuses.includes(r.status)).length;
+                                return count > 0 ? `${count} ${c.label.toLowerCase()}` : null;
+                              }),
+                            ]
+                              .filter(Boolean)
+                              .join(" · ")}
+                          </span>
+                        </span>
+                      </button>
+                    </h2>
+                    {/* A closed exam offers only what can be done now. */}
+                    {((canSubmit && (open || entered > 0)) || (canApprove && (open || approved > 0))) && (
+                      <span className="flex flex-wrap gap-2 px-4 py-3">
+                        {canSubmit && (open || entered > 0) && (
+                          <button
+                            type="button"
+                            className={HEAD_BTN}
+                            disabled={pending || entered === 0}
+                            title={entered === 0 ? "No entered marks to submit." : undefined}
+                            onClick={() =>
+                              run(() => submitResults(exam.id), canApprove ? `Approved ${entered}. Publish when you're ready.` : `Submitted ${entered} for review.`)
+                            }
+                          >
+                            {canApprove ? "Approve entered marks" : "Submit marks for review"}
+                            {entered > 0 ? ` (${entered})` : ""}
+                          </button>
+                        )}
+                        {canApprove && (open || approved > 0) && (
+                          <button
+                            type="button"
+                            className={HEAD_BTN}
+                            disabled={pending || approved === 0}
+                            title={approved === 0 ? "No approved results to publish." : undefined}
+                            onClick={() => setPublishFor(exam)}
+                          >
+                            Publish approved results{approved > 0 ? ` (${approved})` : ""}
+                          </button>
+                        )}
+                      </span>
+                    )}
+                  </div>
+                  {open && (
+                    <div id={panelId} className="mt-3">
+                      <DataTable stackBelow={760}>
+                        <thead>
+                          <tr>
+                            <th className={rtTh}>Student</th>
+                            <th className={`${rtTh} md:text-right`}>Marks</th>
+                            <th className={rtTh}>Status</th>
+                            <th className={rtTh}>Grade</th>
+                            <th className={rtTh}>Actions</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {shown.map((row) => (
+                            <tr key={row.id} className={trHover}>
+                              <td className={rtTd} data-label="Student">
+                                <span className="block font-semibold">{row.studentName}</span>
+                                <span className="block text-xs text-muted">{row.studentNumber}</span>
+                              </td>
+                              <td className={`${rtTd} tabular-nums md:text-right`} data-label="Marks">
+                                {row.marks === null ? <span className="text-muted">Not entered</span> : `${row.marks} / ${exam.maxMarks}`}
+                              </td>
+                              <td className={rtTd} data-label="Status">
+                                <Badge label={humanizeStatus(row.status)} tone={TONE[row.status]} />
+                              </td>
+                              <td className={rtTd} data-label="Grade">
+                                {row.status === "published" && row.grade ? (
+                                  gradeText(row.grade, row.passFail)
+                                ) : (
+                                  <span className="text-muted">After publishing</span>
+                                )}
+                              </td>
+                              <td className={rtTd} data-actions="">
+                                {(row.status === "under_review" || row.status === "submitted") && canApprove ? (
+                                  <button
+                                    type="button"
+                                    className={ROW_BTN}
+                                    disabled={pending}
+                                    onClick={() => run(() => approveResult(row.id), `${row.studentName}'s result approved.`)}
+                                  >
+                                    Approve
+                                  </button>
+                                ) : row.status === "published" && corrections !== null ? (
+                                  <button type="button" className={ROW_BTN} onClick={() => setCorrectFor(row)}>
+                                    Request correction
+                                  </button>
+                                ) : null}
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </DataTable>
+                      {canApprove && underReview.length > 0 && (
+                        <button type="button" onClick={() => setRejectFor(exam)} className={`${HEAD_BTN} -mt-4 mb-8 h-11 px-4 text-sm`}>
+                          Reject a result under review
                         </button>
                       )}
-                      {canApprove && (
-                        <button
-                          type="button"
-                          className={HEAD_BTN}
-                          disabled={pending || approved === 0}
-                          title={approved === 0 ? "No approved results to publish." : undefined}
-                          onClick={() => setPublishFor(exam)}
-                        >
-                          Publish approved results{approved > 0 ? ` (${approved})` : ""}
-                        </button>
-                      )}
-                    </span>
-                  }
-                >
-                  {exam.title}
-                </BlockTitle>
-                <DataTable stackBelow={760}>
-                  <thead>
-                    <tr>
-                      <th className={rtTh}>Student</th>
-                      <th className={`${rtTh} md:text-right`}>Marks</th>
-                      <th className={rtTh}>Status</th>
-                      <th className={rtTh}>Grade</th>
-                      <th className={rtTh}>Actions</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {shown.map((row) => (
-                      <tr key={row.id} className={trHover}>
-                        <td className={rtTd} data-label="Student">
-                          <span className="block font-semibold">{row.studentName}</span>
-                          <span className="block text-xs text-muted">{row.studentNumber}</span>
-                        </td>
-                        <td className={`${rtTd} tabular-nums md:text-right`} data-label="Marks">
-                          {row.marks === null ? <span className="text-muted">Not entered</span> : `${row.marks} / ${exam.maxMarks}`}
-                        </td>
-                        <td className={rtTd} data-label="Status">
-                          <Badge label={humanizeStatus(row.status)} tone={TONE[row.status]} />
-                        </td>
-                        <td className={rtTd} data-label="Grade">
-                          {row.status === "published" && row.grade ? (
-                            gradeText(row.grade, row.passFail)
-                          ) : (
-                            <span className="text-muted">After publishing</span>
-                          )}
-                        </td>
-                        <td className={rtTd} data-actions="">
-                          {(row.status === "under_review" || row.status === "submitted") && canApprove ? (
-                            <button
-                              type="button"
-                              className={ROW_BTN}
-                              disabled={pending}
-                              onClick={() => run(() => approveResult(row.id), `${row.studentName}'s result approved.`)}
-                            >
-                              Approve
-                            </button>
-                          ) : row.status === "published" && corrections !== null ? (
-                            <button type="button" className={ROW_BTN} onClick={() => setCorrectFor(row)}>
-                              Request correction
-                            </button>
-                          ) : null}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </DataTable>
-                {canApprove && underReview.length > 0 && (
-                  <button type="button" onClick={() => setRejectFor(exam)} className={`${HEAD_BTN} -mt-4 mb-8 h-11 px-4 text-sm`}>
-                    Reject a result under review
-                  </button>
-                )}
-              </div>
-            );
-          })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+            {shownExams.length > limit && (
+              <button type="button" onClick={() => setLimit(limit + EXAMS_STEP)} className={`${HEAD_BTN} h-11 self-center`}>
+                Show more exams ({shownExams.length - limit})
+              </button>
+            )}
+          </div>
         </>
       )}
 
