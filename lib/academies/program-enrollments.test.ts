@@ -30,6 +30,7 @@ import {
 import type { AcademyRole } from "@/lib/auth/roles";
 import type { AuthContext } from "@/lib/auth/auth-context";
 import { legacyAllBranchAccess } from "@/lib/testing/legacy-all-branch-access";
+import { getBatchReport } from "./batch-report";
 import { createBatch, listBatches, updateBatch } from "./batches";
 import { enrollStudentInBatch, withdrawStudentFromBatch } from "./batch-assignments";
 import { listEnrollmentsForStudent, listFeePeriodsForEnrollment, recordEnrollmentPayment, setEnrollmentFeeSchedule } from "./fee-periods";
@@ -561,6 +562,48 @@ describe("authorization and tenant isolation", () => {
     if (!withdrawn.ok) expect(withdrawn.error.code).toBe("not_found");
     expect((await billingOf(f, studentId))?.paidCents).toBe(0);
   });
+});
+
+describe("getBatchReport — the batch page's Report cards", () => {
+  it("counts people once, nets refunds, and keeps other batches and academies out", async () => {
+    const own = await setupFixture();
+    // Fully due already: $480 with $100 paid leaves $380 overdue.
+    const staying = await enroll(own, await newStudent(own), { installments: 1 });
+    // $200 with $100 paid, then withdrawn with $40 back: $60 kept, nothing overdue.
+    const leaving = await enroll(own, await newStudent(own), { installments: 1, programFeeCents: 20_000 });
+    if (!staying.ok || !leaving.ok) throw new Error("enroll failed");
+    expect((await pay(own, staying.enrollment.id, 10_000)).ok).toBe(true);
+    expect((await pay(own, leaving.enrollment.id, 10_000)).ok).toBe(true);
+    const withdrawn = await withdrawFromProgram(own.owner, {
+      programEnrollmentId: leaving.enrollment.id,
+      reason: "Moving away",
+      refund: { amountCents: 4_000, method: "cash", refundedAt: "2026-10-20", reason: "Refund", idempotencyKey: randomUUID() },
+    });
+    expect(withdrawn.ok).toBe(true);
+    const single = await enrollStudentInBatch(own.owner, {
+      batchId: own.courseBatchId,
+      studentId: await newStudent(own),
+      courseIds: [own.courseBatchCourseId],
+      paymentPlan: { intervalMonths: 1, amountCents: 1_000 },
+    });
+    expect(single.ok).toBe(true);
+
+    expect(await getBatchReport(own.owner, own.programBatchId)).toEqual({
+      ok: true,
+      report: {
+        students: { active: 1, completed: 0, withdrawn: 1 },
+        fees: { collected: [{ currency: "USD", amountCents: 16_000 }], overdue: [{ currency: "USD", amountCents: 38_000 }] },
+        results: { published: 0, passed: 0 },
+      },
+    });
+    const courseBatch = await getBatchReport(own.owner, own.courseBatchId);
+    expect(courseBatch.ok && courseBatch.report.students).toEqual({ active: 1, completed: 0, withdrawn: 0 });
+    expect(courseBatch.ok && courseBatch.report.fees?.collected).toEqual([]);
+
+    expect(await getBatchReport(other.owner, own.programBatchId)).toEqual({ ok: false });
+    const trainer = await getBatchReport(await addMember(own.academyId, "trainer"), own.programBatchId);
+    if (trainer.ok) expect(trainer.report).toMatchObject({ fees: null, results: null });
+  }, 120_000);
 });
 
 describe("Stage 6 — finance reports keep program fees apart", () => {
