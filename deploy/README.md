@@ -1,18 +1,19 @@
 # Production server files
 
 Server-side half of the deployment. The GitHub side is the `deploy` job in
-`.github/workflows/ci.yml`; database migrations are a separate manual step
-(`docs/production-migrations.md`).
+`.github/workflows/ci.yml`. Database migrations run as part of the
+deployment, after a backup (`docs/production-migrations.md`).
 
 | File | Installed as | Purpose |
 |---|---|---|
-| `myapp-deploy` | `/usr/local/bin/myapp-deploy` (root, 755) | Forced command of the `deploy` SSH key: verify, extract, switch, restart, health-check, roll back |
+| `myapp-deploy` | `/usr/local/bin/myapp-deploy` (root, 755) | Forced command of the `deploy` SSH key: verify, extract, back up and migrate the database, switch, restart, health-check, roll back |
+| (directory) | `/srv/myapp/backups` (deploy:deploy, 700) | Database backups taken before each migration; the newest 10 are kept |
 | `myapp-safe-extract` | `/usr/local/bin/myapp-safe-extract` (root, 755) | Bundle and release extraction with Python 3.12's `data` filter plus stricter checks |
 | `myapp-worker.service` | `/etc/systemd/system/myapp-worker.service` | BullMQ worker (`dist/worker.mjs`) |
 | `myapp-umask.conf` | `/etc/systemd/system/myapp.service.d/umask.conf` | `UMask=0002` for the existing web service, so old releases stay deletable |
 | (created in install step 6) | `/etc/systemd/system/myapp.service.d/envfile.conf` | Makes `/srv/myapp/env/app.env` **required** for `myapp.service` (no `-` prefix) |
 | `myapp-deploy.sudoers` | `/etc/sudoers.d/myapp-deploy` (root, 440) | `deploy` may restart exactly `myapp.service` and `myapp-worker.service` |
-| `migrate-production.sh` | copied for each migration, not installed | Checks what is pending, backs up, migrates and verifies (`docs/production-migrations.md`) |
+| `migrate-production.sh` | copied when needed, not installed | Manual fallback: checks what is pending, backs up, migrates and verifies (`docs/production-migrations.md`) |
 | `nginx-myapp.conf` | reference for `/etc/nginx/sites-available/myapp` | What the app needs from its single reverse proxy (compare, don't overwrite blindly) |
 | `tests/` | not installed | `bash deploy/tests/run-deploy-tests.sh`, `bash deploy/tests/test-workflow-env.sh`, `python3 -I deploy/tests/test_safe_extract.py deploy/myapp-safe-extract` |
 
@@ -100,21 +101,32 @@ HSTS is cached by browsers for a year (`max-age=31536000`, with
    lacks a value for any of `DATABASE_URL`, `REDIS_URL`,
    `MFA_ENCRYPTION_KEY`, `TRUSTED_PROXY_HOP_COUNT`, and extracts the release
    safely into `/srv/myapp/releases/<sha>` (max 3 GiB / 150,000 entries).
+   Then it asks the database which of the release's migrations are pending
+   (read only). If any are, `/srv/myapp/backups` must exist and be writable.
    Nothing in production has changed yet; any problem here exits with 3.
 3. Installs `app.env` atomically (mode 600; the old file is always saved as
-   `app.env.previous`), switches `/srv/myapp/current` atomically, restarts
+   `app.env.previous`). If migrations are pending, takes a `pg_dump` into
+   `/srv/myapp/backups/pre-deploy-<time>-<commit>.dump` (mode 600), checks it
+   has at least 20 tables, and runs the release's `scripts/migrate.mjs` (all
+   pending migrations in one transaction) as `deploy`, with `DATABASE_URL`
+   from `app.env`; the password reaches `pg_dump` through its environment,
+   never its command line. Then it switches `/srv/myapp/current` atomically, restarts
    `myapp.service`, waits up to 90 s for the health gate, restarts
    `myapp-worker.service`, and requires the worker to keep the same PID for
    10 s.
-4. On any failure in step 3, including the script being killed, it puts
+4. A failed backup or migration changes nothing in the database. A migration
+   that succeeded is **not** undone if a later step fails: migrations only
+   add (expand first, contract later), so the previous release keeps working
+   on the new schema. The backup stays in `/srv/myapp/backups`.
+5. On any failure in step 3, including the script being killed, it puts
    `current` back, restarts both services and checks them again. The
    previous `app.env` is restored **only if it was complete** (all four
    required variables with non-empty values). If it was missing or incomplete
    (for example only `TRUSTED_PROXY_HOP_COUNT`), the new complete file is
    kept, because restoring it could only produce a release that cannot start;
    the old file stays available in `app.env.previous`.
-5. On success it keeps the 5 most recently deployed releases plus current and
-   previous. Directories not named after a commit (such as `first`) are never
+6. On success it keeps the 5 most recently deployed releases plus current and
+   previous, and the 10 newest pre-migration backups. Directories not named after a commit (such as `first`) are never
    deleted automatically.
 
 Health gate (`/api/health`, unchanged): HTTP 200 with `status "ok"` and all
@@ -130,6 +142,32 @@ being processed.
 Exit codes: 0 deployed, 1 failed and rolled back, 2 failed and rollback
 failed (or a first deployment failed), 3 rejected before any change.
 Logs: `journalctl -t myapp-deploy`.
+
+## Enable automatic migrations (once, on an existing server)
+
+Needed once to move from manual migrations to migrations during deployment.
+No sudo rule changes: the migration runs as `deploy`, which already owns
+`app.env`. On your computer, from the repository root:
+
+```bash
+scp deploy/myapp-deploy myvps:/tmp/myapp-deploy.new
+```
+
+Then on the VPS (`ssh myvps`):
+
+```bash
+grep -c $'' /tmp/myapp-deploy.new                 # must print 0
+bash -n /tmp/myapp-deploy.new && echo "syntax OK"
+command -v pg_dump pg_restore                       # both must exist (/usr/bin/...)
+sudo cp -a /usr/local/bin/myapp-deploy /root/myapp-deploy.before-auto-migrate
+sudo install -d -m 700 -o deploy -g deploy /srv/myapp/backups
+sudo install -m 755 -o root -g root /tmp/myapp-deploy.new /usr/local/bin/myapp-deploy
+rm /tmp/myapp-deploy.new
+```
+
+The next deployment logs `database: no pending migrations` (or backs up and
+applies them). To undo: `sudo install -m 755 -o root -g root
+/root/myapp-deploy.before-auto-migrate /usr/local/bin/myapp-deploy`.
 
 ## Install
 
