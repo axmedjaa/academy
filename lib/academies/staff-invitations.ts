@@ -13,6 +13,7 @@ import {
 } from "@/lib/db/schema";
 import { checkAcademyAccessForContext } from "@/lib/academies/access-gate";
 import { getAssignedBranchIds } from "@/lib/academies/branch-access";
+import { loadPermissionLimits } from "@/lib/academies/role-permissions";
 import { rolesAssignableBy } from "@/lib/academies/staff-role-rules";
 import { ACADEMY_STAFF_ACTION, getAcademyPermissionLevel } from "@/lib/auth/academy-permissions";
 import { hashPassword, passwordSchema } from "@/lib/auth/password";
@@ -128,7 +129,12 @@ async function provisionFromInvitation(tx: DbClient, invitation: InvitationRow, 
   const inviterMayGrant =
     inviter &&
     !isRetiredAcademyRole(invitation.role) &&
-    ["full", "manage"].includes(getAcademyPermissionLevel(inviter.role, ACADEMY_STAFF_ACTION)) &&
+    ["full", "manage"].includes(
+      getAcademyPermissionLevel(
+        { membershipRole: inviter.role, permissionLimits: await loadPermissionLimits(academyId, inviter.role, tx) },
+        ACADEMY_STAFF_ACTION,
+      ),
+    ) &&
     rolesAssignableBy(inviter.role, "create").includes(invitation.role) &&
     (!invitation.academyWide || inviter.role === "academy_owner");
   if (!inviterMayGrant) throw new InvitationRefused(INVALID_INVITATION);
@@ -398,7 +404,7 @@ interface InvitationManager {
 async function resolveInvitationManager(actorContext: AuthContext): Promise<{ ok: true; manager: InvitationManager } | { ok: false; error: StaffActionError }> {
   const access = await checkAcademyAccessForContext(actorContext);
   if (access.level === "blocked") return { ok: false, error: { code: "blocked", message: access.message } };
-  const level = getAcademyPermissionLevel(access.membershipRole, ACADEMY_STAFF_ACTION);
+  const level = getAcademyPermissionLevel(access, ACADEMY_STAFF_ACTION);
   if (level !== "full" && level !== "manage") {
     return { ok: false, error: { code: "forbidden", message: "You don't have permission to manage this academy's staff." } };
   }

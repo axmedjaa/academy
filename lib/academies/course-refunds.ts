@@ -12,10 +12,9 @@ import {
   studentPayments,
 } from "@/lib/db/schema";
 import { checkAcademyAccessForContext } from "@/lib/academies/access-gate";
-import { ACADEMY_STUDENT_PAYMENTS_ACTION, getAcademyPermissionLevel } from "@/lib/auth/academy-permissions";
+import { ACADEMY_STUDENT_PAYMENTS_ACTION, getAcademyPermissionLevel, type AcademyPermissionSubject } from "@/lib/auth/academy-permissions";
 import { recordAudit } from "@/lib/audit";
 import type { AuthContext } from "@/lib/auth/auth-context";
-import type { AcademyRole } from "@/lib/auth/roles";
 import { formatMoney } from "@/lib/ui/money";
 import { getAssignedBranchIds } from "@/lib/academies/students";
 import { WITHDRAW_REASON_MAX, withdrawStudentFromBatch, type BatchAssignmentActionError } from "@/lib/academies/batch-assignments";
@@ -64,8 +63,8 @@ const NOT_FOUND: CourseRefundError = { code: "not_found", message: "Enrollment n
 
 
 /** The approved refund authority: Academy Owner, or Manager. */
-export function canRecordCourseRefund(role: AcademyRole): boolean {
-  return role === "academy_owner" || getAcademyPermissionLevel(role, ACADEMY_STUDENT_PAYMENTS_ACTION) === "full";
+export function canRecordCourseRefund(subject: AcademyPermissionSubject): boolean {
+  return subject.membershipRole === "academy_owner" || getAcademyPermissionLevel(subject, ACADEMY_STUDENT_PAYMENTS_ACTION) === "full";
 }
 
 /** Each payment's approved share of this enrollment, and what was already refunded from it. */
@@ -147,8 +146,8 @@ export type GetCourseRefundPositionResult = { ok: true; position: CourseRefundPo
 export async function getCourseRefundPosition(actorContext: AuthContext, enrollmentId: string): Promise<GetCourseRefundPositionResult> {
   const access = await checkAcademyAccessForContext(actorContext);
   if (access.level === "blocked") return { ok: false, error: { code: "blocked", message: access.message } };
-  const { academyId, membershipRole } = access;
-  if (getAcademyPermissionLevel(membershipRole, ACADEMY_STUDENT_PAYMENTS_ACTION) === "none") {
+  const { academyId } = access;
+  if (getAcademyPermissionLevel(access, ACADEMY_STUDENT_PAYMENTS_ACTION) === "none") {
     return { ok: false, error: { code: "forbidden", message: "You don't have access to student payments." } };
   }
   if (!z.string().uuid().safeParse(enrollmentId).success) return { ok: false, error: NOT_FOUND };
@@ -178,7 +177,7 @@ export async function getCourseRefundPosition(actorContext: AuthContext, enrollm
       paidCents: paidForEnrollmentCents(shares),
       refundedCents: refundedForEnrollmentCents(shares),
       refundableCents: blockedReason ? 0 : refundableCents(shares),
-      canRecord: canRecordCourseRefund(membershipRole),
+      canRecord: canRecordCourseRefund(access),
       blockedReason,
     },
   };
@@ -273,8 +272,8 @@ export async function withdrawStudentWithRefund(
 ): Promise<WithdrawWithRefundResult> {
   const access = await checkAcademyAccessForContext(actorContext);
   if (access.level === "blocked") return { ok: false, error: { code: "blocked", message: access.message } };
-  const { academyId, membershipRole } = access;
-  if (!canRecordCourseRefund(membershipRole)) return { ok: false, error: FORBIDDEN };
+  const { academyId } = access;
+  if (!canRecordCourseRefund(access)) return { ok: false, error: FORBIDDEN };
 
   const parsed = withdrawWithRefundSchema.safeParse(input);
   if (!parsed.success) {
@@ -417,8 +416,8 @@ export type ListStudentRefundsResult = { ok: true; refunds: StudentRefundRow[] }
 export async function listStudentRefunds(actorContext: AuthContext, studentId: string): Promise<ListStudentRefundsResult> {
   const access = await checkAcademyAccessForContext(actorContext);
   if (access.level === "blocked") return { ok: false, error: { code: "blocked", message: access.message } };
-  const { academyId, membershipRole } = access;
-  if (getAcademyPermissionLevel(membershipRole, ACADEMY_STUDENT_PAYMENTS_ACTION) === "none") {
+  const { academyId } = access;
+  if (getAcademyPermissionLevel(access, ACADEMY_STUDENT_PAYMENTS_ACTION) === "none") {
     return { ok: false, error: { code: "forbidden", message: "You don't have access to student payments." } };
   }
   if (!z.string().uuid().safeParse(studentId).success) return { ok: true, refunds: [] };

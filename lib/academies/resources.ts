@@ -61,7 +61,7 @@ async function resolveAccess(context: AuthContext): Promise<ResolvedAccess> {
   const access = await checkAcademyAccessForContext(context);
   if (access.level === "blocked") return fail("blocked", access.message);
   const level = viewOnlyWithoutAllBranches(
-    getAcademyPermissionLevel(access.membershipRole, ACADEMY_RESOURCES_ACTION),
+    getAcademyPermissionLevel(access, ACADEMY_RESOURCES_ACTION),
     access.academyWide,
   );
   if (level === "none") return FORBIDDEN;

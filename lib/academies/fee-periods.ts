@@ -147,7 +147,7 @@ async function resolveFeePeriodsAccess(actorContext: AuthContext): Promise<Resol
   if (access.level === "blocked") {
     return { ok: false, error: { code: "blocked", message: access.message } };
   }
-  const permissionLevel = getAcademyPermissionLevel(access.membershipRole, ACADEMY_FEE_PERIODS_ACTION);
+  const permissionLevel = getAcademyPermissionLevel(access, ACADEMY_FEE_PERIODS_ACTION);
   if (permissionLevel === "none") {
     return { ok: false, error: FORBIDDEN };
   }

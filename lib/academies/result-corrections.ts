@@ -292,7 +292,7 @@ export async function requestResultCorrection(
   if (!resolved.ok) return resolved;
   const { academyId, membershipRole } = resolved.access;
 
-  const level = getAcademyPermissionLevel(membershipRole, ACADEMY_RESULTS_ACTION);
+  const level = getAcademyPermissionLevel(resolved.access, ACADEMY_RESULTS_ACTION);
   if (!canRequestOrDecide(level)) {
     return { ok: false, error: FORBIDDEN };
   }
@@ -581,7 +581,7 @@ export async function approveResultCorrection(
   if (!resolved.ok) return resolved;
   const { academyId, membershipRole } = resolved.access;
 
-  const level = getAcademyPermissionLevel(membershipRole, ACADEMY_RESULTS_ACTION);
+  const level = getAcademyPermissionLevel(resolved.access, ACADEMY_RESULTS_ACTION);
   if (!canRequestOrDecide(level)) {
     return { ok: false, error: FORBIDDEN };
   }
@@ -707,7 +707,7 @@ export async function rejectResultCorrection(
   if (!resolved.ok) return resolved;
   const { academyId, membershipRole } = resolved.access;
 
-  const level = getAcademyPermissionLevel(membershipRole, ACADEMY_RESULTS_ACTION);
+  const level = getAcademyPermissionLevel(resolved.access, ACADEMY_RESULTS_ACTION);
   if (!canRequestOrDecide(level)) {
     return { ok: false, error: FORBIDDEN };
   }
@@ -817,9 +817,9 @@ export async function listResultCorrections(
 ): Promise<ListResultCorrectionsResult> {
   const resolved = await resolveAccess(actorContext);
   if (!resolved.ok) return resolved;
-  const { academyId, membershipRole } = resolved.access;
+  const { academyId } = resolved.access;
 
-  const level = getAcademyPermissionLevel(membershipRole, ACADEMY_RESULTS_ACTION);
+  const level = getAcademyPermissionLevel(resolved.access, ACADEMY_RESULTS_ACTION);
   if (!canRequestOrDecide(level)) {
     return { ok: false, error: FORBIDDEN };
   }

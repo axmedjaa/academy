@@ -7,6 +7,8 @@ import { EditProfileButton } from "./settings-form";
 import { AcademyLogoUpload } from "./academy-logo-upload";
 import { AcademyUsageWidget } from "./academy-usage-widget";
 import { NotificationPreferencesSection } from "./notification-preferences-section";
+import { RolePermissionsSection } from "./role-permissions-section";
+import { getRolePermissions } from "@/lib/academies/role-permissions";
 import { PAGE_WRAP, PageHeader, PageMessage, PhoneLink } from "@/app/academy/_shell/ui";
 import { KvCard, NoteBlock } from "@/app/academy/_shell/page-blocks";
 
@@ -42,9 +44,12 @@ export default async function AcademySettingsPage() {
     redirect("/login");
   }
 
-  const [settingsResult, usageResult] = await Promise.all([
+  // Permissions is owner-only; for anyone else it returns "forbidden" and
+  // the section is simply not shown.
+  const [settingsResult, usageResult, permissionsResult] = await Promise.all([
     getAcademySettings(context),
     getOwnAcademyUsage(context),
+    getRolePermissions(context),
   ]);
 
   // Phase 5, Item 59 addition (additive — the rest of this page/its two
@@ -119,6 +124,8 @@ export default async function AcademySettingsPage() {
       {usageResult.ok ? (
         <AcademyUsageWidget planName={usageResult.planName} usage={usageResult.usage} limits={usageResult.limits} />
       ) : null}
+
+      {permissionsResult.ok ? <RolePermissionsSection roles={permissionsResult.roles} /> : null}
 
       {preferencesResult?.ok ? (
         <NotificationPreferencesSection academyId={academy.id} preferences={preferencesResult.preferences} />

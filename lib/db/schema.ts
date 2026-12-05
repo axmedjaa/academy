@@ -3989,3 +3989,32 @@ export const contactSubmissions = pgTable(
     index("contact_submissions_status_created_idx").on(table.status, table.createdAt),
   ],
 );
+
+/**
+ * Per-academy limits on a staff role's access, set by the academy owner on
+ * the Settings page (lib/academies/role-permissions.ts). One row per
+ * (academy, role, permission row) that is limited: "hidden" removes the
+ * row's access, "view" makes it read-only. No row means the role keeps its
+ * built-in access (lib/auth/academy-permissions.ts). A limit can only take
+ * access away, never add it.
+ */
+export const academyRolePermissionLimits = pgTable(
+  "academy_role_permission_limits",
+  {
+    id: uuid("id").primaryKey().default(sql`gen_random_uuid()`),
+    academyId: uuid("academy_id")
+      .notNull()
+      .references(() => academies.id),
+    role: academyRoleEnum("role").notNull(),
+    action: text("action").notNull(),
+    level: text("level").$type<"hidden" | "view">().notNull(),
+    updatedBy: uuid("updated_by")
+      .notNull()
+      .references(() => users.id),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    uniqueIndex("academy_role_permission_limits_unique").on(table.academyId, table.role, table.action),
+    check("academy_role_permission_limits_level_valid", sql`${table.level} IN ('hidden', 'view')`),
+  ],
+);

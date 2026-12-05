@@ -160,7 +160,7 @@ export async function getStaffWorkplaceOptions(
   if (access.level === "blocked") {
     return { ok: false, error: { code: "blocked", message: access.message } };
   }
-  if (!canManageStaff(getAcademyPermissionLevel(access.membershipRole, ACADEMY_STAFF_ACTION))) {
+  if (!canManageStaff(getAcademyPermissionLevel(access, ACADEMY_STAFF_ACTION))) {
     return { ok: false, error: FORBIDDEN };
   }
   const conditions = [eq(branches.academyId, access.academyId), eq(branches.status, "active")];
@@ -277,7 +277,7 @@ export async function createStaff(actorContext: AuthContext, input: CreateStaffI
     return { ok: false, error: { code: "blocked", message: access.message } };
   }
 
-  const level = getAcademyPermissionLevel(access.membershipRole, ACADEMY_STAFF_ACTION);
+  const level = getAcademyPermissionLevel(access, ACADEMY_STAFF_ACTION);
   if (!canManageStaff(level)) {
     return { ok: false, error: FORBIDDEN };
   }
@@ -588,7 +588,7 @@ export async function updateStaff(
     return { ok: false, error: { code: "blocked", message: access.message } };
   }
 
-  const level = getAcademyPermissionLevel(access.membershipRole, ACADEMY_STAFF_ACTION);
+  const level = getAcademyPermissionLevel(access, ACADEMY_STAFF_ACTION);
   if (!canManageStaff(level)) {
     return { ok: false, error: FORBIDDEN };
   }
@@ -758,7 +758,7 @@ export async function assignStaffRole(
     return { ok: false, error: { code: "blocked", message: access.message } };
   }
 
-  const level = getAcademyPermissionLevel(access.membershipRole, ACADEMY_STAFF_ACTION);
+  const level = getAcademyPermissionLevel(access, ACADEMY_STAFF_ACTION);
   if (!canManageStaff(level)) {
     return { ok: false, error: FORBIDDEN };
   }
@@ -911,7 +911,7 @@ export async function removeStaffMembership(
     return { ok: false, error: { code: "blocked", message: access.message } };
   }
 
-  const level = getAcademyPermissionLevel(access.membershipRole, ACADEMY_STAFF_ACTION);
+  const level = getAcademyPermissionLevel(access, ACADEMY_STAFF_ACTION);
   if (!canManageStaff(level)) {
     return { ok: false, error: FORBIDDEN };
   }
@@ -1169,7 +1169,7 @@ async function resolveStaffListScope(actorContext: AuthContext): Promise<StaffLi
     return { ok: false, error: { code: "blocked", message: access.message } };
   }
 
-  const level = getAcademyPermissionLevel(access.membershipRole, ACADEMY_STAFF_ACTION);
+  const level = getAcademyPermissionLevel(access, ACADEMY_STAFF_ACTION);
   if (!canViewStaff(level)) {
     return { ok: false, error: FORBIDDEN };
   }
@@ -1507,7 +1507,7 @@ export async function getStaffDeletionEligibility(
     return { ok: false, error: { code: "blocked", message: access.message } };
   }
 
-  const level = getAcademyPermissionLevel(access.membershipRole, ACADEMY_STAFF_ACTION);
+  const level = getAcademyPermissionLevel(access, ACADEMY_STAFF_ACTION);
   if (!canManageStaff(level)) {
     return { ok: false, error: FORBIDDEN };
   }
@@ -1566,7 +1566,7 @@ export async function deleteStaff(
     return { ok: false, error: { code: "blocked", message: access.message } };
   }
 
-  const level = getAcademyPermissionLevel(access.membershipRole, ACADEMY_STAFF_ACTION);
+  const level = getAcademyPermissionLevel(access, ACADEMY_STAFF_ACTION);
   if (!canManageStaff(level)) {
     return { ok: false, error: FORBIDDEN };
   }

@@ -103,7 +103,7 @@ export async function listAssignedBranches(
     return { ok: false, error: { code: "blocked", message: access.message } };
   }
 
-  const level = getAcademyPermissionLevel(access.membershipRole, ACADEMY_STAFF_ACTION);
+  const level = getAcademyPermissionLevel(access, ACADEMY_STAFF_ACTION);
   if (!canManageStaff(level)) {
     return { ok: false, error: FORBIDDEN };
   }
@@ -353,7 +353,7 @@ export async function assignStaffBranches(
     return { ok: false, error: { code: "blocked", message: access.message } };
   }
 
-  const level = getAcademyPermissionLevel(access.membershipRole, ACADEMY_STAFF_ACTION);
+  const level = getAcademyPermissionLevel(access, ACADEMY_STAFF_ACTION);
   if (!canManageStaff(level)) {
     return { ok: false, error: FORBIDDEN };
   }
@@ -556,7 +556,7 @@ export async function setStaffWorkplace(
   if (access.level === "blocked") {
     return { ok: false, error: { code: "blocked", message: access.message } };
   }
-  if (!canManageStaff(getAcademyPermissionLevel(access.membershipRole, ACADEMY_STAFF_ACTION))) {
+  if (!canManageStaff(getAcademyPermissionLevel(access, ACADEMY_STAFF_ACTION))) {
     return { ok: false, error: FORBIDDEN };
   }
   if (!z.string().uuid().safeParse(staffProfileId).success) {

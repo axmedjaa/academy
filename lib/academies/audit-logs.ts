@@ -77,7 +77,7 @@ export async function getAcademyAuditLogs(
     return { ok: false, error: { code: "blocked", message: access.message } };
   }
 
-  if (!hasAcademyPermission(access.membershipRole, ACADEMY_AUDIT_LOG_ACTION)) {
+  if (!hasAcademyPermission(access, ACADEMY_AUDIT_LOG_ACTION)) {
     return { ok: false, error: { code: "forbidden", message: FORBIDDEN_MESSAGE } };
   }
 

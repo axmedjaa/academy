@@ -109,7 +109,7 @@ export default async function AcademyIdCardsPage({
     const studentNumber = student?.studentNumber ?? "";
     // The QR holds only what is printed on the card (student and card number).
     const qrDataUrl = card ? await QRCode.toDataURL(`DARDAR-ID|${studentNumber}|${card.cardNumber}`, { margin: 0, width: 160 }) : null;
-    const studentsLevel = gate.level === "blocked" ? "none" : getAcademyPermissionLevel(gate.membershipRole, ACADEMY_STUDENTS_ACTION);
+    const studentsLevel = gate.level === "blocked" ? "none" : getAcademyPermissionLevel(gate, ACADEMY_STUDENTS_ACTION);
     const canEditPhoto = studentsLevel === "full" || studentsLevel === "manage";
 
     return (

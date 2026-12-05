@@ -12,6 +12,7 @@ import { checkAcademyAccessForContext } from "@/lib/academies/access-gate";
 import {
   ACADEMY_SETTINGS_ACTION,
   getAcademyPermissionLevel,
+  canEditSettings,
   hasAcademyPermission,
 } from "@/lib/auth/academy-permissions";
 import { recordAudit } from "@/lib/audit";
@@ -181,7 +182,7 @@ export async function getAcademySettings(
   // Multi-branch: the academy profile is academy-wide — read-only without
   // all-branch access.
   const permissionLevel = viewOnlyWithoutAllBranches(
-    getAcademyPermissionLevel(access.membershipRole, ACADEMY_SETTINGS_ACTION),
+    getAcademyPermissionLevel(access, ACADEMY_SETTINGS_ACTION),
     access.academyWide,
   );
   if (permissionLevel === "none") {
@@ -221,7 +222,8 @@ export async function updateAcademySettings(
     return { ok: false, error: { code: "blocked", message: access.message } };
   }
 
-  if (!hasAcademyPermission(access.membershipRole, ACADEMY_SETTINGS_ACTION) || !access.academyWide) {
+  // "view" (an owner-set limit) can read settings but not change them.
+  if (!canEditSettings(access) || !access.academyWide) {
     return { ok: false, error: FORBIDDEN };
   }
 
@@ -361,7 +363,7 @@ export async function getOwnAcademyUsage(
     return { ok: false, error: { code: "blocked", message: access.message } };
   }
 
-  if (!hasAcademyPermission(access.membershipRole, ACADEMY_SETTINGS_ACTION)) {
+  if (!hasAcademyPermission(access, ACADEMY_SETTINGS_ACTION)) {
     return { ok: false, error: FORBIDDEN };
   }
 

@@ -83,10 +83,11 @@
 import { cache } from "react";
 import { and, desc, eq, notExists, sql } from "drizzle-orm";
 import { db } from "@/lib/db";
-import { academies, academyMemberships, academySubscriptions, staffProfiles } from "@/lib/db/schema";
+import { academies, academyMemberships, academyRolePermissionLimits, academySubscriptions, staffProfiles } from "@/lib/db/schema";
 import { recordAudit } from "@/lib/audit";
 import type { AuthContext } from "@/lib/auth/auth-context";
 import type { AcademyRole } from "@/lib/auth/roles";
+import type { PermissionLimits } from "@/lib/auth/academy-permissions";
 import {
   computeLazySubscriptionStatus,
   GRACE_PERIOD_DAYS,
@@ -131,6 +132,10 @@ export interface AcademyAccessAllowed {
    * lib/academies/branch-access.ts, which every branch-scoped read and
    * write uses). */
   academyWide: boolean;
+  /** The academy owner's Hidden/View limits for this member's role
+   * (Settings > Permissions), keyed by permission row. Pass this whole
+   * access result to getAcademyPermissionLevel so they are applied. */
+  permissionLimits: PermissionLimits;
   /** Only set at the "grace" level — the persistent banner copy (DESIGN.md §11.1). */
   message?: string;
   /** Only set at the "grace" level, when the subscription's `ends_at` is known. */
@@ -216,11 +221,12 @@ function resolveAccessForStatus(
   now: Date,
   academy: AcademyAccessAllowed["academy"],
   academyWide: boolean,
+  permissionLimits: PermissionLimits,
 ): AcademyAccessResult {
   switch (status) {
     case "trial":
     case "active":
-      return { level: "full", academyId, membershipRole, subscriptionStatus: status, academy, academyWide };
+      return { level: "full", academyId, membershipRole, subscriptionStatus: status, academy, academyWide, permissionLimits };
 
     case "past_due": {
       const daysRemaining = graceDaysRemaining(endsAt, now);
@@ -235,6 +241,7 @@ function resolveAccessForStatus(
         subscriptionStatus: status,
         academy,
         academyWide,
+        permissionLimits,
         graceDaysRemaining: daysRemaining ?? undefined,
         message,
       };
@@ -365,6 +372,13 @@ export async function checkAcademyAccess(
       subscriptionStatus: latestSubscription.status,
       subscriptionTrialEndsAt: latestSubscription.trialEndsAt,
       subscriptionEndsAt: latestSubscription.endsAt,
+      // The owner's limits for this member's role, in the same round trip.
+      permissionLimits: sql<Record<string, "hidden" | "view"> | null>`(
+        SELECT json_object_agg(${academyRolePermissionLimits.action}, ${academyRolePermissionLimits.level})
+        FROM ${academyRolePermissionLimits}
+        WHERE ${academyRolePermissionLimits.academyId} = ${academyMemberships.academyId}
+          AND ${academyRolePermissionLimits.role} = ${academyMemberships.role}
+      )`,
     })
     .from(academyMemberships)
     .leftJoin(academies, eq(academies.id, academyMemberships.academyId))
@@ -453,6 +467,7 @@ export async function checkAcademyAccess(
     // academyRowId is non-null here (checked above), so name is too.
     { name: membership.academyName ?? "", logoRef: membership.academyLogoRef },
     membership.role === "academy_owner" || membership.academyWideGrant,
+    membership.role === "academy_owner" ? {} : (membership.permissionLimits ?? {}),
   );
 }
 

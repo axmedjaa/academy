@@ -71,8 +71,7 @@ export default async function AcademyReportsPage({
 
   const access = await checkAcademyAccessForContext(context);
   if (access.level === "blocked") return <PageMessage title="Access unavailable" message={access.message} />;
-  const role = access.membershipRole;
-  const level = (action: string) => getAcademyPermissionLevel(role, action);
+  const level = (action: string) => getAcademyPermissionLevel(access, action);
 
   const tabs: ReportTab[] = [];
   if (level(ACADEMY_STUDENTS_ACTION) !== "none") tabs.push("student");

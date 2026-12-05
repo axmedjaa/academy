@@ -74,12 +74,12 @@ export default async function AcademyFinancePage({
   if (access.level === "blocked") {
     return <PageMessage title="Access unavailable" message={access.message} />;
   }
-  const { academyId, membershipRole } = access;
+  const { academyId } = access;
 
   const tabs: FinanceTab[] = [];
-  if (getAcademyPermissionLevel(membershipRole, ACADEMY_STUDENT_PAYMENTS_ACTION) !== "none") tabs.push("charges", "payments");
-  if (getAcademyPermissionLevel(membershipRole, ACADEMY_INCOME_ACTION) !== "none") tabs.push("income");
-  if (getAcademyPermissionLevel(membershipRole, ACADEMY_EXPENSES_ACTION) !== "none") tabs.push("expenses");
+  if (getAcademyPermissionLevel(access, ACADEMY_STUDENT_PAYMENTS_ACTION) !== "none") tabs.push("charges", "payments");
+  if (getAcademyPermissionLevel(access, ACADEMY_INCOME_ACTION) !== "none") tabs.push("income");
+  if (getAcademyPermissionLevel(access, ACADEMY_EXPENSES_ACTION) !== "none") tabs.push("expenses");
   if (tabs.length === 0) {
     return <PageMessage title="Access denied" message="You don't have permission to view this page." />;
   }

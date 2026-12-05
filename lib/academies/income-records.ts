@@ -180,7 +180,7 @@ async function resolveIncomeAccess(actorContext: AuthContext): Promise<ResolveIn
     return { ok: false, error: { code: "blocked", message: access.message } };
   }
 
-  const permissionLevel = getAcademyPermissionLevel(access.membershipRole, ACADEMY_INCOME_ACTION);
+  const permissionLevel = getAcademyPermissionLevel(access, ACADEMY_INCOME_ACTION);
   if (permissionLevel === "none") {
     return { ok: false, error: FORBIDDEN };
   }

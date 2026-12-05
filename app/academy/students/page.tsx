@@ -97,7 +97,7 @@ export default async function AcademyStudentsPage({
   // permission rule searchStudents uses (the gate is cached per request).
   const access = await checkAcademyAccessForContext(context);
   const canManageByRole =
-    access.level !== "blocked" && canManageStudents(getAcademyPermissionLevel(access.membershipRole, STUDENTS_PERMISSION_ACTION));
+    access.level !== "blocked" && canManageStudents(getAcademyPermissionLevel(access, STUDENTS_PERMISSION_ACTION));
   const overviewPromise = getStudentsOverview(context, { branchId: branchId || undefined });
   const [overviewResult, result, branchesResult, enrollOptions, programBatchResult] = await Promise.all([
     overviewPromise,
@@ -144,7 +144,7 @@ export default async function AcademyStudentsPage({
   // recordFeePeriodPayment itself requires), independent of student edit.
   const canManagePayments =
     access.level !== "blocked" &&
-    canManageFeePeriodPayments(getAcademyPermissionLevel(access.membershipRole, ACADEMY_FEE_PERIODS_ACTION));
+    canManageFeePeriodPayments(getAcademyPermissionLevel(access, ACADEMY_FEE_PERIODS_ACTION));
 
   // Signed photo URLs are resolved server-side (R2 credentials never reach
   // the browser); a missing entry falls back to initials.

@@ -68,7 +68,7 @@ async function resolveBooksAccess(actorContext: AuthContext): Promise<ResolveBoo
   // Multi-branch: the book catalogue and stock are academy-wide — read-only
   // without all-branch access (sales stay branch-scoped in book-sales.ts).
   const permissionLevel = viewOnlyWithoutAllBranches(
-    getAcademyPermissionLevel(access.membershipRole, ACADEMY_BOOKS_ACTION),
+    getAcademyPermissionLevel(access, ACADEMY_BOOKS_ACTION),
     access.academyWide,
   );
   if (permissionLevel === "none") {

@@ -88,7 +88,7 @@ type ResolveAccessResult = { ok: true; access: ResolvedAccess } | { ok: false; e
 async function resolveAccess(actorContext: AuthContext): Promise<ResolveAccessResult> {
   const access = await checkAcademyAccessForContext(actorContext);
   if (access.level === "blocked") return { ok: false, error: { code: "blocked", message: access.message } };
-  const permissionLevel = getAcademyPermissionLevel(access.membershipRole, ACADEMY_BOOKS_ACTION);
+  const permissionLevel = getAcademyPermissionLevel(access, ACADEMY_BOOKS_ACTION);
   if (permissionLevel === "none") return { ok: false, error: FORBIDDEN };
   return { ok: true, access: { academyId: access.academyId, membershipRole: access.membershipRole, permissionLevel, scope: await getBranchScope(access, actorContext.userId) } };
 }

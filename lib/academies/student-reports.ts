@@ -213,7 +213,7 @@ export async function getStudentReports(
   const filters = parsed.data;
   const { academyId, membershipRole } = access;
 
-  const level = getAcademyPermissionLevel(membershipRole, ACADEMY_STUDENTS_ACTION);
+  const level = getAcademyPermissionLevel(access, ACADEMY_STUDENTS_ACTION);
   if (level === "none") {
     return { ok: false, error: FORBIDDEN };
   }
@@ -393,9 +393,8 @@ export async function getStudentDashboardCounts(
       error: { code: "validation", message: parsed.error.issues[0]?.message ?? "Invalid filters." },
     };
   }
-  const { membershipRole } = access;
 
-  if (getAcademyPermissionLevel(membershipRole, ACADEMY_STUDENTS_ACTION) === "none") {
+  if (getAcademyPermissionLevel(access, ACADEMY_STUDENTS_ACTION) === "none") {
     return { ok: false, error: FORBIDDEN };
   }
 

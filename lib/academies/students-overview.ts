@@ -69,8 +69,8 @@ export async function getStudentsOverview(
 ): Promise<GetStudentsOverviewResult> {
   const access = await checkAcademyAccessForContext(actorContext);
   if (access.level === "blocked") return { ok: false };
-  const { academyId, membershipRole } = access;
-  if (getAcademyPermissionLevel(membershipRole, ACADEMY_STUDENTS_ACTION) === "none") return { ok: false };
+  const { academyId } = access;
+  if (getAcademyPermissionLevel(access, ACADEMY_STUDENTS_ACTION) === "none") return { ok: false };
 
   const empty: StudentsOverview = {
     total: 0, active: 0, archived: 0, enrolled: 0, needsEnrollment: 0, batches: [], noBatch: 0, byBranch: {}, byMonth: [], byPeriod: emptyPeriods(), finance: null,
@@ -86,8 +86,8 @@ export async function getStudentsOverview(
   const scopeWhere = and(...scope.conditions);
   const scopedStudentIds = db.select({ id: students.id }).from(students).where(scopeWhere);
 
-  const canSeeFees = getAcademyPermissionLevel(membershipRole, ACADEMY_FEE_PERIODS_ACTION) !== "none";
-  const canSeeCharges = getAcademyPermissionLevel(membershipRole, ACADEMY_STUDENT_PAYMENTS_ACTION) !== "none";
+  const canSeeFees = getAcademyPermissionLevel(access, ACADEMY_FEE_PERIODS_ACTION) !== "none";
+  const canSeeCharges = getAcademyPermissionLevel(access, ACADEMY_STUDENT_PAYMENTS_ACTION) !== "none";
 
   // "Enrolled" = has an active enrollment in this academy whose batch also
   // belongs to this academy — the same join the batch counts below use.

@@ -648,7 +648,7 @@ export async function getStudentPaymentTotals(
     };
   }
 
-  if (getAcademyPermissionLevel(access.membershipRole, ACADEMY_STUDENT_PAYMENTS_ACTION) === "none") {
+  if (getAcademyPermissionLevel(access, ACADEMY_STUDENT_PAYMENTS_ACTION) === "none") {
     return { ok: true, totals: { visible: false } };
   }
   const totalsScope = await getBranchScope(access, actorContext.userId);
@@ -694,11 +694,11 @@ export async function getFinanceReports(
   const filters: ParsedFinanceReportFilters = reportScope.academyWide
     ? parsed.data
     : { ...parsed.data, scopeBranchIds: reportScope.branchIds };
-  const { academyId, membershipRole } = access;
+  const { academyId } = access;
 
-  const studentPaymentsLevel = getAcademyPermissionLevel(membershipRole, ACADEMY_STUDENT_PAYMENTS_ACTION);
-  const incomeLevel = getAcademyPermissionLevel(membershipRole, ACADEMY_INCOME_ACTION);
-  const expensesLevel = getAcademyPermissionLevel(membershipRole, ACADEMY_EXPENSES_ACTION);
+  const studentPaymentsLevel = getAcademyPermissionLevel(access, ACADEMY_STUDENT_PAYMENTS_ACTION);
+  const incomeLevel = getAcademyPermissionLevel(access, ACADEMY_INCOME_ACTION);
+  const expensesLevel = getAcademyPermissionLevel(access, ACADEMY_EXPENSES_ACTION);
 
   const [studentPaymentsSection, incomeSection, expensesSection] = await Promise.all([
     studentPaymentsLevel !== "none"

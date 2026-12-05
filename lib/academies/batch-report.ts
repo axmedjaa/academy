@@ -118,13 +118,13 @@ async function getResults(academyId: string, batchId: string): Promise<NonNullab
 export async function getBatchReport(actorContext: AuthContext, batchId: string): Promise<GetBatchReportResult> {
   const [access, batch] = await Promise.all([checkAcademyAccessForContext(actorContext), getBatch(actorContext, batchId)]);
   if (access.level === "blocked" || !batch.ok) return { ok: false };
-  const { academyId, membershipRole } = access;
+  const { academyId } = access;
 
-  const canSeeFees = getAcademyPermissionLevel(membershipRole, ACADEMY_FEE_PERIODS_ACTION) !== "none";
-  const examsLevel = getAcademyPermissionLevel(membershipRole, ACADEMY_EXAMS_ACTION);
+  const canSeeFees = getAcademyPermissionLevel(access, ACADEMY_FEE_PERIODS_ACTION) !== "none";
+  const examsLevel = getAcademyPermissionLevel(access, ACADEMY_EXAMS_ACTION);
   let canSeeResults =
     ["full", "manage", "enter_marks"].includes(examsLevel) ||
-    getAcademyPermissionLevel(membershipRole, ACADEMY_RESULTS_ACTION) === "approve";
+    getAcademyPermissionLevel(access, ACADEMY_RESULTS_ACTION) === "approve";
   if (canSeeResults) {
     const allowedBatchIds = await getAllowedBatchIds(db, access, actorContext.userId);
     canSeeResults = allowedBatchIds === null || allowedBatchIds.includes(batchId);

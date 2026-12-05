@@ -304,8 +304,7 @@ async function resolveBatchAccess(actorContext: AuthContext): Promise<ResolveBat
     return { ok: false, error: { code: "blocked", message: access.message } };
   }
 
-  const permissionLevel = getAcademyPermissionLevel(
-    access.membershipRole,
+  const permissionLevel = getAcademyPermissionLevel(access,
     ACADEMY_COURSES_BATCHES_ACTION,
   );
   if (permissionLevel === "none") {

@@ -3,7 +3,7 @@ import { checkStorageAllowance, enforceStoredUploadWithinAllowance, storageFullM
 import { db } from "@/lib/db";
 import { academies } from "@/lib/db/schema";
 import { checkAcademyAccessForContext } from "@/lib/academies/access-gate";
-import { ACADEMY_SETTINGS_ACTION, hasAcademyPermission } from "@/lib/auth/academy-permissions";
+import { canEditSettings } from "@/lib/auth/academy-permissions";
 import { recordAudit } from "@/lib/audit";
 import { logger } from "@/lib/logger";
 import { deleteObject, getDownloadUrl, getUploadUrl } from "@/lib/storage/client";
@@ -87,7 +87,7 @@ async function resolveAuthorizedAcademy(
   }
   // Multi-branch: the academy logo is academy-wide — changing it needs
   // all-branch access.
-  if (!hasAcademyPermission(access.membershipRole, ACADEMY_SETTINGS_ACTION) || !access.academyWide) {
+  if (!canEditSettings(access) || !access.academyWide) {
     return { ok: false, error: FORBIDDEN };
   }
   return { ok: true, academyId: access.academyId, membershipRole: access.membershipRole };

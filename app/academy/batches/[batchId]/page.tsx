@@ -169,7 +169,7 @@ export default async function BatchDetailPage({ params }: { params: Promise<{ ba
   // fee); a course-based batch takes individual course enrollments.
   const programBatch = batch.programId && programBatchesResult.ok ? (programBatchesResult.batches.find((b) => b.batchId === batch.id) ?? null) : null;
   const canRecordPayments =
-    access.level !== "blocked" && canManageFeePeriodPayments(getAcademyPermissionLevel(access.membershipRole, ACADEMY_FEE_PERIODS_ACTION));
+    access.level !== "blocked" && canManageFeePeriodPayments(getAcademyPermissionLevel(access, ACADEMY_FEE_PERIODS_ACTION));
   const enrollBatch: EnrollBatchOption | null =
     !batch.programId && (batch.status === "planned" || batch.status === "active") && batchCourses.length > 0
       ? {

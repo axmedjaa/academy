@@ -393,7 +393,7 @@ export async function submitResults(
   if (!resolved.ok) return resolved;
   const { academyId, membershipRole } = resolved.access;
 
-  const level = getAcademyPermissionLevel(membershipRole, ACADEMY_EXAMS_ACTION);
+  const level = getAcademyPermissionLevel(resolved.access, ACADEMY_EXAMS_ACTION);
   if (!canSubmitLevel(level)) {
     return { ok: false, error: FORBIDDEN };
   }
@@ -403,7 +403,7 @@ export async function submitResults(
   // approval_requests row. A Trainer, who may enter marks but not approve
   // or publish results, still sends them for review: that is Trainer's
   // permission boundary, not an extra approval step.
-  const approvesOwnSubmission = canApproveLevel(getAcademyPermissionLevel(membershipRole, ACADEMY_RESULTS_ACTION));
+  const approvesOwnSubmission = canApproveLevel(getAcademyPermissionLevel(resolved.access, ACADEMY_RESULTS_ACTION));
 
   const parsedExamId = z.string().uuid().safeParse(examId);
   if (!parsedExamId.success) return { ok: false, error: EXAM_NOT_FOUND };
@@ -585,7 +585,7 @@ export async function approveResult(
   if (!resolved.ok) return resolved;
   const { academyId, membershipRole } = resolved.access;
 
-  const level = getAcademyPermissionLevel(membershipRole, ACADEMY_RESULTS_ACTION);
+  const level = getAcademyPermissionLevel(resolved.access, ACADEMY_RESULTS_ACTION);
   if (!canApproveLevel(level)) {
     return { ok: false, error: FORBIDDEN };
   }
@@ -679,7 +679,7 @@ export async function rejectResult(
   if (!resolved.ok) return resolved;
   const { academyId, membershipRole } = resolved.access;
 
-  const level = getAcademyPermissionLevel(membershipRole, ACADEMY_RESULTS_ACTION);
+  const level = getAcademyPermissionLevel(resolved.access, ACADEMY_RESULTS_ACTION);
   if (!canApproveLevel(level)) {
     return { ok: false, error: FORBIDDEN };
   }
@@ -790,7 +790,7 @@ export async function publishResults(
   if (!resolved.ok) return resolved;
   const { academyId, membershipRole } = resolved.access;
 
-  const level = getAcademyPermissionLevel(membershipRole, ACADEMY_RESULTS_ACTION);
+  const level = getAcademyPermissionLevel(resolved.access, ACADEMY_RESULTS_ACTION);
   if (!canApproveLevel(level)) {
     return { ok: false, error: FORBIDDEN };
   }
@@ -1032,10 +1032,10 @@ export async function listResults(
 ): Promise<ListResultsResult> {
   const resolved = await resolveResultAccess(actorContext);
   if (!resolved.ok) return resolved;
-  const { academyId, membershipRole } = resolved.access;
+  const { academyId } = resolved.access;
 
-  const submitLevel = getAcademyPermissionLevel(membershipRole, ACADEMY_EXAMS_ACTION);
-  const approveLevel = getAcademyPermissionLevel(membershipRole, ACADEMY_RESULTS_ACTION);
+  const submitLevel = getAcademyPermissionLevel(resolved.access, ACADEMY_EXAMS_ACTION);
+  const approveLevel = getAcademyPermissionLevel(resolved.access, ACADEMY_RESULTS_ACTION);
   if (!canSubmitLevel(submitLevel) && !canApproveLevel(approveLevel)) {
     return { ok: false, error: FORBIDDEN };
   }
@@ -1108,10 +1108,10 @@ export type GetResultResult =
 export async function getResult(actorContext: AuthContext, resultId: string): Promise<GetResultResult> {
   const resolved = await resolveResultAccess(actorContext);
   if (!resolved.ok) return resolved;
-  const { academyId, membershipRole } = resolved.access;
+  const { academyId } = resolved.access;
 
-  const submitLevel = getAcademyPermissionLevel(membershipRole, ACADEMY_EXAMS_ACTION);
-  const approveLevel = getAcademyPermissionLevel(membershipRole, ACADEMY_RESULTS_ACTION);
+  const submitLevel = getAcademyPermissionLevel(resolved.access, ACADEMY_EXAMS_ACTION);
+  const approveLevel = getAcademyPermissionLevel(resolved.access, ACADEMY_RESULTS_ACTION);
   if (!canSubmitLevel(submitLevel) && !canApproveLevel(approveLevel)) {
     return { ok: false, error: FORBIDDEN };
   }

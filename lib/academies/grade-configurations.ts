@@ -304,7 +304,7 @@ async function resolveGradeConfigAccess(
 
   // Multi-branch: academy-wide catalogue — read-only without all-branch access.
   const permissionLevel = viewOnlyWithoutAllBranches(
-    getAcademyPermissionLevel(access.membershipRole, ACADEMY_GRADE_BANDS_ACTION),
+    getAcademyPermissionLevel(access, ACADEMY_GRADE_BANDS_ACTION),
     access.academyWide,
   );
   if (permissionLevel === "none") {

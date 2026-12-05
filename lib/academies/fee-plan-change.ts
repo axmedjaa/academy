@@ -110,7 +110,7 @@ type Access = { academyId: string; membershipRole: AcademyRole; userId: string; 
 async function resolveAccess(actorContext: AuthContext, manage: boolean): Promise<{ ok: true; access: Access } | { ok: false; error: FeePlanChangeError }> {
   const access = await checkAcademyAccessForContext(actorContext);
   if (access.level === "blocked") return { ok: false, error: { code: "blocked", message: access.message } };
-  const level = getAcademyPermissionLevel(access.membershipRole, ACADEMY_FEE_PERIODS_ACTION);
+  const level = getAcademyPermissionLevel(access, ACADEMY_FEE_PERIODS_ACTION);
   if (level === "none" || (manage && level !== "full" && level !== "manage")) return { ok: false, error: FORBIDDEN };
   return {
     ok: true,
