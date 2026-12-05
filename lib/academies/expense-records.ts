@@ -259,7 +259,7 @@ async function resolveExpenseAccess(actorContext: AuthContext): Promise<ResolveE
     return { ok: false, error: { code: "blocked", message: access.message } };
   }
 
-  const permissionLevel = getAcademyPermissionLevel(access.membershipRole, ACADEMY_EXPENSES_ACTION);
+  const permissionLevel = getAcademyPermissionLevel(access, ACADEMY_EXPENSES_ACTION);
   if (!canView(permissionLevel)) {
     return { ok: false, error: FORBIDDEN };
   }

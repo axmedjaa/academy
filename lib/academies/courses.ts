@@ -324,7 +324,7 @@ async function resolveCourseAccess(
 
   // Multi-branch: academy-wide catalogue — read-only without all-branch access.
   const permissionLevel = viewOnlyWithoutAllBranches(
-    getAcademyPermissionLevel(access.membershipRole, ACADEMY_COURSES_BATCHES_ACTION),
+    getAcademyPermissionLevel(access, ACADEMY_COURSES_BATCHES_ACTION),
     access.academyWide,
   );
   if (permissionLevel === "none") {

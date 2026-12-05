@@ -75,7 +75,7 @@ interface Access {
 async function resolveAccess(actorContext: AuthContext): Promise<{ ok: true; access: Access } | { ok: false; error: BookOrderError }> {
   const access = await checkAcademyAccessForContext(actorContext);
   if (access.level === "blocked") return { ok: false, error: { code: "blocked", message: access.message } };
-  const level = getAcademyPermissionLevel(access.membershipRole, ACADEMY_BOOKS_ACTION);
+  const level = getAcademyPermissionLevel(access, ACADEMY_BOOKS_ACTION);
   if (level === "none") return { ok: false, error: { code: "forbidden", message: "You don't have permission to view book orders." } };
   return {
     ok: true,

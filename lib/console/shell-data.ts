@@ -92,7 +92,7 @@ export async function getAcademyConsoleShellData(
   return {
     console: "academy",
     brand: { title: access.academy.name || "Academy", subtitle: "Academy Console", logoUrl },
-    groups: groupNavItems(getVisibleAcademyNavItems(role)).map((group) => ({
+    groups: groupNavItems(getVisibleAcademyNavItems(access)).map((group) => ({
       title: group.title,
       items: group.items.map(({ key, label, href, icon, matchPrefixes }) => ({ key, label, href, icon, matchPrefixes })),
     })),
@@ -107,7 +107,7 @@ export async function getAcademyConsoleShellData(
       viewAllHref: "/academy/notifications",
     },
     search:
-      getAcademyPermissionLevel(role, ACADEMY_STUDENTS_ACTION) !== "none"
+      getAcademyPermissionLevel(access, ACADEMY_STUDENTS_ACTION) !== "none"
         ? { placeholder: "Search students", label: "Search students by name or number" }
         : null,
     // Academy-wide roles see every branch, which says nothing new (the

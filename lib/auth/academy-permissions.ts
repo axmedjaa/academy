@@ -179,7 +179,7 @@ const ACADEMY_PERMISSIONS: Record<
  * Master Permission Matrix legend's `—` = "never visible/callable, not
  * merely hidden".
  */
-export function getAcademyPermissionLevel(
+export function getRoleDefaultPermissionLevel(
   role: AcademyRole,
   action: string,
 ): AcademyPermissionLevel {
@@ -187,19 +187,63 @@ export function getAcademyPermissionLevel(
 }
 
 /**
- * The boolean the task brief asks for: "does this role have any access to
- * this action at all". For every action populated in this table today
- * (just `academy.settings`), the only two non-`"none"` levels that exist
- * (`full`, `view_edit`) both permit viewing *and* editing — see the
- * `manager` comment above — so this single boolean is sufficient for
- * `updateAcademySettings` and `getOwnAcademyUsage` to gate on directly.
- * A later item whose action legitimately splits view-only from edit
- * capability (e.g. a `View`-only role on some other row) should call
- * `getAcademyPermissionLevel` directly rather than stretching this
- * function's meaning.
+ * A limit the academy owner set for one role on one permission row
+ * (Settings > Permissions, stored in academy_role_permission_limits).
+ * "hidden" removes the access, "view" makes it read-only. A limit only
+ * ever takes access away: it can never raise a role above its built-in
+ * level.
  */
-export function hasAcademyPermission(role: AcademyRole, action: string): boolean {
-  return getAcademyPermissionLevel(role, action) !== "none";
+export type PermissionLimit = "hidden" | "view";
+export type PermissionLimits = Readonly<Partial<Record<string, PermissionLimit>>>;
+
+/**
+ * Who is asking: the member's role plus their academy's limits for that
+ * role. Pass the access result from checkAcademyAccessForContext (it
+ * carries both). A bare role is deliberately not accepted, so no check can
+ * skip the owner's limits by accident.
+ */
+export interface AcademyPermissionSubject {
+  membershipRole: AcademyRole;
+  permissionLimits?: PermissionLimits;
+}
+
+/** Roles the academy owner can limit. The owner is never limited. */
+export const LIMITABLE_ACADEMY_ROLES = ["academy_admin", "manager", "trainer"] as const satisfies readonly AcademyRole[];
+export type LimitableAcademyRole = (typeof LIMITABLE_ACADEMY_ROLES)[number];
+
+export function isLimitableAcademyRole(role: string): role is LimitableAcademyRole {
+  return (LIMITABLE_ACADEMY_ROLES as readonly string[]).includes(role);
+}
+
+/** The built-in level with one limit applied. */
+export function applyPermissionLimit(
+  level: AcademyPermissionLevel,
+  limit: PermissionLimit | undefined,
+): AcademyPermissionLevel {
+  if (limit === "hidden") return "none";
+  if (limit === "view" && level !== "none") return "view";
+  return level;
+}
+
+/**
+ * The level this member actually holds on `action`: their role's built-in
+ * level, lowered by any limit the academy owner set for that role.
+ */
+export function getAcademyPermissionLevel(
+  subject: AcademyPermissionSubject,
+  action: string,
+): AcademyPermissionLevel {
+  const level = getRoleDefaultPermissionLevel(subject.membershipRole, action);
+  if (!isLimitableAcademyRole(subject.membershipRole)) return level;
+  return applyPermissionLimit(level, subject.permissionLimits?.[action]);
+}
+
+/**
+ * True when the member has any access to `action` at all (including
+ * read-only). Never use this to allow a change: a "view" level passes it.
+ */
+export function hasAcademyPermission(subject: AcademyPermissionSubject, action: string): boolean {
+  return getAcademyPermissionLevel(subject, action) !== "none";
 }
 
 /**
@@ -656,3 +700,37 @@ ACADEMY_PERMISSIONS.manager[ACADEMY_RESOURCES_ACTION] = "manage";
 ACADEMY_PERMISSIONS.admissions_officer[ACADEMY_RESOURCES_ACTION] = "view";
 ACADEMY_PERMISSIONS.finance_officer[ACADEMY_RESOURCES_ACTION] = "view";
 ACADEMY_PERMISSIONS.trainer[ACADEMY_RESOURCES_ACTION] = "view";
+
+/**
+ * The rows of Settings > Permissions, in screen order: one per permission
+ * row in the table above. Each row's "Manage" option is the role's
+ * built-in level, so the screen can only lower access.
+ */
+export const PERMISSION_MODULES: readonly { action: string; label: string; description: string }[] = [
+  { action: ACADEMY_STUDENTS_ACTION, label: "Students", description: "Students and admissions" },
+  { action: ACADEMY_STUDENT_ID_CARDS_ACTION, label: "ID cards", description: "Student ID cards" },
+  { action: ACADEMY_STAFF_ACTION, label: "Staff", description: "Staff members and invitations" },
+  { action: "academy.branches", label: "Branches", description: "Branches" },
+  { action: ACADEMY_COURSES_BATCHES_ACTION, label: "Programs and batches", description: "Programs, courses, batches and timetable" },
+  { action: ACADEMY_EXAMS_ACTION, label: "Exams", description: "Exams and marks" },
+  { action: ACADEMY_GRADE_BANDS_ACTION, label: "Grades", description: "Grade bands" },
+  { action: ACADEMY_RESULTS_ACTION, label: "Results", description: "Approving and publishing results" },
+  { action: ACADEMY_STUDENT_PAYMENTS_ACTION, label: "Student payments", description: "Charges, payments and refunds" },
+  { action: ACADEMY_FEE_PERIODS_ACTION, label: "Fee periods", description: "Monthly fees" },
+  { action: ACADEMY_INCOME_ACTION, label: "Income", description: "Other income" },
+  { action: ACADEMY_EXPENSES_ACTION, label: "Expenses", description: "Expenses" },
+  { action: ACADEMY_BOOKS_ACTION, label: "Books", description: "Books, stock, sales and orders" },
+  { action: ACADEMY_RESOURCES_ACTION, label: "Resources", description: "PDF library" },
+  { action: ACADEMY_CERTIFICATES_ACTION, label: "Certificates", description: "Certificates" },
+  { action: ACADEMY_SETTINGS_ACTION, label: "Settings", description: "Academy profile and logo" },
+  { action: ACADEMY_AUDIT_LOG_ACTION, label: "Audit log", description: "Audit log" },
+];
+
+export const PERMISSION_MODULE_ACTIONS: ReadonlySet<string> = new Set(PERMISSION_MODULES.map((m) => m.action));
+
+/** True when the member may change the academy profile and logo: any
+ * settings access except the read-only "view". */
+export function canEditSettings(subject: AcademyPermissionSubject): boolean {
+  const level = getAcademyPermissionLevel(subject, ACADEMY_SETTINGS_ACTION);
+  return level !== "none" && level !== "view";
+}

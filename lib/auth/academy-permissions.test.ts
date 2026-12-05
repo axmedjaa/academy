@@ -16,7 +16,7 @@ import {
   ACADEMY_STUDENT_ID_CARDS_ACTION,
   ACADEMY_STUDENT_PAYMENTS_ACTION,
   ACADEMY_STUDENTS_ACTION,
-  getAcademyPermissionLevel,
+  getRoleDefaultPermissionLevel,
   hasAcademyPermission,
 } from "./academy-permissions";
 
@@ -28,27 +28,27 @@ import {
 // negative test").
 describe("hasAcademyPermission — academy.settings row", () => {
   it("grants academy_owner (Full)", () => {
-    expect(hasAcademyPermission("academy_owner", ACADEMY_SETTINGS_ACTION)).toBe(true);
+    expect(hasAcademyPermission({ membershipRole: "academy_owner" }, ACADEMY_SETTINGS_ACTION)).toBe(true);
   });
 
   it("grants academy_admin (Full)", () => {
-    expect(hasAcademyPermission("academy_admin", ACADEMY_SETTINGS_ACTION)).toBe(true);
+    expect(hasAcademyPermission({ membershipRole: "academy_admin" }, ACADEMY_SETTINGS_ACTION)).toBe(true);
   });
 
   it("grants manager (View/Edit)", () => {
-    expect(hasAcademyPermission("manager", ACADEMY_SETTINGS_ACTION)).toBe(true);
+    expect(hasAcademyPermission({ membershipRole: "manager" }, ACADEMY_SETTINGS_ACTION)).toBe(true);
   });
 
   it("denies admissions_officer", () => {
-    expect(hasAcademyPermission("admissions_officer", ACADEMY_SETTINGS_ACTION)).toBe(false);
+    expect(hasAcademyPermission({ membershipRole: "admissions_officer" }, ACADEMY_SETTINGS_ACTION)).toBe(false);
   });
 
   it("denies finance_officer", () => {
-    expect(hasAcademyPermission("finance_officer", ACADEMY_SETTINGS_ACTION)).toBe(false);
+    expect(hasAcademyPermission({ membershipRole: "finance_officer" }, ACADEMY_SETTINGS_ACTION)).toBe(false);
   });
 
   it("denies trainer", () => {
-    expect(hasAcademyPermission("trainer", ACADEMY_SETTINGS_ACTION)).toBe(false);
+    expect(hasAcademyPermission({ membershipRole: "trainer" }, ACADEMY_SETTINGS_ACTION)).toBe(false);
   });
 
   it("covers every ACADEMY_ROLES member (no role silently unhandled)", () => {
@@ -61,20 +61,20 @@ describe("hasAcademyPermission — academy.settings row", () => {
       trainer: false,
     };
     for (const role of ACADEMY_ROLES) {
-      expect(hasAcademyPermission(role, ACADEMY_SETTINGS_ACTION)).toBe(expected[role]);
+      expect(hasAcademyPermission({ membershipRole: role }, ACADEMY_SETTINGS_ACTION)).toBe(expected[role]);
     }
   });
 });
 
-describe("getAcademyPermissionLevel", () => {
+describe("getRoleDefaultPermissionLevel", () => {
   it("distinguishes Owner/Admin's 'full' from Manager's 'view_edit', even though both grant access", () => {
-    expect(getAcademyPermissionLevel("academy_owner", ACADEMY_SETTINGS_ACTION)).toBe("full");
-    expect(getAcademyPermissionLevel("academy_admin", ACADEMY_SETTINGS_ACTION)).toBe("full");
-    expect(getAcademyPermissionLevel("manager", ACADEMY_SETTINGS_ACTION)).toBe("view_edit");
+    expect(getRoleDefaultPermissionLevel("academy_owner", ACADEMY_SETTINGS_ACTION)).toBe("full");
+    expect(getRoleDefaultPermissionLevel("academy_admin", ACADEMY_SETTINGS_ACTION)).toBe("full");
+    expect(getRoleDefaultPermissionLevel("manager", ACADEMY_SETTINGS_ACTION)).toBe("view_edit");
   });
 
   it("returns 'none' for a role with no entry for the action at all", () => {
-    expect(getAcademyPermissionLevel("trainer", ACADEMY_SETTINGS_ACTION)).toBe("none");
+    expect(getRoleDefaultPermissionLevel("trainer", ACADEMY_SETTINGS_ACTION)).toBe("none");
   });
 
   it("returns 'none' for an action nobody has been given a row for yet (future extension point)", () => {
@@ -85,8 +85,8 @@ describe("getAcademyPermissionLevel", () => {
     // claimed yet (Phase 5 Notifications/Reports, still unbuilt as of this
     // wave), to keep testing the fallback itself rather than a
     // since-populated row.
-    expect(getAcademyPermissionLevel("academy_owner", "academy.finance")).toBe("none");
-    expect(getAcademyPermissionLevel("manager", "academy.reports")).toBe("none");
+    expect(getRoleDefaultPermissionLevel("academy_owner", "academy.finance")).toBe("none");
+    expect(getRoleDefaultPermissionLevel("manager", "academy.reports")).toBe("none");
   });
 });
 
@@ -119,24 +119,24 @@ describe("Academy Owner rule — Owner and Academy Administrator hold every row'
   for (const role of ["academy_owner", "academy_admin"] as const) {
     for (const [action, level] of Object.entries(OWNER_TOP_LEVELS)) {
       it(`${role} holds "${level}" on ${action}`, () => {
-        expect(getAcademyPermissionLevel(role, action)).toBe(level);
+        expect(getRoleDefaultPermissionLevel(role, action)).toBe(level);
       });
     }
   }
 
   it("Owner and Academy Administrator are identical on every row", () => {
     for (const action of Object.keys(OWNER_TOP_LEVELS)) {
-      expect(getAcademyPermissionLevel("academy_admin", action)).toBe(getAcademyPermissionLevel("academy_owner", action));
+      expect(getRoleDefaultPermissionLevel("academy_admin", action)).toBe(getRoleDefaultPermissionLevel("academy_owner", action));
     }
   });
 
   it("Trainer rule: a trainer holds only students (view), courses/batches (assigned) and exams (enter marks)", () => {
-    const held = Object.keys(OWNER_TOP_LEVELS).filter((action) => getAcademyPermissionLevel("trainer", action) !== "none");
+    const held = Object.keys(OWNER_TOP_LEVELS).filter((action) => getRoleDefaultPermissionLevel("trainer", action) !== "none");
     expect(held.sort()).toEqual(
       ["academy.branches", ACADEMY_STUDENTS_ACTION, ACADEMY_COURSES_BATCHES_ACTION, ACADEMY_EXAMS_ACTION].sort(),
     );
-    expect(getAcademyPermissionLevel("trainer", ACADEMY_STUDENTS_ACTION)).toBe("view");
-    expect(getAcademyPermissionLevel("trainer", ACADEMY_EXAMS_ACTION)).toBe("enter_marks");
+    expect(getRoleDefaultPermissionLevel("trainer", ACADEMY_STUDENTS_ACTION)).toBe("view");
+    expect(getRoleDefaultPermissionLevel("trainer", ACADEMY_EXAMS_ACTION)).toBe("enter_marks");
     for (const action of [
       ACADEMY_STAFF_ACTION,
       ACADEMY_STUDENT_PAYMENTS_ACTION,
@@ -147,18 +147,18 @@ describe("Academy Owner rule — Owner and Academy Administrator hold every row'
       ACADEMY_BOOKS_ACTION,
       ACADEMY_RESULTS_ACTION,
     ]) {
-      expect(getAcademyPermissionLevel("trainer", action)).toBe("none");
+      expect(getRoleDefaultPermissionLevel("trainer", action)).toBe("none");
     }
   });
 
   it("no other role is widened on the finance rows", () => {
-    expect(getAcademyPermissionLevel("manager", ACADEMY_STUDENT_PAYMENTS_ACTION)).toBe("full");
-    expect(getAcademyPermissionLevel("manager", ACADEMY_EXPENSES_ACTION)).toBe("approve");
-    expect(getAcademyPermissionLevel("manager", ACADEMY_INCOME_ACTION)).toBe("manage");
-    expect(getAcademyPermissionLevel("manager", ACADEMY_BOOKS_ACTION)).toBe("manage");
-    expect(getAcademyPermissionLevel("finance_officer", ACADEMY_STUDENT_PAYMENTS_ACTION)).toBe("manage");
-    expect(getAcademyPermissionLevel("finance_officer", ACADEMY_EXPENSES_ACTION)).toBe("manage");
-    expect(getAcademyPermissionLevel("trainer", ACADEMY_INCOME_ACTION)).toBe("none");
-    expect(getAcademyPermissionLevel("admissions_officer", ACADEMY_STUDENT_PAYMENTS_ACTION)).toBe("none");
+    expect(getRoleDefaultPermissionLevel("manager", ACADEMY_STUDENT_PAYMENTS_ACTION)).toBe("full");
+    expect(getRoleDefaultPermissionLevel("manager", ACADEMY_EXPENSES_ACTION)).toBe("approve");
+    expect(getRoleDefaultPermissionLevel("manager", ACADEMY_INCOME_ACTION)).toBe("manage");
+    expect(getRoleDefaultPermissionLevel("manager", ACADEMY_BOOKS_ACTION)).toBe("manage");
+    expect(getRoleDefaultPermissionLevel("finance_officer", ACADEMY_STUDENT_PAYMENTS_ACTION)).toBe("manage");
+    expect(getRoleDefaultPermissionLevel("finance_officer", ACADEMY_EXPENSES_ACTION)).toBe("manage");
+    expect(getRoleDefaultPermissionLevel("trainer", ACADEMY_INCOME_ACTION)).toBe("none");
+    expect(getRoleDefaultPermissionLevel("admissions_officer", ACADEMY_STUDENT_PAYMENTS_ACTION)).toBe("none");
   });
 });

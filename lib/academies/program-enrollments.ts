@@ -148,9 +148,9 @@ async function resolveAccess(
       academyId: access.academyId,
       membershipRole: access.membershipRole,
       scope: await getBranchScope(access, actorContext.userId),
-      coursesLevel: getAcademyPermissionLevel(access.membershipRole, ACADEMY_COURSES_BATCHES_ACTION),
-      feeLevel: getAcademyPermissionLevel(access.membershipRole, ACADEMY_FEE_PERIODS_ACTION),
-      studentsLevel: getAcademyPermissionLevel(access.membershipRole, ACADEMY_STUDENTS_ACTION),
+      coursesLevel: getAcademyPermissionLevel(access, ACADEMY_COURSES_BATCHES_ACTION),
+      feeLevel: getAcademyPermissionLevel(access, ACADEMY_FEE_PERIODS_ACTION),
+      studentsLevel: getAcademyPermissionLevel(access, ACADEMY_STUDENTS_ACTION),
     },
   };
 }
@@ -809,7 +809,7 @@ export async function listStudentProgramEnrollments(
   const flags = {
     canRecordPayment: canManageLevel(access.feeLevel),
     canWithdraw: canManageEnrollments(access),
-    canRefund: canRecordCourseRefund(access.membershipRole),
+    canRefund: canRecordCourseRefund(access),
   };
   if (!z.string().uuid().safeParse(studentId).success) return { ok: true, enrollments: [], ...flags };
 
@@ -1161,7 +1161,7 @@ export async function withdrawFromProgram(
     return { ok: false, error: { code: "validation", message: parsed.error.issues[0]?.message ?? "Invalid input." } };
   }
   const { programEnrollmentId, reason, refund } = parsed.data;
-  if (refund && !canRecordCourseRefund(access.membershipRole)) {
+  if (refund && !canRecordCourseRefund(access)) {
     return { ok: false, error: { code: "forbidden", message: "Only the Academy Owner, Academy Administrator or a Manager can record a refund." } };
   }
   const refundedAt = refund ? new Date(refund.refundedAt.length === 10 ? `${refund.refundedAt}T12:00:00Z` : refund.refundedAt) : null;

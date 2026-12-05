@@ -414,6 +414,13 @@
       "when": 1795100000000,
       "tag": "0058_resources",
       "breakpoints": true
+    },
+    {
+      "idx": 59,
+      "version": "7",
+      "when": 1795200000000,
+      "tag": "0059_role_permission_limits",
+      "breakpoints": true
     }
   ]
 }

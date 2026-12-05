@@ -107,7 +107,7 @@ type ResolveResult = { ok: true; access: PreorderAccess } | { ok: false; error: 
 async function resolvePreorderAccess(actorContext: AuthContext): Promise<ResolveResult> {
   const access = await checkAcademyAccessForContext(actorContext);
   if (access.level === "blocked") return { ok: false, error: { code: "blocked", message: access.message } };
-  const level = getAcademyPermissionLevel(access.membershipRole, ACADEMY_BOOKS_ACTION);
+  const level = getAcademyPermissionLevel(access, ACADEMY_BOOKS_ACTION);
   if (level === "none") return { ok: false, error: { code: "forbidden", message: "You don't have permission to view book pre-orders." } };
   return {
     ok: true,

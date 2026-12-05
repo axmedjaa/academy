@@ -298,8 +298,7 @@ async function resolveStudentAccess(
     return { ok: false, error: { code: "blocked", message: access.message } };
   }
 
-  const permissionLevel = getAcademyPermissionLevel(
-    access.membershipRole,
+  const permissionLevel = getAcademyPermissionLevel(access,
     STUDENTS_PERMISSION_ACTION,
   );
   if (permissionLevel === "none") {

@@ -361,8 +361,7 @@ async function resolveStudentPaymentsAccess(
     return { ok: false, error: { code: "blocked", message: access.message } };
   }
 
-  const permissionLevel = getAcademyPermissionLevel(
-    access.membershipRole,
+  const permissionLevel = getAcademyPermissionLevel(access,
     ACADEMY_STUDENT_PAYMENTS_ACTION,
   );
   if (permissionLevel === "none") {

@@ -14,8 +14,8 @@ import {
   ACADEMY_STUDENT_ID_CARDS_ACTION,
   ACADEMY_STUDENTS_ACTION,
   getAcademyPermissionLevel,
+  type AcademyPermissionSubject,
 } from "@/lib/auth/academy-permissions";
-import type { AcademyRole } from "@/lib/auth/roles";
 
 /**
  * Academy Console navigation — Screen Inventory "Main navigation", from the
@@ -118,16 +118,17 @@ export const ACADEMY_NAV_ITEMS: readonly AcademyNavItem[] = [
  * also refuse a Trainer directly (app/academy/_shell/trainer-blocked.tsx). */
 export const TRAINER_NAV_KEYS: readonly string[] = ["dashboard", "students", "timetable", "exams", "results", "resources"];
 
-function isVisible(role: AcademyRole, item: AcademyNavItem): boolean {
-  if (role === "trainer" && !TRAINER_NAV_KEYS.includes(item.key)) return false;
+function isVisible(subject: AcademyPermissionSubject, item: AcademyNavItem): boolean {
+  if (subject.membershipRole === "trainer" && !TRAINER_NAV_KEYS.includes(item.key)) return false;
   if (item.requiredAction === null) return true;
-  if (getAcademyPermissionLevel(role, item.requiredAction) !== "none") return true;
-  return item.alternateAction !== undefined && getAcademyPermissionLevel(role, item.alternateAction) !== "none";
+  if (getAcademyPermissionLevel(subject, item.requiredAction) !== "none") return true;
+  return item.alternateAction !== undefined && getAcademyPermissionLevel(subject, item.alternateAction) !== "none";
 }
 
-/** Pure: role -> the exact nav items to render, in order. */
-export function getVisibleAcademyNavItems(role: AcademyRole): AcademyNavItem[] {
-  return ACADEMY_NAV_ITEMS.filter((item) => isVisible(role, item));
+/** Pure: member (role + the owner's limits) -> the exact nav items to
+ * render, in order. A row limited to "hidden" drops its items. */
+export function getVisibleAcademyNavItems(subject: AcademyPermissionSubject): AcademyNavItem[] {
+  return ACADEMY_NAV_ITEMS.filter((item) => isVisible(subject, item));
 }
 
 export interface NavGroup<T> {

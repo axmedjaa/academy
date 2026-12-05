@@ -70,7 +70,7 @@ export type ListBranchStaffResult =
 export async function listBranchStaff(actorContext: AuthContext, branchId: string): Promise<ListBranchStaffResult> {
   const access = await checkAcademyAccessForContext(actorContext);
   if (access.level === "blocked") return { ok: false, error: { code: "blocked", message: access.message } };
-  const staffLevel = getAcademyPermissionLevel(access.membershipRole, ACADEMY_STAFF_ACTION);
+  const staffLevel = getAcademyPermissionLevel(access, ACADEMY_STAFF_ACTION);
   if (staffLevel === "none") {
     return { ok: false, error: { code: "forbidden", message: "You don't have permission to view staff." } };
   }
@@ -188,7 +188,7 @@ export type GetBranchComparisonResult =
 export async function getBranchComparison(actorContext: AuthContext): Promise<GetBranchComparisonResult> {
   const access = await checkAcademyAccessForContext(actorContext);
   if (access.level === "blocked") return { ok: false, error: { code: "blocked", message: access.message } };
-  if (getAcademyPermissionLevel(access.membershipRole, ACADEMY_STUDENTS_ACTION) === "none") {
+  if (getAcademyPermissionLevel(access, ACADEMY_STUDENTS_ACTION) === "none") {
     return { ok: false, error: { code: "forbidden", message: "You don't have permission to compare branches." } };
   }
   const scope = await getBranchScope(access, actorContext.userId);
@@ -203,7 +203,7 @@ export async function getBranchComparison(actorContext: AuthContext): Promise<Ge
   const ids = branchRows.map((row) => row.id);
   if (ids.length === 0) return { ok: true, rows: [] };
 
-  const canSeePayments = getAcademyPermissionLevel(access.membershipRole, ACADEMY_STUDENT_PAYMENTS_ACTION) !== "none";
+  const canSeePayments = getAcademyPermissionLevel(access, ACADEMY_STUDENT_PAYMENTS_ACTION) !== "none";
   const now = new Date();
   const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
 

@@ -154,8 +154,7 @@ async function resolveBranchAccess(
     return { ok: false, error: { code: "blocked", message: access.message } };
   }
 
-  const permissionLevel = getAcademyPermissionLevel(
-    access.membershipRole,
+  const permissionLevel = getAcademyPermissionLevel(access,
     ACADEMY_BRANCHES_ACTION,
   );
   if (permissionLevel === "none") {

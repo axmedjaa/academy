@@ -226,10 +226,10 @@ export async function getAcademicReports(
     };
   }
   const filters = parsed.data;
-  const { academyId, membershipRole } = access;
+  const { academyId } = access;
 
-  const examsLevel = getAcademyPermissionLevel(membershipRole, ACADEMY_EXAMS_ACTION);
-  const resultsLevel = getAcademyPermissionLevel(membershipRole, ACADEMY_RESULTS_ACTION);
+  const examsLevel = getAcademyPermissionLevel(access, ACADEMY_EXAMS_ACTION);
+  const resultsLevel = getAcademyPermissionLevel(access, ACADEMY_RESULTS_ACTION);
   if (!canSubmitLevel(examsLevel) && !canApproveLevel(resultsLevel)) {
     return { ok: false, error: FORBIDDEN };
   }

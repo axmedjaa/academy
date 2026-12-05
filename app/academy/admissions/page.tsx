@@ -113,7 +113,7 @@ export default async function AcademyAdmissionsPage({
   // Same payment gate as the Students page: recording a payment while
   // enrolling needs fee-periods "manage" (the server re-checks it).
   const canRecordPayments =
-    enrollAccess.level !== "blocked" && canManageFeePeriodPayments(getAcademyPermissionLevel(enrollAccess.membershipRole, ACADEMY_FEE_PERIODS_ACTION));
+    enrollAccess.level !== "blocked" && canManageFeePeriodPayments(getAcademyPermissionLevel(enrollAccess, ACADEMY_FEE_PERIODS_ACTION));
 
   return (
     <div className={PAGE_WRAP}>

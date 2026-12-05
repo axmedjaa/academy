@@ -4,7 +4,7 @@ import { ACADEMY_NAV_ITEMS, getVisibleAcademyNavItems, groupNavItems } from "./n
 describe("getVisibleAcademyNavItems", () => {
   it("never includes an attendance item for any role (PLAN.md: permanently out of scope)", () => {
     for (const role of ["academy_owner", "academy_admin", "manager", "admissions_officer", "finance_officer", "trainer"] as const) {
-      const items = getVisibleAcademyNavItems(role);
+      const items = getVisibleAcademyNavItems({ membershipRole: role });
       expect(items.some((item) => item.key.includes("attend") || item.label.toLowerCase().includes("attendance"))).toBe(false);
     }
     // Also assert it's absent from the master list itself, not just filtered out.
@@ -12,7 +12,7 @@ describe("getVisibleAcademyNavItems", () => {
   });
 
   it("shows academy_owner the design's full grouped tree, in order", () => {
-    const groups = groupNavItems(getVisibleAcademyNavItems("academy_owner"));
+    const groups = groupNavItems(getVisibleAcademyNavItems({ membershipRole: "academy_owner" }));
     expect(groups.map((group) => [group.title, group.items.map((item) => item.label)])).toEqual([
       ["Overview", ["Dashboard"]],
       ["People", ["Students", "Admissions", "Staff", "Branches"]],
@@ -26,7 +26,7 @@ describe("getVisibleAcademyNavItems", () => {
   });
 
   it("Trainer rule: shows a trainer only Dashboard, Students, Timetable, Exams, Results and Resources", () => {
-    expect(getVisibleAcademyNavItems("trainer").map((item) => item.label)).toEqual([
+    expect(getVisibleAcademyNavItems({ membershipRole: "trainer" }).map((item) => item.label)).toEqual([
       "Dashboard",
       "Students",
       "Timetable",
@@ -37,35 +37,35 @@ describe("getVisibleAcademyNavItems", () => {
   });
 
   it("drops a whole group when a role can see none of its items", () => {
-    const titles = groupNavItems(getVisibleAcademyNavItems("trainer")).map((group) => group.title);
+    const titles = groupNavItems(getVisibleAcademyNavItems({ membershipRole: "trainer" })).map((group) => group.title);
     expect(titles).not.toContain("Account");
   });
 
   it("navigation-audit Phase 1: shows Branches to every role with academy.branches access, and hides it from finance_officer (no grant at all)", () => {
     for (const role of ["academy_owner", "academy_admin", "manager", "admissions_officer"] as const) {
-      expect(getVisibleAcademyNavItems(role).some((item) => item.key === "branches")).toBe(true);
+      expect(getVisibleAcademyNavItems({ membershipRole: role }).some((item) => item.key === "branches")).toBe(true);
     }
     // Trainer rule: no Branches entry even though trainer holds branch "view".
-    expect(getVisibleAcademyNavItems("trainer").some((item) => item.key === "branches")).toBe(false);
-    expect(getVisibleAcademyNavItems("finance_officer").some((item) => item.key === "branches")).toBe(false);
+    expect(getVisibleAcademyNavItems({ membershipRole: "trainer" }).some((item) => item.key === "branches")).toBe(false);
+    expect(getVisibleAcademyNavItems({ membershipRole: "finance_officer" }).some((item) => item.key === "branches")).toBe(false);
   });
 
   it("hides Finance for trainer (DESIGN.md §4.2: 'Finance never appears for a Trainer')", () => {
-    const items = getVisibleAcademyNavItems("trainer");
+    const items = getVisibleAcademyNavItems({ membershipRole: "trainer" });
     expect(items.some((item) => item.key === "finance")).toBe(false);
   });
 
   it("hides Audit Log for every role except academy_owner/academy_admin (Decision #18)", () => {
     for (const role of ["manager", "admissions_officer", "finance_officer", "trainer"] as const) {
-      expect(getVisibleAcademyNavItems(role).some((item) => item.key === "audit-log")).toBe(false);
+      expect(getVisibleAcademyNavItems({ membershipRole: role }).some((item) => item.key === "audit-log")).toBe(false);
     }
-    expect(getVisibleAcademyNavItems("academy_owner").some((item) => item.key === "audit-log")).toBe(true);
-    expect(getVisibleAcademyNavItems("academy_admin").some((item) => item.key === "audit-log")).toBe(true);
+    expect(getVisibleAcademyNavItems({ membershipRole: "academy_owner" }).some((item) => item.key === "audit-log")).toBe(true);
+    expect(getVisibleAcademyNavItems({ membershipRole: "academy_admin" }).some((item) => item.key === "audit-log")).toBe(true);
   });
 
   it("always shows Dashboard and Reports to every non-trainer role (Notifications lives in the header bell; trainers get Dashboard only, see Trainer rule)", () => {
     for (const role of ["academy_owner", "academy_admin", "manager", "admissions_officer", "finance_officer"] as const) {
-      const keys = getVisibleAcademyNavItems(role).map((item) => item.key);
+      const keys = getVisibleAcademyNavItems({ membershipRole: role }).map((item) => item.key);
       expect(keys).toEqual(expect.arrayContaining(["dashboard", "reports"]));
       expect(keys).not.toContain("notifications");
     }
@@ -77,10 +77,10 @@ describe("getVisibleAcademyNavItems", () => {
     // ("none") — app/academy/settings/page.tsx's getAcademySettings blocks
     // the whole page for them, so the nav item must not be shown either.
     for (const role of ["academy_owner", "academy_admin", "manager"] as const) {
-      expect(getVisibleAcademyNavItems(role).some((item) => item.key === "settings")).toBe(true);
+      expect(getVisibleAcademyNavItems({ membershipRole: role }).some((item) => item.key === "settings")).toBe(true);
     }
     for (const role of ["admissions_officer", "finance_officer", "trainer"] as const) {
-      expect(getVisibleAcademyNavItems(role).some((item) => item.key === "settings")).toBe(false);
+      expect(getVisibleAcademyNavItems({ membershipRole: role }).some((item) => item.key === "settings")).toBe(false);
     }
   });
 });
@@ -89,18 +89,18 @@ describe("permission-specific items", () => {
   it("F3: gives trainer Results via the exams/enter_marks alternate action", () => {
     // ACADEMY_RESULTS_ACTION has no entry for trainer, but listResults() also
     // admits ACADEMY_EXAMS_ACTION at "enter_marks", which trainer holds.
-    expect(getVisibleAcademyNavItems("trainer").some((item) => item.key === "results")).toBe(true);
+    expect(getVisibleAcademyNavItems({ membershipRole: "trainer" }).some((item) => item.key === "results")).toBe(true);
   });
 
   it("F3: still hides Results for roles with none on both the results and exams rows", () => {
     for (const role of ["admissions_officer", "finance_officer"] as const) {
-      expect(getVisibleAcademyNavItems(role).some((item) => item.key === "results")).toBe(false);
+      expect(getVisibleAcademyNavItems({ membershipRole: role }).some((item) => item.key === "results")).toBe(false);
     }
   });
 
   it("shows ID cards only to roles holding the id-cards row", () => {
-    expect(getVisibleAcademyNavItems("academy_owner").some((item) => item.key === "id-cards")).toBe(true);
-    expect(getVisibleAcademyNavItems("trainer").some((item) => item.key === "id-cards")).toBe(false);
+    expect(getVisibleAcademyNavItems({ membershipRole: "academy_owner" }).some((item) => item.key === "id-cards")).toBe(true);
+    expect(getVisibleAcademyNavItems({ membershipRole: "trainer" }).some((item) => item.key === "id-cards")).toBe(false);
   });
 
   it("every item points at a distinct /academy route", () => {

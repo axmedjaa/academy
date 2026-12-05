@@ -283,7 +283,7 @@ export default async function StudentDetailPage({
   }
   const branchName =
     (branchesResult.ok ? branchesResult.branches.find((b) => b.id === student.branchId)?.name : undefined) ?? "Branch";
-  const studentsLevel = access.level === "blocked" ? "none" : getAcademyPermissionLevel(access.membershipRole, ACADEMY_STUDENTS_ACTION);
+  const studentsLevel = access.level === "blocked" ? "none" : getAcademyPermissionLevel(access, ACADEMY_STUDENTS_ACTION);
   const canEditStudent = studentsLevel === "full" || studentsLevel === "manage";
 
   return (

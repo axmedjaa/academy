@@ -69,8 +69,8 @@ export async function listFeePeriodOverview(
 ): Promise<ListFeePeriodOverviewResult> {
   const access = await checkAcademyAccessForContext(actorContext);
   if (access.level === "blocked") return { ok: false, error: { code: "blocked", message: access.message } };
-  const { academyId, membershipRole } = access;
-  const level = getAcademyPermissionLevel(membershipRole, ACADEMY_FEE_PERIODS_ACTION);
+  const { academyId } = access;
+  const level = getAcademyPermissionLevel(access, ACADEMY_FEE_PERIODS_ACTION);
   if (level === "none") {
     return { ok: false, error: { code: "forbidden", message: "You don't have permission to view fee periods." } };
   }
@@ -244,8 +244,8 @@ export type GetFeeCollectionResult =
 export async function getFeeCollectionSummary(actorContext: AuthContext): Promise<GetFeeCollectionResult> {
   const access = await checkAcademyAccessForContext(actorContext);
   if (access.level === "blocked") return { ok: false, error: { code: "blocked", message: access.message } };
-  const { academyId, membershipRole } = access;
-  if (getAcademyPermissionLevel(membershipRole, ACADEMY_FEE_PERIODS_ACTION) === "none") {
+  const { academyId } = access;
+  if (getAcademyPermissionLevel(access, ACADEMY_FEE_PERIODS_ACTION) === "none") {
     return { ok: false, error: { code: "forbidden", message: "You don't have permission to view fee periods." } };
   }
   const scope = await resolveScope(access, actorContext.userId, undefined);
@@ -300,8 +300,8 @@ export type GetProgramFeeCollectionResult =
 export async function getProgramFeeCollectionSummary(actorContext: AuthContext): Promise<GetProgramFeeCollectionResult> {
   const access = await checkAcademyAccessForContext(actorContext);
   if (access.level === "blocked") return { ok: false, error: { code: "blocked", message: access.message } };
-  const { academyId, membershipRole } = access;
-  if (getAcademyPermissionLevel(membershipRole, ACADEMY_FEE_PERIODS_ACTION) === "none") {
+  const { academyId } = access;
+  if (getAcademyPermissionLevel(access, ACADEMY_FEE_PERIODS_ACTION) === "none") {
     return { ok: false, error: { code: "forbidden", message: "You don't have permission to view fee periods." } };
   }
   const scope = await resolveScope(access, actorContext.userId, undefined);

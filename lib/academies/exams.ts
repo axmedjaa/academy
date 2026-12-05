@@ -221,7 +221,7 @@ async function resolveExamAccess(actorContext: AuthContext): Promise<ResolveExam
     return { ok: false, error: { code: "blocked", message: access.message } };
   }
 
-  const permissionLevel = getAcademyPermissionLevel(access.membershipRole, ACADEMY_EXAMS_ACTION);
+  const permissionLevel = getAcademyPermissionLevel(access, ACADEMY_EXAMS_ACTION);
   if (permissionLevel === "none") {
     return { ok: false, error: FORBIDDEN };
   }

@@ -23,7 +23,7 @@ import {
 } from "@/lib/db/schema";
 import { ACADEMY_ROLES, type AcademyRole } from "@/lib/auth/roles";
 import type { AuthContext } from "@/lib/auth/auth-context";
-import { ACADEMY_STAFF_ACTION, getAcademyPermissionLevel } from "@/lib/auth/academy-permissions";
+import { ACADEMY_STAFF_ACTION, getRoleDefaultPermissionLevel } from "@/lib/auth/academy-permissions";
 import { checkAllowance } from "@/lib/subscriptions/usage";
 import { verifyPassword } from "@/lib/auth/password";
 import {
@@ -331,12 +331,12 @@ afterAll(async () => {
 describe("academy.staff permission levels (Master Permission Matrix 'Staff' row)", () => {
   // Trainer rule: a Trainer has no Staff access (the Staff page refuses them).
   it("matches Full/Full/Manage/none/none/none exactly", () => {
-    expect(getAcademyPermissionLevel("academy_owner", ACADEMY_STAFF_ACTION)).toBe("full");
-    expect(getAcademyPermissionLevel("academy_admin", ACADEMY_STAFF_ACTION)).toBe("full");
-    expect(getAcademyPermissionLevel("manager", ACADEMY_STAFF_ACTION)).toBe("manage");
-    expect(getAcademyPermissionLevel("admissions_officer", ACADEMY_STAFF_ACTION)).toBe("none");
-    expect(getAcademyPermissionLevel("finance_officer", ACADEMY_STAFF_ACTION)).toBe("none");
-    expect(getAcademyPermissionLevel("trainer", ACADEMY_STAFF_ACTION)).toBe("none");
+    expect(getRoleDefaultPermissionLevel("academy_owner", ACADEMY_STAFF_ACTION)).toBe("full");
+    expect(getRoleDefaultPermissionLevel("academy_admin", ACADEMY_STAFF_ACTION)).toBe("full");
+    expect(getRoleDefaultPermissionLevel("manager", ACADEMY_STAFF_ACTION)).toBe("manage");
+    expect(getRoleDefaultPermissionLevel("admissions_officer", ACADEMY_STAFF_ACTION)).toBe("none");
+    expect(getRoleDefaultPermissionLevel("finance_officer", ACADEMY_STAFF_ACTION)).toBe("none");
+    expect(getRoleDefaultPermissionLevel("trainer", ACADEMY_STAFF_ACTION)).toBe("none");
   });
 
   it("covers every ACADEMY_ROLES member (no role silently unhandled)", () => {
@@ -349,7 +349,7 @@ describe("academy.staff permission levels (Master Permission Matrix 'Staff' row)
       trainer: "none",
     };
     for (const role of ACADEMY_ROLES) {
-      expect(getAcademyPermissionLevel(role, ACADEMY_STAFF_ACTION)).toBe(expected[role]);
+      expect(getRoleDefaultPermissionLevel(role, ACADEMY_STAFF_ACTION)).toBe(expected[role]);
     }
   });
 });

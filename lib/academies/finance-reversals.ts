@@ -18,6 +18,7 @@ import {
   ACADEMY_INCOME_ACTION,
   ACADEMY_STUDENT_PAYMENTS_ACTION,
   getAcademyPermissionLevel,
+  type PermissionLimits,
   type AcademyPermissionLevel,
 } from "@/lib/auth/academy-permissions";
 import { recordAudit } from "@/lib/audit";
@@ -221,7 +222,7 @@ function parseReason(reason: string): { ok: true; value: string } | { ok: false 
 async function resolveMembership(
   actorContext: AuthContext,
 ): Promise<
-  | { ok: true; academyId: string; membershipRole: AcademyRole; scope: BranchScope }
+  | { ok: true; academyId: string; membershipRole: AcademyRole; permissionLimits: PermissionLimits; scope: BranchScope }
   | { ok: false; error: FinanceReversalError }
 > {
   const access = await checkAcademyAccessForContext(actorContext);
@@ -234,6 +235,7 @@ async function resolveMembership(
     ok: true,
     academyId: access.academyId,
     membershipRole: access.membershipRole,
+    permissionLimits: access.permissionLimits,
     scope: await getBranchScope(access, actorContext.userId),
   };
 }
@@ -344,7 +346,7 @@ async function reverseOrAdjustStudentPaymentInternal(
   if (!membership.ok) return membership;
   const { academyId, membershipRole, scope } = membership;
 
-  const permissionLevel = getAcademyPermissionLevel(membershipRole, ACADEMY_STUDENT_PAYMENTS_ACTION);
+  const permissionLevel = getAcademyPermissionLevel(membership, ACADEMY_STUDENT_PAYMENTS_ACTION);
   if (!canCorrectOwnPayment(permissionLevel)) {
     return { ok: false, error: PAYMENT_FORBIDDEN };
   }
@@ -577,7 +579,7 @@ async function reverseOrAdjustIncomeRecordInternal(
   if (!membership.ok) return membership;
   const { academyId, membershipRole, scope } = membership;
 
-  const permissionLevel = getAcademyPermissionLevel(membershipRole, ACADEMY_INCOME_ACTION);
+  const permissionLevel = getAcademyPermissionLevel(membership, ACADEMY_INCOME_ACTION);
   if (!canReverseIncome(permissionLevel)) {
     return { ok: false, error: INCOME_FORBIDDEN };
   }
@@ -759,7 +761,7 @@ async function reverseOrAdjustExpenseRecordInternal(
   if (!membership.ok) return membership;
   const { academyId, membershipRole, scope } = membership;
 
-  const permissionLevel = getAcademyPermissionLevel(membershipRole, ACADEMY_EXPENSES_ACTION);
+  const permissionLevel = getAcademyPermissionLevel(membership, ACADEMY_EXPENSES_ACTION);
   if (!canCorrectOwnExpense(permissionLevel)) {
     return { ok: false, error: EXPENSE_FORBIDDEN };
   }
