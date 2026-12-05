@@ -180,8 +180,9 @@ jobs:
   # "<commit-sha> <release-sha256>" via SSH_ORIGINAL_COMMAND and a tar bundle
   # (release.tar.gz + app.env) on standard input; it verifies, switches the
   # release, restarts myapp.service and myapp-worker.service behind health
-  # and stability checks, and rolls back on failure.
-  # Database migrations are NOT run here; they stay a manual step.
+  # and stability checks, and rolls back on failure. Pending database
+  # migrations are applied by that script on the server, after a pg_dump
+  # backup and before the switch (docs/production-migrations.md).
   deploy:
     name: Deploy to production
     needs: ci

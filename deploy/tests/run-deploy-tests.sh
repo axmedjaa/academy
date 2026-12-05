@@ -52,6 +52,22 @@ cat > "$GEN/safe-extract" <<EOF
 if [ -n "\${PAUSE_EXTRACT:-}" ]; then touch "\$DEPLOY_TEST_ROOT/state/extract-started"; sleep "\$PAUSE_EXTRACT"; fi
 exec $EXTRACT_CMD
 EOF
+# pg_dump / pg_restore stand-ins. The fake database lives in
+# $DEPLOY_TEST_ROOT/state: db-last (newest applied migration "when"),
+# pgdump-fail / pgdump-tables (failure and size injection), pgdump-call (what
+# pg_dump received: arguments and connection environment, never logged).
+cat > "$GEN/pg_dump" <<'EOF'
+#!/usr/bin/env bash
+st="$DEPLOY_TEST_ROOT/state"
+printf 'args=%s|user=%s|db=%s|host=%s|password=%s\n' "$*" "${PGUSER:-}" "${PGDATABASE:-}" "${PGHOST:-}" "${PGPASSWORD:-}" > "$st/pgdump-call"
+[ -e "$st/pgdump-fail" ] && { echo "stub: pg_dump failed" >&2; exit 1; }
+out=""; for a in "$@"; do case "$a" in --file=*) out="${a#--file=}" ;; esac; done
+echo "tables=$(cat "$st/pgdump-tables" 2>/dev/null || echo 25)" > "$out"
+EOF
+cat > "$GEN/pg_restore" <<'EOF'
+#!/usr/bin/env bash
+n="$(sed -n 's/^tables=//p' "$2")"; for ((i = 0; i < ${n:-0}; i++)); do echo "; TABLE DATA public t$i"; done
+EOF
 chmod +x "$GEN/"* "$HERE/bin/systemctl"
 export PATH="$GEN:$HERE/bin:$PATH"
 
@@ -72,13 +88,16 @@ make_script() {  # $1 root, $2 out, [$3 max bundle bytes], [$4 health timeout]
       -e "s#^NODE=.*#NODE=node#" \
       -e "s#^SYSTEMCTL=.*#SYSTEMCTL=$HERE/bin/systemctl#" \
       -e "s#^SUDO=.*#SUDO=$GEN/sudo#" \
+      -e "s#^PG_DUMP=.*#PG_DUMP=$GEN/pg_dump#" \
+      -e "s#^PG_RESTORE=.*#PG_RESTORE=$GEN/pg_restore#" \
       "${msys_patch[@]}" "$DEPLOY_DIR/myapp-deploy" > "$2"
   if [ "$MSYS_HOST" = 1 ]; then grep -q "TEST ONLY (Git Bash)" "$2" || { echo "symlink patch did not apply"; exit 1; }; fi
 }
 
 new_root() {  # $1 name, [$2 max bundle bytes], [$3 health timeout]
   ROOT="$BASE/${1//[^A-Za-z0-9]/-}"
-  mkdir -p "$ROOT/releases" "$ROOT/env" "$ROOT/tmp" "$ROOT/state" "$ROOT/art"
+  mkdir -p "$ROOT/releases" "$ROOT/env" "$ROOT/tmp" "$ROOT/state" "$ROOT/art" "$ROOT/backups"
+  echo 1 > "$ROOT/state/db-last"   # the fake database already has migration "when" 1
   export DEPLOY_TEST_ROOT="$ROOT"
   make_script "$ROOT" "$ROOT/myapp-deploy" "${2:-}" "${3:-}"
 }
@@ -98,9 +117,41 @@ env_is_complete() {
 }
 no_values_logged() { ! grep -qE 'not-a-real-db-pw|not-a-real-mfa-key|redis://127' "$ROOT/out.log"; }
 
-artifact() {  # $1 name, $2 health-mode, $3 worker-mode, [$4 env|none]
+# Every test release carries drizzle/, scripts/migrate.mjs and a fake "pg"
+# that read and write the fake database in $ROOT/state (the release runs in
+# $ROOT/releases/<sha>, so the state is ../../state from its directory).
+# $5 = "mig" adds a pending migration (when 2); $6 = migrate-mode (ok|fail).
+add_migration_files() {  # $1 src dir, $2 with-pending, $3 migrate-mode
+  local src="$1" entries='{"idx":0,"when":1,"tag":"0000_base"}'
+  [ "$2" = mig ] && entries="$entries"',{"idx":1,"when":2,"tag":"0001_new"}'
+  mkdir -p "$src/drizzle/meta" "$src/scripts" "$src/node_modules/pg"
+  printf '{"entries":[%s]}\n' "$entries" > "$src/drizzle/meta/_journal.json"
+  echo "${3:-ok}" > "$src/migrate-mode"
+  cat > "$src/scripts/migrate.mjs" <<'EOF'
+import fs from "node:fs";
+const st = "../../state";
+if (fs.readFileSync("migrate-mode", "utf8").trim() === "fail") { console.error("stub: migration failed"); process.exit(1); }
+const whens = JSON.parse(fs.readFileSync("drizzle/meta/_journal.json", "utf8")).entries.map((e) => e.when);
+fs.writeFileSync(st + "/db-last", String(Math.max(...whens)));
+console.log("stub: migrated");
+EOF
+  echo '{"name":"pg","type":"module","main":"index.js"}' > "$src/node_modules/pg/package.json"
+  cat > "$src/node_modules/pg/index.js" <<'EOF'
+import fs from "node:fs";
+const st = "../../state";
+class Client {
+  async connect() { if (fs.existsSync(st + "/db-down")) throw new Error("connect ECONNREFUSED postgresql://fake:not-a-real-db-pw@db.invalid/x"); }
+  async query() { return { rows: [{ last: fs.readFileSync(st + "/db-last", "utf8").trim() }] }; }
+  async end() {}
+}
+export default { Client };
+EOF
+}
+
+artifact() {  # $1 name, $2 health-mode, $3 worker-mode, [$4 env|none], [$5 mig], [$6 migrate-mode]
   local d="$ROOT/art/$1"; rm -rf "$d"; mkdir -p "$d/src/.next" "$d/b"
   echo "$2" > "$d/src/health-mode"; echo "$3" > "$d/src/worker-mode"; echo "$1" > "$d/src/.next/BUILD_ID"
+  add_migration_files "$d/src" "${5:-}" "${6:-ok}"
   tar -czf "$d/b/release.tar.gz" -C "$d/src" .
   if [ "${4:-env}" = env ]; then complete_env "$1" > "$d/b/app.env"; fi
   (cd "$d/b" && tar -cf ../bundle.tar release.tar.gz $( [ -f app.env ] && echo app.env ))
@@ -395,6 +446,76 @@ artifact A3 ok ok; deploy A3 "$A $(cat "$ROOT/art/A3/sum")"
 check "same commit, different artifact: exit 3" '[ "$RC" = 3 ]'
 check_log "same commit, different artifact: log" "different artifact"
 check "same commit, different artifact: release kept" '[ -d "$ROOT/releases/$A" ] && [ "$(current)" = "$A" ]'
+stop_app
+
+echo "### Database migrations"
+db_last() { cat "$ROOT/state/db-last"; }
+backups() { find "$ROOT/backups" -maxdepth 1 -name 'pre-deploy-*.dump' | wc -l | tr -d ' '; }
+echo "== nothing pending -> no backup, deploys as before"
+new_root mig-none; baseline; artifact B ok ok; deploy B; B=$(sha_of B)
+check "exit 0" '[ "$RC" = 0 ]'; check "current is B" '[ "$(current)" = "$B" ]'
+check_log "log: no pending" "database: no pending migrations"
+check "no backup taken" '[ "$(backups)" = 0 ] && [ ! -e "$ROOT/state/pgdump-call" ]'
+check_clean; stop_app
+echo "== pending -> backup, migrate, then switch"
+new_root mig-ok; baseline; artifact B ok ok env mig; deploy B; B=$(sha_of B)
+check "exit 0" '[ "$RC" = 0 ]'; check "current is B" '[ "$(current)" = "$B" ]'
+check "database migrated" '[ "$(db_last)" = 2 ]'
+check "one backup kept" '[ "$(backups)" = 1 ]'
+[ "$MSYS_HOST" = 0 ] && check "backup mode 600" '[ "$(stat -c %a "$(find "$ROOT/backups" -name "pre-deploy-*.dump")")" = 600 ]'
+check_log "log: pending named" "database: pending: 0001_new"
+check_log "log: applied" "database: applied 0001_new"
+check "migrated before the health gate ran on B" 'awk "/database: applied/{a=NR} /health: ok/{h=NR} END{exit !(a && h && a < h)}" "$ROOT/out.log"'
+check "password reached pg_dump through the environment only" 'grep -q "|password=not-a-real-db-pw" "$ROOT/state/pgdump-call" && ! grep -q "args=[^|]*not-a-real" "$ROOT/state/pgdump-call"'
+check "pg_dump got user and database" 'grep -q "|user=fake|db=x|host=db.invalid|" "$ROOT/state/pgdump-call"'
+check "no values in the log" 'no_values_logged'
+check_clean; stop_app
+echo "== migration fails -> rollback, database unchanged"
+new_root mig-fail; baseline; artifact B ok ok env mig fail; deploy B; B=$(sha_of B)
+check "exit 1 (rolled back)" '[ "$RC" = 1 ]'; check "current back to A" '[ "$(current)" = "$A" ]'
+check "app.env restored to A" '[ "$(envtag)" = VERSION=A ]'
+check "database unchanged" '[ "$(db_last)" = 1 ]'
+check_log "log: migration failed" "database: migration FAILED"
+check "backup kept" '[ "$(backups)" = 1 ]'
+check "no 'stays applied' message" '! grep -q "stays applied" "$ROOT/out.log"'
+check_clean; stop_app
+echo "== backup fails -> nothing migrated, rollback"
+new_root mig-dumpfail; baseline; touch "$ROOT/state/pgdump-fail"; artifact B ok ok env mig; deploy B
+check "exit 1" '[ "$RC" = 1 ]'; check "current back to A" '[ "$(current)" = "$A" ]'
+check "database unchanged" '[ "$(db_last)" = 1 ]'
+check_log "log: backup failed" "database: backup FAILED; nothing was migrated"
+check "no partial backup left" '[ "$(backups)" = 0 ]'
+check_clean; stop_app
+echo "== backup too small -> nothing migrated, rollback"
+new_root mig-small; baseline; echo 3 > "$ROOT/state/pgdump-tables"; artifact B ok ok env mig; deploy B
+check "exit 1" '[ "$RC" = 1 ]'; check "database unchanged" '[ "$(db_last)" = 1 ]'
+check_log "log: incomplete" "backup looks incomplete (3 tables)"
+check_clean; stop_app
+echo "== migration applied, then the health gate fails -> code rolled back, schema stays"
+new_root mig-then-health; baseline; artifact B db ok env mig; deploy B
+check "exit 1" '[ "$RC" = 1 ]'; check "current back to A" '[ "$(current)" = "$A" ]'
+check "database stays migrated" '[ "$(db_last)" = 2 ]'
+check_log "log: stays applied" "the migration stays applied (expand-only)"
+check_log "log: rollback complete" "rollback complete"
+check_clean; stop_app
+echo "== pending but no backup folder -> rejected before any change"
+new_root mig-nodir; baseline; rmdir "$ROOT/backups"; artifact B ok ok env mig; deploy B
+check "exit 3" '[ "$RC" = 3 ]'; check_log "log" "backups is missing or not writable"
+check "current still A" '[ "$(current)" = "$A" ]'; check "env still A" '[ "$(envtag)" = VERSION=A ]'
+check "database unchanged" '[ "$(db_last)" = 1 ]'
+check_clean; stop_app
+echo "== database unreachable -> rejected before any change, password masked"
+new_root mig-dbdown; baseline; touch "$ROOT/state/db-down"; artifact B ok ok env mig; deploy B
+check "exit 3" '[ "$RC" = 3 ]'; check_log "log" "could not check pending migrations"
+check "current still A" '[ "$(current)" = "$A" ]'
+check "no values in the log" 'no_values_logged'
+check_clean; stop_app
+echo "== old backups pruned to the newest 10"
+new_root mig-prune; baseline
+for i in $(seq 1 12); do f="$ROOT/backups/pre-deploy-2020010$((i % 10))-00000$i-old.dump"; echo x > "$f"; touch -m -d "2020-01-01 00:00:$((10 + i))" "$f"; done
+artifact B ok ok env mig; deploy B
+check "exit 0" '[ "$RC" = 0 ]'; check "10 backups kept" '[ "$(backups)" = 10 ]'
+check "the new backup is among them" '[ -n "$(find "$ROOT/backups" -name "pre-deploy-*-$(sha_of B | cut -c1-12).dump")" ]'
 stop_app
 
 echo; echo "RESULT: $PASS passed, $FAIL failed"
