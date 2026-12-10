@@ -422,7 +422,7 @@ function BatchFields({
                         type="button"
                         onClick={() => toggleCourse(course.id)}
                         aria-label={`Remove ${course.name}`}
-                        className="inline-flex min-h-8 max-w-full items-center gap-1 rounded-full bg-brand-tint px-2.5 text-left text-xs font-semibold text-brand hover:bg-[#F2D3DA]"
+                        className="inline-flex min-h-8 max-w-full items-center gap-1 rounded-full bg-brand-tint px-2.5 text-left text-xs font-semibold text-brand hover:bg-[#DCE8A8]"
                       >
                         {course.name}
                         <span aria-hidden="true">×</span>

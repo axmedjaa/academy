@@ -178,7 +178,7 @@ export function DialogFooter({
 export function FormSummary({ items }: { items: { label: string; value: ReactNode }[] }) {
   if (items.length === 0) return null;
   return (
-    <div className="mb-4 grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-x-4 gap-y-2 rounded-xl border border-[#F0CDD5] bg-brand-tint px-3.5 py-3">
+    <div className="mb-4 grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-x-4 gap-y-2 rounded-xl border border-[#DCE8A8] bg-brand-tint px-3.5 py-3">
       {items.map((item) => (
         <div key={item.label} className="min-w-0">
           <div className="text-xs text-[#374151]">{item.label}</div>

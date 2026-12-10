@@ -9,20 +9,24 @@ import { LandingPage } from "./_landing/landing-page";
 const websiteJsonLd = {
   "@context": "https://schema.org",
   "@type": "WebSite",
-  name: "Dardar School System",
-  alternateName: "Dardar",
+  name: "Hirgal School",
+  alternateName: ["Hirgal", "Hirgal School System"],
   url: SITE_URL,
 };
 
+const TITLE = "Hirgal School — Academy management platform";
+const DESCRIPTION =
+  "Hirgal School manages students, courses, batches, fee records, staff, and certificates in one organized platform built for growing training academies.";
+
 export const metadata: Metadata = {
-  title: "Dardar School System — Academy management platform",
-  description:
-    "Manage students, courses, batches, fee records, staff, and certificates in one organized platform built for growing training academies.",
+  title: TITLE,
+  description: DESCRIPTION,
   alternates: { canonical: SITE_URL },
+  openGraph: { type: "website", url: SITE_URL, siteName: "Hirgal School", title: TITLE, description: DESCRIPTION },
 };
 
 /**
- * Public landing page (design L01, "Landing Page" in the Dardar Claude
+ * Public landing page (design L01, "Landing Page" in the Hirgal Claude
  * Design project). Sign In goes to the existing /login; Get Started opens
  * the contact dialog — academies are still registered, approved and
  * activated by the platform owner, nothing here creates an account or an

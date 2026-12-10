@@ -90,7 +90,7 @@ export default async function BookSalesPage({
             Sell Book
           </GatedAction>
         </div>
-        <div className="flex flex-col gap-3 rounded-2xl border border-border border-t-4 border-t-[#F5B638] bg-surface p-5 shadow-card">
+        <div className="flex flex-col gap-3 rounded-2xl border border-border border-t-4 border-t-[#A9BF03] bg-surface p-5 shadow-card">
           <div className="flex items-center gap-3">
             <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-warning-bg text-[#78350F]">
               <Icon name="autorenew" width={22} height={22} />

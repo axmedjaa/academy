@@ -189,7 +189,7 @@ export function WebsiteSettingsForm({
     <>
       <form noValidate onSubmit={onSave} aria-label="Website contact settings">
         <fieldset disabled={pending} className="m-0 min-w-0 border-0 p-0">
-          <Group title="Contact details" description="How visitors reach the Dardar team.">
+          <Group title="Contact details" description="How visitors reach the Hirgal team.">
             <div className={GRID}>
               {text("supportEmail", "Support email", { type: "email", hint: "Also receives a notification for each website message when email sending is set up." })}
               {text("phone", "Phone number", { type: "tel", hint: "Include the country code, e.g. +252 …" })}

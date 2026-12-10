@@ -95,7 +95,7 @@ const LIFECYCLE_ROWS: readonly [string, string, string, string][] = [
   ["closed", "Closed", "#F3F4F6", "#374151"],
 ];
 
-const PLAN_COLORS = ["#850019", "#B5566A", "#E3B5BF", "#6B7280"];
+const PLAN_COLORS = ["#3D5901", "#6E8C02", "#CBDC80", "#6B7280"];
 
 const BREAKDOWN_ROWS = 8;
 const EXPIRING_PAGE_ROWS = 6;
@@ -261,15 +261,15 @@ export function ReportsManager({
         <div className="h-[3px]" style={{ background: BRAND_RULE }} />
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5 p-6">
           <div className="min-w-0 flex-[1_1_340px]">
-            <div className="mb-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#850019]">Platform</div>
+            <div className="mb-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#3D5901]">Platform</div>
             <h1 className="m-0 text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-[#111827]">Platform reports</h1>
             <p className="mt-2 max-w-[620px] text-[15px] leading-[1.55] text-[#4B5563]">
-              Subscriptions, revenue, academy growth and plan adoption across every academy on Dardar.
+              Subscriptions, revenue, academy growth and plan adoption across every academy on Hirgal.
             </p>
           </div>
           <div className="flex min-w-[min(100%,280px)] flex-[0_1_480px] flex-col items-stretch gap-2">
             <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#4B5563]">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#850019" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3D5901" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <rect x="3" y="4" width="18" height="18" rx="2" />
                 <path d="M16 2v4M8 2v4M3 10h18" />
               </svg>
@@ -329,7 +329,7 @@ export function ReportsManager({
         <LoadingBody />
       ) : isEmpty ? (
         <div className={`${CARD} !px-6 !py-12 text-center`}>
-          <div aria-hidden="true" className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[#F9E8EC] text-[22px] font-bold text-[#850019]">
+          <div aria-hidden="true" className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[#ECF2C1] text-[22px] font-bold text-[#3D5901]">
             0
           </div>
           <div className="text-base font-semibold text-[#111827]">No report data in this range</div>
@@ -414,20 +414,20 @@ function Overview({ data, span }: { data: PlatformReportsResult; span: string })
     { label: "Active staff", value: data.population.activeStaff.toLocaleString("en-US"), sub: "Across open academies", fg: "#111827" },
     collected === null
       ? { label: "Collected", value: "Platform Owner only", sub: "Revenue is restricted", fg: "#6B7280" }
-      : { label: "Collected", value: money(collected), sub: `Verified payments, ${span}`, fg: "#850019" },
+      : { label: "Collected", value: money(collected), sub: `Verified payments, ${span}`, fg: "#3D5901" },
   ];
 
   return (
     <section aria-label="Overview" className="mb-10 grid grid-cols-2 gap-4 min-[1025px]:grid-cols-[minmax(0,1.3fr)_repeat(2,minmax(0,1fr))]">
-      <div className="relative col-span-full flex min-h-[200px] flex-col overflow-hidden rounded-xl border border-[#E2E5EA] bg-[linear-gradient(135deg,#F9E8EC_0%,#E9C3CC_100%)] p-6 shadow-[0_1px_2px_rgba(17,24,39,.05)] min-[1025px]:col-span-1 min-[1025px]:row-span-2">
-        <div className="absolute left-0 top-7 h-10 w-1 rounded-r bg-[#F5B638]" />
+      <div className="relative col-span-full flex min-h-[200px] flex-col overflow-hidden rounded-xl border border-[#E2E5EA] bg-[linear-gradient(135deg,#ECF2C1_0%,#D6E49A_100%)] p-6 shadow-[0_1px_2px_rgba(17,24,39,.05)] min-[1025px]:col-span-1 min-[1025px]:row-span-2">
+        <div className="absolute left-0 top-7 h-10 w-1 rounded-r bg-[#A9BF03]" />
         <div className="text-xs font-semibold uppercase tracking-[0.06em] text-[#374151]">Active subscriptions</div>
         <div className="mt-0.5 text-[13px] text-[#374151]">Today, one per open academy</div>
         <div className="mt-auto flex items-baseline gap-2.5 pt-3">
-          <span className="text-[68px] font-bold leading-none tracking-[-0.02em] tabular-nums text-[#850019]">{serving.toLocaleString("en-US")}</span>
+          <span className="text-[68px] font-bold leading-none tracking-[-0.02em] tabular-nums text-[#3D5901]">{serving.toLocaleString("en-US")}</span>
           <span className="text-sm text-[#374151]">of {open.toLocaleString("en-US")} open academies</span>
         </div>
-        <div className="mt-4 grid grid-cols-3 gap-2 border-t border-[rgba(133,0,25,.4)] pt-3.5">
+        <div className="mt-4 grid grid-cols-3 gap-2 border-t border-[rgba(61,89,1,.4)] pt-3.5">
           {[
             [status.trial, "Trial"],
             [status.past_due, "Past due"],
@@ -443,7 +443,7 @@ function Overview({ data, span }: { data: PlatformReportsResult; span: string })
       {kpis.map((k) => (
         <div
           key={k.label}
-          className="flex min-w-0 flex-col gap-2 rounded-xl border border-t-[3px] border-[#E2E5EA] border-t-[#850019] bg-white px-[22px] py-5 shadow-[0_1px_3px_rgba(17,24,39,.07),0_1px_2px_rgba(17,24,39,.04)]"
+          className="flex min-w-0 flex-col gap-2 rounded-xl border border-t-[3px] border-[#E2E5EA] border-t-[#3D5901] bg-white px-[22px] py-5 shadow-[0_1px_3px_rgba(17,24,39,.07),0_1px_2px_rgba(17,24,39,.04)]"
         >
           <div className="text-xs font-semibold uppercase tracking-[0.06em] text-[#4B5563]">{k.label}</div>
           <div className="text-[34px] font-bold leading-[1.1] tracking-[-0.02em] tabular-nums [overflow-wrap:anywhere]" style={{ color: k.fg }}>
@@ -520,16 +520,16 @@ function RevenueChartCard({ trend, cap, mobile }: { trend: RevenueBreakdownResul
         <div className={CARD_TITLE}>Revenue by month</div>
         <div className={CARD_SUB}>{cap}</div>
         <div className="flex flex-wrap gap-3">
-          <div className="min-w-[170px] rounded-xl border border-[#E9C3CC] bg-[#F9E8EC] px-[18px] py-3.5">
+          <div className="min-w-[170px] rounded-xl border border-[#D6E49A] bg-[#ECF2C1] px-[18px] py-3.5">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#4B5563]">
-              <span className="h-[3px] w-4 rounded-sm bg-[#850019]" />
+              <span className="h-[3px] w-4 rounded-sm bg-[#3D5901]" />
               Collected
             </div>
-            <div className="mt-1 text-[38px] font-bold leading-[1.15] tracking-[-0.02em] tabular-nums text-[#850019]">{money(trend.totals.collectedCents)}</div>
+            <div className="mt-1 text-[38px] font-bold leading-[1.15] tracking-[-0.02em] tabular-nums text-[#3D5901]">{money(trend.totals.collectedCents)}</div>
           </div>
-          <div className="min-w-[170px] rounded-xl border border-dashed border-[#B5566A] bg-white px-[18px] py-3.5">
+          <div className="min-w-[170px] rounded-xl border border-dashed border-[#6E8C02] bg-white px-[18px] py-3.5">
             <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#4B5563]">
-              <span className="h-0 w-4 border-t-2 border-dashed border-[#850019] opacity-60" />
+              <span className="h-0 w-4 border-t-2 border-dashed border-[#3D5901] opacity-60" />
               Expected
             </div>
             <div className="mt-1 text-[38px] font-bold leading-[1.15] tracking-[-0.02em] tabular-nums text-[#374151]">{money(trend.totals.expectedCents)}</div>
@@ -590,14 +590,14 @@ function BreakdownCard({
               <div className="mb-1.5 flex items-baseline justify-between gap-3">
                 <span className="min-w-0 text-sm font-medium [overflow-wrap:anywhere]">{groupLabel(breakdown.groupBy, r)}</span>
                 <span className="whitespace-nowrap text-[13px] tabular-nums">
-                  <strong className="text-[#850019]">{money2(r.collectedCents)}</strong>{" "}
+                  <strong className="text-[#3D5901]">{money2(r.collectedCents)}</strong>{" "}
                   <span className="text-[#6B7280]">/ {money2(r.expectedCents)} exp.</span>
                 </span>
               </div>
               <div className="flex h-3 overflow-hidden rounded-md bg-[#F7F8FA]">
-                <div className="bg-[#850019]" style={{ width: `${(r.collectedCents / max) * 100}%` }} />
+                <div className="bg-[#3D5901]" style={{ width: `${(r.collectedCents / max) * 100}%` }} />
                 <div
-                  className="rounded-r-md shadow-[inset_0_0_0_1px_#850019]"
+                  className="rounded-r-md shadow-[inset_0_0_0_1px_#3D5901]"
                   style={{ width: `${(r.expectedCents / max) * 100}%`, background: r.expectedCents > 0 ? HATCH : undefined }}
                 />
               </div>
@@ -612,11 +612,11 @@ function BreakdownCard({
       </div>
       <div className="flex flex-wrap gap-4 text-xs text-[#6B7280]">
         <span className="flex items-center gap-2">
-          <span className="h-3 w-3 rounded-[3px] bg-[#850019]" />
+          <span className="h-3 w-3 rounded-[3px] bg-[#3D5901]" />
           Collected
         </span>
         <span className="flex items-center gap-2">
-          <span className="h-3 w-3 rounded-[3px] shadow-[inset_0_0_0_1px_#850019]" style={{ background: HATCH }} />
+          <span className="h-3 w-3 rounded-[3px] shadow-[inset_0_0_0_1px_#3D5901]" style={{ background: HATCH }} />
           Expected
         </span>
       </div>
@@ -748,9 +748,9 @@ function SubscriptionsSection({ data, mobile, expiringCap }: { data: PlatformRep
           <div className={CARD_TITLE}>Status distribution</div>
           <div className={CARD_SUB}>{open.toLocaleString("en-US")} open academies, one current subscription each</div>
           <div className="my-4 grid grid-cols-2 gap-3">
-            <div className="rounded-[10px] bg-[#F9E8EC] px-3.5 py-3">
+            <div className="rounded-[10px] bg-[#ECF2C1] px-3.5 py-3">
               <div className="text-xs text-[#374151]">Serving (active, trial, past due)</div>
-              <div className="text-2xl font-bold tabular-nums text-[#850019]">
+              <div className="text-2xl font-bold tabular-nums text-[#3D5901]">
                 {serving.toLocaleString("en-US")} <span className="text-xs font-semibold text-[#374151]">{pct(serving, open)}</span>
               </div>
             </div>
@@ -911,7 +911,7 @@ function PlansSection({ data, mobile }: { data: PlatformReportsResult; mobile: b
                 <RowCard key={r.planId} title={r.planName} amount={lock ? dash : money2(r.collectedCents)}>
                   <div className="mt-2.5 flex items-center gap-2.5">
                     <span className="h-2 flex-1 rounded bg-[#F1F3F6]">
-                      <span className="block h-2 rounded bg-[#850019]" style={{ width: pct(r.academies, totalAcademies) }} />
+                      <span className="block h-2 rounded bg-[#3D5901]" style={{ width: pct(r.academies, totalAcademies) }} />
                     </span>
                     <span className="text-[13px] font-semibold tabular-nums">{pct(r.academies, totalAcademies)}</span>
                   </div>

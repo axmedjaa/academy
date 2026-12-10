@@ -89,7 +89,7 @@ export default async function PlatformStaffPage({
     <div className={PAGE_WRAP}>
       <PageHeader
         title="Platform staff"
-        description="People who run the Dardar platform: their role, status and what each Platform Admin can do."
+        description="People who run the Hirgal platform: their role, status and what each Platform Admin can do."
         actions={<AddStaffButton />}
       />
       <TabLinks

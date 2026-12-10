@@ -12,8 +12,8 @@ import { ContactForm, ContactSection, FooterContact } from "./contact-section";
 import styles from "./landing.module.css";
 
 /**
- * Dardar public landing page — design L01 ("Landing Page.dc.html" in the
- * Dardar Claude Design project), rebuilt on the app's own tokens and form
+ * Hirgal public landing page — design L01 ("Landing Page.dc.html" in the
+ * Hirgal Claude Design project), rebuilt on the app's own tokens and form
  * system. The copy is the design's. The dashboard, student, batch and
  * payment panels are illustrations labelled as sample data, exactly as in
  * the design; prices and contact details come from configuration
@@ -25,7 +25,7 @@ const MAX = "mx-auto max-w-[1160px]";
 const H2 = "text-[clamp(26px,3.4vw,36px)] leading-[1.2] font-normal text-balance";
 const EYEBROW = "mb-2 text-[13px] font-semibold tracking-[0.06em] text-brand uppercase";
 const LIFT =
-  "transition-[transform,box-shadow,border-color] duration-250 hover:-translate-y-1 hover:border-[#D9B3BB] hover:shadow-[0_12px_28px_rgba(17,24,39,0.10)]";
+  "transition-[transform,box-shadow,border-color] duration-250 hover:-translate-y-1 hover:border-[#CBD6A6] hover:shadow-[0_12px_28px_rgba(17,24,39,0.10)]";
 
 const NAV = [
   { label: "Home", href: "#top" },
@@ -145,15 +145,15 @@ const ROLES = [
 
 const FAQS: [string, string][] = [
   [
-    "What is Dardar?",
-    "Dardar is an academy management platform for managing students, courses, batches, staff, fee records, and certificates in one system.",
+    "What is Hirgal?",
+    "Hirgal is an academy management platform for managing students, courses, batches, staff, fee records, and certificates in one system.",
   ],
   [
-    "Which types of academies can use Dardar?",
+    "Which types of academies can use Hirgal?",
     "Computer training academies, language institutes, vocational and technical training centers, professional development academies, and other organizations that run courses and student batches.",
   ],
   [
-    "How do I get my academy on Dardar?",
+    "How do I get my academy on Hirgal?",
     "Academies do not register themselves. Select Get Started and message us on WhatsApp or email your academy and owner details, and the platform owner reviews your request.",
   ],
   [
@@ -165,8 +165,8 @@ const FAQS: [string, string][] = [
     "The platform owner reviews each request and approves or declines it. You are told the next step after the review.",
   ],
   [
-    "How do I pay for a Dardar subscription?",
-    "After approval you receive the subscription details and manual payment instructions. Dardar does not charge cards or collect payment online.",
+    "How do I pay for a Hirgal subscription?",
+    "After approval you receive the subscription details and manual payment instructions. Hirgal does not charge cards or collect payment online.",
   ],
   [
     "How is my subscription payment verified?",
@@ -174,7 +174,7 @@ const FAQS: [string, string][] = [
   ],
   [
     "Can I record student payments made through mobile money or bank transfer?",
-    "Yes. Authorized staff record student payments manually, including cash, mobile money, and bank transfer, and Dardar tracks outstanding balances. Dardar does not collect these payments for you.",
+    "Yes. Authorized staff record student payments manually, including cash, mobile money, and bank transfer, and Hirgal tracks outstanding balances. Hirgal does not collect these payments for you.",
   ],
   [
     "Can I manage multiple courses and batches?",
@@ -185,7 +185,7 @@ const FAQS: [string, string][] = [
     "Yes. Owners assign permissions to each staff member, and staff see only the areas they are allowed to use.",
   ],
   [
-    "Can Dardar generate and verify certificates?",
+    "Can Hirgal generate and verify certificates?",
     "Yes. Certificates are issued per student per course and carry a QR code. A verification page lets anyone check a certificate.",
   ],
   [
@@ -298,10 +298,10 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
           scrolled ? "shadow-[0_4px_16px_rgba(17,24,39,0.08)]" : ""
         }`}
       >
-        <div className="h-[3px] bg-[linear-gradient(90deg,#850019_0%,#850019_70%,#F5B638_70%,#F5B638_100%)]" />
+        <div className="h-[3px] bg-[linear-gradient(90deg,#3D5901_0%,#3D5901_70%,#A9BF03_70%,#A9BF03_100%)]" />
         <div className={`${MAX} flex h-[72px] items-center gap-6 px-6`}>
-          <Link href="/" aria-label="Dardar School System home" className="flex items-center">
-            <Image src="/dardar-logo.png" alt="Dardar" width={52} height={38} priority className="h-[38px] w-auto" />
+          <Link href="/" aria-label="Hirgal home" className="flex items-center">
+            <Image src="/hirgal-logo.png" alt="Hirgal" width={104} height={38} priority className="h-[38px] w-auto" />
           </Link>
           <nav aria-label="Main" className="hidden flex-1 justify-center gap-7 min-[900px]:flex">
             {nav.map((link) => (
@@ -324,7 +324,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
             <button
               type="button"
               onClick={openApply}
-              className="inline-flex h-[42px] cursor-pointer items-center gap-2 rounded-full bg-brand px-[22px] text-sm font-semibold text-white shadow-[0_4px_12px_rgba(133,0,25,0.25)] transition-[background-color,transform] duration-200 hover:bg-brand-hover active:scale-[0.97]"
+              className="inline-flex h-[42px] cursor-pointer items-center gap-2 rounded-full bg-brand px-[22px] text-sm font-semibold text-white shadow-[0_4px_12px_rgba(61,89,1,0.25)] transition-[background-color,transform] duration-200 hover:bg-brand-hover active:scale-[0.97]"
             >
               Get Started <span aria-hidden="true">→</span>
             </button>
@@ -414,7 +414,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
                 </a>
               </div>
               <p data-rv style={{ transitionDelay: "520ms" }} className="mt-4 max-w-[460px] text-[13px] text-muted">
-                New academies are set up by the Dardar team after review. Contacting us does not activate an academy.
+                New academies are set up by the Hirgal team after review. Contacting us does not activate an academy.
               </p>
             </div>
             <DashboardPreview />
@@ -428,7 +428,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
               Running an Academy Shouldn&apos;t Mean Managing Endless Paperwork.
             </h2>
             <p data-rv className={`mb-9 max-w-[640px] text-[17px] ${BODY}`}>
-              Dardar brings these everyday problems into one system with a single record for each student, course, batch, and
+              Hirgal brings these everyday problems into one system with a single record for each student, course, batch, and
               payment.
             </p>
             <div data-rv className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,340px),1fr))] items-stretch gap-6">
@@ -451,7 +451,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
                       onKeyDown={(event) => onTabKey(event, index)}
                       className={`flex min-h-14 w-full cursor-pointer items-center gap-3.5 rounded-xl border px-[18px] text-left text-base font-semibold transition-[background-color,border-color,color,box-shadow] duration-200 hover:border-brand ${
                         on
-                          ? "border-brand bg-brand text-white shadow-[0_8px_20px_rgba(133,0,25,0.25)]"
+                          ? "border-brand bg-brand text-white shadow-[0_8px_20px_rgba(61,89,1,0.25)]"
                           : "border-border bg-white text-ink"
                       }`}
                     >
@@ -476,7 +476,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
                   <div className={`text-[15px] leading-[1.6] ${BODY}`}>{current.p}</div>
                 </div>
                 <div className="flex-1 bg-brand px-8 py-7 text-white">
-                  <div className="mb-2.5 text-xs font-semibold tracking-[0.1em] text-accent-gold uppercase">With Dardar</div>
+                  <div className="mb-2.5 text-xs font-semibold tracking-[0.1em] text-[#D6E49A] uppercase">With Hirgal</div>
                   <div className="text-[19px] leading-[1.55] text-pretty">{current.s}</div>
                 </div>
               </div>
@@ -553,7 +553,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
                   title="Finance and payment records"
                   body="Staff with finance access record what students pay in cash, mobile money, or bank transfer, review payment history, and track outstanding fee balances."
                   items={["Manual entry with receipts", "Outstanding balance per student", "Available financial reports"]}
-                  note="These are your students' tuition records. Dardar does not collect student tuition or process online payments, and these records are separate from your Dardar subscription."
+                  note="These are your students' tuition records. Hirgal does not collect student tuition or process online payments, and these records are separate from your Hirgal subscription."
                 />
               }
               visual={
@@ -619,7 +619,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
         <section className="bg-white px-6 py-[72px]">
           <div className={MAX}>
             <h2 data-rv className={`mb-8 ${H2}`}>
-              Before Dardar and with Dardar
+              Before Hirgal and with Hirgal
             </h2>
             <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-6">
               <div data-rv className="rounded-xl border border-border bg-app p-6">
@@ -634,7 +634,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
                 </ul>
               </div>
               <div data-rv style={{ transitionDelay: "90ms" }} className="rounded-xl border-2 border-brand bg-white p-6">
-                <div className="mb-3.5 font-semibold text-brand">With Dardar</div>
+                <div className="mb-3.5 font-semibold text-brand">With Hirgal</div>
                 <ul className="grid list-none gap-2 pl-5 text-ink">
                   <li>Organized student records</li>
                   <li>Centralized course and batch information</li>
@@ -718,7 +718,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
               Plans for academies of every size
             </h2>
             <p data-rv className={`mb-8 max-w-[680px] text-[17px] ${BODY}`}>
-              These are Dardar subscription plans. They are separate from the fees your academy charges its own students.
+              These are Hirgal subscription plans. They are separate from the fees your academy charges its own students.
             </p>
             {plans.length > 0 ? (
               <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,300px),1fr))] items-stretch gap-6">
@@ -823,12 +823,12 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
       </main>
 
       <footer className="relative bg-ink text-[#D1D5DB]">
-        <div className="h-[3px] bg-[linear-gradient(90deg,#850019_0%,#850019_60%,#F5B638_60%,#F5B638_100%)]" />
+        <div className="h-[3px] bg-[linear-gradient(90deg,#3D5901_0%,#3D5901_60%,#A9BF03_60%,#A9BF03_100%)]" />
         <div className={`${MAX} px-6 pt-14 pb-8`}>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-x-8 gap-y-10">
             <div className="col-span-2 max-w-[400px] min-w-[min(100%,260px)] max-[479px]:col-span-1">
               <div className="inline-block rounded-[10px] bg-white px-3.5 py-2.5">
-                <Image src="/dardar-logo.png" alt="Dardar" width={41} height={30} className="h-[30px] w-auto" />
+                <Image src="/hirgal-logo.png" alt="Hirgal" width={82} height={30} className="h-[30px] w-auto" />
               </div>
               <p className="mt-[18px] mb-[22px] text-[15px] leading-[1.65] text-[#9CA3AF]">
                 Academy management for training academies: students, courses, batches, fee records, staff, and certificates in
@@ -837,7 +837,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
               <button
                 type="button"
                 onClick={openApply}
-                className="h-11 cursor-pointer rounded-lg bg-accent-gold px-5 text-sm font-semibold text-ink hover:bg-[#e6a62a]"
+                className="h-11 cursor-pointer rounded-lg bg-accent-gold px-5 text-sm font-semibold text-ink hover:bg-[#98AC03]"
               >
                 Get Started
               </button>
@@ -868,7 +868,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
             <FooterContact contact={contact} />
           </div>
           <div className="mt-12 flex flex-wrap justify-between gap-x-6 gap-y-3 border-t border-[#374151] pt-5 text-[13px] text-[#9CA3AF]">
-            <span>© {year} Dardar School System</span>
+            <span>© {year} Hirgal</span>
             <span>Academies are reviewed before activation.</span>
           </div>
         </div>
@@ -886,7 +886,7 @@ function DashboardPreview() {
       data-rv
       style={{ transitionDelay: "300ms" }}
       role="img"
-      aria-label="Dardar dashboard preview with sample data"
+      aria-label="Hirgal dashboard preview with sample data"
       className="overflow-hidden rounded-xl border border-border bg-white shadow-[0_12px_40px_rgba(17,24,39,0.10)]"
     >
       <div className="flex items-center gap-1.5 border-b border-border bg-app px-3.5 py-2.5">
@@ -1036,7 +1036,7 @@ function PlanCard({
   );
 }
 
-/** "Get started with Dardar": WhatsApp, the website contact form (stored
+/** "Get started with Hirgal": WhatsApp, the website contact form (stored
  * for the platform owner), or the support email and phone — whichever are
  * configured in Platform -> Website settings. Nothing here registers an
  * academy: the platform owner registers and approves academies by hand. */
@@ -1071,7 +1071,7 @@ function GetStartedDialog({
             <div className="h-[3px] bg-accent-gold" />
             <div className="p-6">
               <div className="flex items-start justify-between gap-3">
-                <DialogPrimitive.Title className="mb-1.5 text-[22px] font-normal">Get started with Dardar</DialogPrimitive.Title>
+                <DialogPrimitive.Title className="mb-1.5 text-[22px] font-normal">Get started with Hirgal</DialogPrimitive.Title>
                 <DialogPrimitive.Close
                   aria-label="Close"
                   className="-mt-2 -mr-2 flex h-11 w-11 flex-none cursor-pointer items-center justify-center border-0 bg-transparent text-2xl text-muted"

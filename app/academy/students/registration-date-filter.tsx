@@ -83,7 +83,7 @@ export function RegistrationDateFilter({
         aria-label={`Registration date: ${shown}`}
         onClick={() => setOpen(!open)}
         className={`inline-flex h-12 items-center gap-2.5 rounded-[10px] border px-3.5 shadow-[0_1px_2px_rgba(17,24,39,0.04)] transition-[border-color,box-shadow,background-color] duration-150 ${
-          open ? "border-brand shadow-[0_0_0_3px_rgba(133,0,25,0.12)]" : current ? "border-[#D9A5AF] bg-[#FBF3F5]" : "border-border-strong bg-surface"
+          open ? "border-brand shadow-[0_0_0_3px_rgba(61,89,1,0.12)]" : current ? "border-[#CBD6A6] bg-[#F7FAE6]" : "border-border-strong bg-surface"
         } ${pending ? "opacity-70" : ""}`}
       >
         <span className="inline-flex text-brand">

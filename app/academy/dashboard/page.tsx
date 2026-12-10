@@ -34,7 +34,7 @@ const PANEL =
   "dd-lift rounded-[20px] border border-[#E5E7EB] bg-surface p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_8px_20px_-12px_rgba(17,24,39,0.14)]";
 
 const TILE_TONES = [
-  { bg: "#F9E8EC", fg: "text-brand" },
+  { bg: "#ECF2C1", fg: "text-brand" },
   { bg: "rgba(245,182,56,0.28)", fg: "text-ink" },
 ] as const;
 
@@ -91,7 +91,7 @@ function HeroCard({ label, value, hint, icon, href }: { label: string; value: st
   return (
     <Link
       href={href}
-      className="relative flex h-full min-h-[200px] flex-col justify-between gap-7 overflow-hidden rounded-[20px] border border-[#F0CDD5] bg-[linear-gradient(135deg,#F9E8EC_0%,#E9C3CC_100%)] p-7 text-ink no-underline shadow-[0_4px_14px_rgba(133,0,25,0.12)] transition-shadow duration-200 hover:no-underline hover:shadow-[0_8px_22px_rgba(133,0,25,0.18)] @[480px]:col-span-2 @[860px]:col-span-1 @[860px]:row-span-2"
+      className="relative flex h-full min-h-[200px] flex-col justify-between gap-7 overflow-hidden rounded-[20px] border border-[#DCE8A8] bg-[linear-gradient(135deg,#ECF2C1_0%,#D6E49A_100%)] p-7 text-ink no-underline shadow-[0_4px_14px_rgba(61,89,1,0.12)] transition-shadow duration-200 hover:no-underline hover:shadow-[0_8px_22px_rgba(61,89,1,0.18)] @[480px]:col-span-2 @[860px]:col-span-1 @[860px]:row-span-2"
     >
       <span aria-hidden="true" className="absolute -right-[50px] -top-[50px] h-[190px] w-[190px] rounded-full border-[30px] border-white/40" />
       <span className="relative flex items-center gap-3">
@@ -145,7 +145,7 @@ function KpiCard({
     </>
   );
   const className =
-    "relative flex min-w-0 flex-col gap-[22px] overflow-hidden rounded-[20px] border border-[#E5E7EB] p-[22px] text-ink no-underline shadow-[0_1px_2px_rgba(17,24,39,0.04),0_8px_20px_-12px_rgba(17,24,39,0.18)] hover:border-[#D8C3C8] hover:no-underline hover:shadow-[0_6px_18px_rgba(17,24,39,0.08)]";
+    "relative flex min-w-0 flex-col gap-[22px] overflow-hidden rounded-[20px] border border-[#E5E7EB] p-[22px] text-ink no-underline shadow-[0_1px_2px_rgba(17,24,39,0.04),0_8px_20px_-12px_rgba(17,24,39,0.18)] hover:border-[#CBD6A6] hover:no-underline hover:shadow-[0_6px_18px_rgba(17,24,39,0.08)]";
   const style = { background: `linear-gradient(160deg,#fff 55%,${tone.bg} 160%)` };
   return href ? (
     <Link href={href} className={className} style={style}>
@@ -162,7 +162,7 @@ function PaymentsStrip({ value, hint, href }: { value: string; hint: string; hre
   return (
     <Link
       href={href}
-      className="flex flex-wrap items-center gap-x-5 gap-y-4 rounded-2xl bg-brand px-6 py-5 !text-white no-underline shadow-[0_4px_14px_rgba(133,0,25,0.25)] transition-colors duration-150 hover:bg-[#6B0014] hover:text-white hover:no-underline @[480px]:col-span-2 @[860px]:col-span-3"
+      className="flex flex-wrap items-center gap-x-5 gap-y-4 rounded-2xl bg-brand px-6 py-5 !text-white no-underline shadow-[0_4px_14px_rgba(61,89,1,0.25)] transition-colors duration-150 hover:bg-[#2C4100] hover:text-white hover:no-underline @[480px]:col-span-2 @[860px]:col-span-3"
     >
       <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] bg-accent-gold text-ink">
         <Icon name="payments" />
@@ -426,7 +426,7 @@ export default async function AcademyDashboardPage({
                           href={`/academy/students/${payment.studentId}`}
                           className="-mx-2.5 flex min-h-[60px] items-center gap-3 rounded-xl px-2.5 py-2.5 text-ink no-underline transition-colors duration-150 hover:bg-app hover:no-underline"
                         >
-                          <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#F9E8EC,#EBC6CE)] text-xs font-bold text-brand">
+                          <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#ECF2C1,#D6E49A)] text-xs font-bold text-brand">
                             {getInitials(payment.studentName)}
                           </span>
                           <span className="min-w-0 flex-1">

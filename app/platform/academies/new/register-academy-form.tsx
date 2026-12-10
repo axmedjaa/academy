@@ -102,7 +102,7 @@ interface RegisterAcademyFormProps {
  */
 function WizardHeader({ step }: { step: number }) {
   return (
-    <div className="border-t-4 border-[#F5B638] bg-brand px-5 pb-5 pt-6 text-center text-white sm:px-8">
+    <div className="border-t-4 border-[#A9BF03] bg-brand px-5 pb-5 pt-6 text-center text-white sm:px-8">
       <h1 className="text-[22px] font-bold leading-tight">Register academy</h1>
       <p className="mt-1 text-[13px] text-white/90">
         Step {step + 1} of {STEPS.length}. Nothing is created until you confirm.
@@ -151,7 +151,7 @@ function FieldGroup({ title, first, children }: { title: string; first?: boolean
 const FOOTER_BUTTON =
   "h-11 min-w-0 flex-1 whitespace-nowrap rounded-lg px-3 font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50";
 const PREVIOUS_BUTTON = `${FOOTER_BUTTON} border-[1.5px] border-brand bg-surface text-brand hover:bg-brand-tint`;
-const PRIMARY_BUTTON = `${FOOTER_BUTTON} border-0 bg-brand text-white hover:bg-[#6B0014]`;
+const PRIMARY_BUTTON = `${FOOTER_BUTTON} border-0 bg-brand text-white hover:bg-[#2C4100]`;
 
 function StepFooter({
   onBack,

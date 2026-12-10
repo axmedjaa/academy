@@ -262,7 +262,7 @@ function useConfirmStep() {
 
 function ConfirmPanel({ title, body }: { title: string; body: ReactNode }) {
   return (
-    <div role="alert" className="flex items-start gap-3 rounded-xl border border-[#F0CDD5] bg-brand-tint p-4">
+    <div role="alert" className="flex items-start gap-3 rounded-xl border border-[#DCE8A8] bg-brand-tint p-4">
       <span className="mt-0.5 shrink-0 text-brand">
         <Icon name="check_circle" />
       </span>
@@ -283,7 +283,7 @@ function BookCover({ book, url, size = "md" }: { book: BookRecord; url?: string 
   return (
     <span
       aria-hidden="true"
-      className={`flex ${box} shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-brand-tint to-[#E9C3CC] font-bold text-brand shadow-[inset_-4px_0_0_rgba(133,0,25,0.18),0_2px_6px_rgba(17,24,39,0.12)]`}
+      className={`flex ${box} shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-brand-tint to-[#D6E49A] font-bold text-brand shadow-[inset_-4px_0_0_rgba(61,89,1,0.18),0_2px_6px_rgba(17,24,39,0.12)]`}
     >
       {url ? (
         // eslint-disable-next-line @next/next/no-img-element -- short-lived signed storage URL.
@@ -1061,7 +1061,7 @@ function IssueBooksForm({ orderId, onCancel, onSaved }: { orderId: string; onCan
           ]}
         />
         {!fullyPaid ? (
-          <p role="alert" className="mt-4 rounded-xl border border-[#F0CDD5] bg-brand-tint px-4 py-3 text-sm text-ink">
+          <p role="alert" className="mt-4 rounded-xl border border-[#DCE8A8] bg-brand-tint px-4 py-3 text-sm text-ink">
             Books can be given only when the order is fully paid. Record the remaining payment first.
           </p>
         ) : (
@@ -1212,7 +1212,7 @@ export function ActionButton({
   const styles = {
     primary: "bg-brand text-white hover:bg-brand-hover border-0",
     secondary: "border border-border-strong bg-surface text-ink hover:bg-app",
-    gold: "border-0 bg-[#F5B638] text-ink font-bold shadow-[0_2px_8px_rgba(0,0,0,0.2)] hover:bg-[#FFC65A]",
+    gold: "border-0 bg-[#A9BF03] text-ink font-bold shadow-[0_2px_8px_rgba(0,0,0,0.2)] hover:bg-[#BCD21A]",
     "ghost-light": "border border-white/55 bg-white/[0.08] text-white hover:bg-white/[0.18]",
   }[variant];
   return (

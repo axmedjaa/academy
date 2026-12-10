@@ -476,7 +476,7 @@ export function StudentOverview({
         Enrolled courses <span className="font-normal text-muted">({active.length})</span>
       </BlockTitle>
       {active.length === 0 ? (
-        <div className="mb-8 flex flex-wrap items-center gap-4 rounded-card border border-[#F0CDD5] bg-brand-tint px-5 py-4">
+        <div className="mb-8 flex flex-wrap items-center gap-4 rounded-card border border-[#DCE8A8] bg-brand-tint px-5 py-4">
           <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-surface text-brand" aria-hidden="true">
             <Icon name="user_plus" width={20} height={20} />
           </span>
@@ -877,7 +877,7 @@ function WithdrawDialog({
                   value="keep"
                   checked={choice === "keep"}
                   onChange={() => setChoice("keep")}
-                  className="mt-1 accent-[#850019]"
+                  className="mt-1 accent-[#3D5901]"
                 />
                 <span>
                   <span className={`block font-semibold ${choice === "keep" ? "text-brand" : "text-ink"}`}>Withdraw without refund</span>
@@ -901,7 +901,7 @@ function WithdrawDialog({
                   disabled={Boolean(refundUnavailable)}
                   onChange={() => setChoice("refund")}
                   aria-describedby="wd-refund-why"
-                  className="mt-1 accent-[#850019]"
+                  className="mt-1 accent-[#3D5901]"
                 />
                 <span>
                   <span className={`block font-semibold ${refundUnavailable ? "text-[#6B7280]" : refunding ? "text-brand" : "text-ink"}`}>
@@ -1001,7 +1001,7 @@ function WithdrawDialog({
               </DField>
               <DField label="Confirmation" name="refundConfirmed" group full error={errors.refundConfirmed}>
                 <label className="flex items-start gap-2.5 text-[13px] font-normal text-[#374151]">
-                  <input type="checkbox" name="refundConfirmed" value="yes" className="mt-0.5 h-4 w-4 accent-[#850019]" />
+                  <input type="checkbox" name="refundConfirmed" value="yes" className="mt-0.5 h-4 w-4 accent-[#3D5901]" />
                   <span>
                     I confirm {refundLabel} has already been returned to {studentName}. The system only records it; it
                     doesn&apos;t send money.
@@ -1086,8 +1086,8 @@ export function ManageStudentSection({
   const active = student.status === "active";
 
   return (
-    <section className="mb-8 overflow-hidden rounded-card border border-[#F0CDD5] bg-surface shadow-card" aria-labelledby="manage-student">
-      <h2 id="manage-student" className="border-b border-[#F0CDD5] bg-[#FBF5F6] px-5 py-3 text-[15px] font-semibold text-ink">
+    <section className="mb-8 overflow-hidden rounded-card border border-[#DCE8A8] bg-surface shadow-card" aria-labelledby="manage-student">
+      <h2 id="manage-student" className="border-b border-[#DCE8A8] bg-[#FBF5F6] px-5 py-3 text-[15px] font-semibold text-ink">
         Manage this student
       </h2>
       {canArchive && (

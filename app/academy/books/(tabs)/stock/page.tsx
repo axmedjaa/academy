@@ -167,7 +167,7 @@ export default async function AcademyBooksStockPage({
                 aria-current={on ? "true" : undefined}
                 scroll={false}
                 className={`group flex min-h-14 items-center gap-2.5 rounded-lg border px-3 py-2 no-underline transition-[background-color,border-color,box-shadow] duration-150 hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40 ${
-                  on ? "border-brand bg-brand-tint shadow-[0_1px_2px_rgba(133,0,25,0.12)]" : "border-border bg-surface hover:border-border-strong hover:bg-app"
+                  on ? "border-brand bg-brand-tint shadow-[0_1px_2px_rgba(61,89,1,0.12)]" : "border-border bg-surface hover:border-border-strong hover:bg-app"
                 }`}
               >
                 <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${item.dot}`} aria-hidden="true" />
@@ -244,7 +244,7 @@ export default async function AcademyBooksStockPage({
                 <tr key={book.id} className={trHover}>
                   <td className={rtTd} data-label="Book">
                     <span className="flex min-w-0 items-center gap-3">
-                      <span className="flex h-14 w-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-gradient-to-br from-brand-tint to-[#E9C3CC] text-xs font-bold text-brand shadow-[0_1px_2px_rgba(15,23,42,0.12)]">
+                      <span className="flex h-14 w-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-gradient-to-br from-brand-tint to-[#D6E49A] text-xs font-bold text-brand shadow-[0_1px_2px_rgba(15,23,42,0.12)]">
                         {coverUrls[book.id] ? (
                           // eslint-disable-next-line @next/next/no-img-element -- short-lived signed storage URL.
                           <img src={coverUrls[book.id]!} alt="" className="h-full w-full object-cover" />

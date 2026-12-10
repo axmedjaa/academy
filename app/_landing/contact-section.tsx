@@ -93,7 +93,7 @@ export function SocialLinks({ contact, tone = "light" }: { contact: PublicContac
             href={social.url}
             target="_blank"
             rel="noopener noreferrer"
-            aria-label={`Dardar on ${social.label} (opens in a new tab)`}
+            aria-label={`Hirgal on ${social.label} (opens in a new tab)`}
             title={social.label}
             className={`flex h-11 w-11 items-center justify-center rounded-full border no-underline transition-colors duration-200 ${style}`}
           >
@@ -234,7 +234,7 @@ export function ContactForm({
     return (
       <div role="status" className="flex flex-col items-start gap-3 rounded-lg bg-brand-tint p-5">
         <div className="text-lg font-semibold text-brand">Thank you, your message has been received.</div>
-        <p className={`text-[15px] ${BODY}`}>The Dardar team reviews every message and will contact you by phone or email.</p>
+        <p className={`text-[15px] ${BODY}`}>The Hirgal team reviews every message and will contact you by phone or email.</p>
         <button
           type="button"
           onClick={() => setDismissedSentAt(state.sentAt ?? null)}
@@ -346,10 +346,10 @@ export function ContactSection({ contact, preview = false }: { contact: PublicCo
           Contact
         </div>
         <h2 data-rv className="mb-3 text-[clamp(26px,3.4vw,36px)] leading-[1.2] font-normal text-balance">
-          Contact the Dardar team
+          Contact the Hirgal team
         </h2>
         <p data-rv className={`mb-9 max-w-[640px] text-[17px] ${BODY}`}>
-          Questions about Dardar or bringing your academy on board? Reach us using the details below
+          Questions about Hirgal or bringing your academy on board? Reach us using the details below
           {contact.contactFormEnabled ? " or send us a message." : "."}
         </p>
         <div

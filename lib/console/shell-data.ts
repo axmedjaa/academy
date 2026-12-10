@@ -136,9 +136,11 @@ export async function getPlatformConsoleShellData(context: AuthContext): Promise
         ? "Search academies"
         : "Search payments";
 
+  const roleLabel = context.platformRole ? PLATFORM_ROLE_LABELS[context.platformRole] : "Platform staff";
+
   return {
     console: "platform",
-    brand: { title: "Dardar", subtitle: "Platform Console", logoUrl: null },
+    brand: { title: "Platform Console", subtitle: roleLabel, logoUrl: null },
     groups: groupNavItems(navItems).map((group) => ({
       title: group.title,
       items: group.items.map(({ key, label, href, icon }) => ({ key, label, href, icon })),
@@ -146,7 +148,7 @@ export async function getPlatformConsoleShellData(context: AuthContext): Promise
     user: {
       name: nameFromEmail(email),
       email,
-      roleLabel: context.platformRole ? PLATFORM_ROLE_LABELS[context.platformRole] : "Platform staff",
+      roleLabel,
     },
     // The shared account inbox (design S03 in the Platform shell).
     notifications: { unreadCount, latest, viewAllHref: "/account/notifications" },

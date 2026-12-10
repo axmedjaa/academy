@@ -37,7 +37,7 @@ export function StatBento({
     </>
   );
   const heroClass =
-    "flex min-w-0 flex-col justify-center gap-5 rounded-2xl border border-border bg-[linear-gradient(135deg,#F9E8EC_0%,#E9C3CC_100%)] p-6 !text-ink no-underline hover:no-underline";
+    "flex min-w-0 flex-col justify-center gap-5 rounded-2xl border border-border bg-[linear-gradient(135deg,#ECF2C1_0%,#D6E49A_100%)] p-6 !text-ink no-underline hover:no-underline";
   return (
     <div className="@container mb-8">
       <div className="dd-grid grid grid-cols-1 gap-6 @[520px]:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
@@ -352,7 +352,7 @@ export function BarList({
   );
 }
 
-const STACK_COLORS = ["bg-brand", "bg-[#F5B638]", "bg-[#CBD5E1]", "bg-[#9CA3AF]"];
+const STACK_COLORS = ["bg-brand", "bg-[#A9BF03]", "bg-[#CBD5E1]", "bg-[#9CA3AF]"];
 
 /** Design `stack` chart: one bar split into shares, with a legend that
  * states each value and share. */

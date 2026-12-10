@@ -161,7 +161,7 @@ export function HeroActions({ can }: { can: NavPermissions }) {
           onClick={a.run}
           className={`flex min-h-[74px] min-w-0 items-center gap-3.5 rounded-[14px] px-4 py-3.5 text-left transition-colors duration-150 ${
             a.gold
-              ? "border-0 bg-[#F5B638] text-ink shadow-[0_2px_10px_rgba(0,0,0,0.18)] hover:bg-[#FFC65A]"
+              ? "border-0 bg-[#A9BF03] text-ink shadow-[0_2px_10px_rgba(0,0,0,0.18)] hover:bg-[#BCD21A]"
               : "border border-white/25 bg-white/[0.08] text-white hover:bg-white/[0.16]"
           }`}
         >

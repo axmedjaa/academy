@@ -22,28 +22,27 @@
   --color-border-strong: #cbd5e1;
   --color-muted: #6b7280;
   --color-ink: #111827;
-  /* Dardar School System rebrand (color tokens only — see DESIGN.md §1).
-     --color-navy historically held a separate dark-navy hue used for the
-     Platform shell's sidebar/scrim/axis-label roles; the new brand has a
-     single primary hue (burgundy) rather than two unrelated brand hues, so
-     this now maps to the same burgundy as --color-brand. Kept as a distinct
-     variable (not removed) because utility classes and inline-style call
-     sites reference it by name. Overlays must not use it: a scrim is the
-     neutral rgba(17, 24, 39, 0.5), never the brand color. */
-  --color-navy: #850019;
+  /* Hirgal palette (#3D5901 #6E8C02 #A9BF03 #ECF2C1 #A57336).
+     --color-navy once held a separate dark-navy hue; the brand has a single
+     primary hue (dark green), so it maps to the same value as
+     --color-brand. Kept as a distinct variable because utility classes and
+     inline-style call sites reference it by name. Overlays must not use it:
+     a scrim is the neutral rgba(17, 24, 39, 0.5), never the brand color. */
+  --color-navy: #3D5901;
 
-  --color-brand: #850019;
-  --color-brand-hover: #6b0014;
+  --color-brand: #3D5901;
+  --color-brand-hover: #2C4100;
   /* A light brand surface for "selected/active" and subtle highlight
      backgrounds (sidebar active item, info callouts) — distinct from the
      *-bg status tokens below, which are reserved for status semantics
      (success/warning/danger/info), not brand emphasis. */
-  --color-brand-tint: #f9e8ec;
-  /* Dardar School System accent gold. Used sparingly for highlights/accents
-     (never as a background behind white or light text — see DESIGN.md §1
-     for the contrast rule: gold only pairs with dark ink text or sits on a
-     dark brand surface). */
-  --color-accent-gold: #f5b638;
+  --color-brand-tint: #ECF2C1;
+  /* Hirgal lime accent ("accent-gold" is a historical name kept because
+     call sites use it). Used sparingly for highlights/accents. Contrast:
+     lime pairs only with dark ink text, or is used as text on near-black
+     (ink) surfaces. It is too light for text on white and too close to the
+     brand green for small text on a brand surface. */
+  --color-accent-gold: #A9BF03;
 
   --color-success: #047857;
   --color-success-bg: #ecfdf5;
@@ -342,7 +341,7 @@ html {
     border-color 0.18s ease;
 }
 .dd-lift:hover {
-  border-color: #d8c3c8;
+  border-color: #cbd6a6;
   box-shadow: 0 6px 18px rgba(17, 24, 39, 0.08);
 }
 .dd-chart {
@@ -482,6 +481,7 @@ html {
   .cs-item { justify-content: center; padding-left: 0 !important; padding-right: 0 !important; }
   .cs-brand { justify-content: center; padding: 0 !important; }
   .cs-brand-link { justify-content: center; }
+  .cs-identity { justify-content: center; padding: 3px !important; }
   .cs-tip { display: block; }
   .cs-nav .cs-item { display: flex !important; }
 }
@@ -493,6 +493,7 @@ html {
   .cs-root[data-collapsed="true"] .cs-rail-only { display: block; }
   .cs-root[data-collapsed="true"] .cs-item { justify-content: center; padding-left: 0 !important; padding-right: 0 !important; }
   .cs-root[data-collapsed="true"] .cs-brand { justify-content: center; padding: 0 !important; }
+  .cs-root[data-collapsed="true"] .cs-identity { justify-content: center; padding: 3px !important; }
   .cs-root[data-collapsed="true"] .cs-tip { display: block; }
   .cs-root[data-collapsed="true"] .cs-nav .cs-item { display: flex !important; }
   /* Peek: the collapsed sidebar shown at full width over the page; the

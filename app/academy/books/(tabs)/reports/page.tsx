@@ -27,7 +27,7 @@ type Money = { cents: number; currency: string };
 
 function Bar({ value, max, tone = "brand" }: { value: number; max: number; tone?: "brand" | "gold" | "muted" }) {
   const width = max > 0 ? Math.max(value > 0 ? 3 : 0, Math.round((value / max) * 100)) : 0;
-  const color = tone === "brand" ? "bg-brand" : tone === "gold" ? "bg-[#F5B638]" : "bg-[#CBD5E1]";
+  const color = tone === "brand" ? "bg-brand" : tone === "gold" ? "bg-[#A9BF03]" : "bg-[#CBD5E1]";
   return (
     <span aria-hidden="true" className="block h-2 w-full overflow-hidden rounded-full bg-[#F1F2F5]">
       <span className={`block h-full rounded-full ${color}`} style={{ width: `${width}%` }} />
@@ -38,7 +38,7 @@ function Bar({ value, max, tone = "brand" }: { value: number; max: number; tone?
 function Panel({ title, icon, children, className = "" }: { title: string; icon: string; children: ReactNode; className?: string }) {
   return (
     <section className={`${CARD} overflow-hidden ${className}`}>
-      <div className="flex items-center gap-2.5 border-b border-[#F0CDD5] bg-brand-tint px-4 py-3">
+      <div className="flex items-center gap-2.5 border-b border-[#DCE8A8] bg-brand-tint px-4 py-3">
         <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-white">
           <Icon name={icon} width={17} height={17} />
         </span>
@@ -167,7 +167,7 @@ export default async function BookReportsPage({ searchParams }: { searchParams: 
       ) : (
         <>
           {/* Summary band: orders and Sell together, per currency. */}
-          <section className="mb-6 rounded-2xl bg-[linear-gradient(135deg,#850019_0%,#6B0014_60%,#5E0012_100%)] p-5 text-white shadow-[0_10px_28px_rgba(133,0,25,0.22)] sm:p-6">
+          <section className="mb-6 rounded-2xl bg-[linear-gradient(135deg,#3D5901_0%,#2C4100_60%,#243600_100%)] p-5 text-white shadow-[0_10px_28px_rgba(61,89,1,0.22)] sm:p-6">
             <div className="text-sm font-semibold text-white/80">All book income{from || to ? " in these dates" : ""}</div>
             <div className="mt-3 grid grid-cols-2 gap-4 lg:grid-cols-4">
               {[

@@ -66,7 +66,7 @@ export function IdCardFront({ card, studentName, studentNumber, batch, branch, a
           <div className="text-[6.5px] font-semibold uppercase tracking-[0.14em] opacity-90">Student identity card</div>
         </div>
       </div>
-      <div className="h-[3px] bg-[#F5B638]" />
+      <div className="h-[3px] bg-[#A9BF03]" />
       <span aria-hidden="true" className="absolute -bottom-[18%] right-[-6%] h-[62%] w-[42%] rounded-full bg-brand-tint" />
       <span aria-hidden="true" className="absolute -bottom-[28%] right-[10%] h-[52%] w-[34%] rounded-full bg-[rgba(245,182,56,0.28)]" />
       <div className="relative flex gap-3 px-3.5 pt-2.5">
@@ -110,7 +110,7 @@ export function IdCardFront({ card, studentName, studentNumber, batch, branch, a
  * line and the card number with its QR. */
 export function IdCardBack({ card, academy, qrDataUrl }: IdCardFaceProps) {
   return (
-    <div className={`${CARD} border-b-[3px] border-[#F5B638]`} role="img" aria-label={`ID card back${card ? `, card ${card.cardNumber}` : ""}`}>
+    <div className={`${CARD} border-b-[3px] border-[#A9BF03]`} role="img" aria-label={`ID card back${card ? `, card ${card.cardNumber}` : ""}`}>
       <div className="mt-[4.5%] h-[11%] bg-ink" />
       <div className="flex items-start gap-2.5 px-3.5 pt-2.5">
         <span className="rounded-md ring-1 ring-border">

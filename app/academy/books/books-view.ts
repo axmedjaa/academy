@@ -112,7 +112,7 @@ export function shortIsoDate(value: string): string {
 
 /** The design's book tile colours, picked by subject so a subject keeps
  * one colour everywhere. */
-const TILE_COLORS = ["#850019", "#1F4E79", "#2F6B4F", "#8A5A00", "#4B3F72", "#0F5C63", "#7A3E48"];
+const TILE_COLORS = ["#3D5901", "#1F4E79", "#2F6B4F", "#8A5A00", "#4B3F72", "#0F5C63", "#7A3E48"];
 
 export function tileOf(subject: string | null, title: string): { color: string; text: string } {
   const key = subject || title;

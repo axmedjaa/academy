@@ -21,12 +21,12 @@ const WORDING: Record<NotificationTemplateId, Wording> = {
   "academy.onboarding": {
     subject: "Academy registered",
     heading: "Academy registered",
-    message: "{academy} has been registered on Dardar School System.",
+    message: "{academy} has been registered on Hirgal.",
   },
   "academy.activation": {
     subject: "Academy activated",
     heading: "Academy activated",
-    message: "{academy} is now active on Dardar School System.",
+    message: "{academy} is now active on Hirgal.",
   },
   "academy.suspension": {
     subject: "Academy suspended",
@@ -87,7 +87,7 @@ const WORDING: Record<NotificationTemplateId, Wording> = {
     subject: "New sign-in to your account",
     heading: "New sign-in to your account",
     message:
-      "Your Dardar School System account was just signed in to from a new device or location. If this wasn't you, reset your password now.",
+      "Your Hirgal account was just signed in to from a new device or location. If this wasn't you, reset your password now.",
   },
 };
 

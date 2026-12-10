@@ -78,7 +78,7 @@ function message(overrides: Record<string, string> = {}) {
     email: `${MARK}-${randomUUID().slice(0, 6)}@example.com`,
     phone: "+252 61 555 0101",
     subject: `Question ${randomUUID().slice(0, 6)}`,
-    message: "Hello, I would like to know more about Dardar for our academy.",
+    message: "Hello, I would like to know more about Hirgal for our academy.",
     ...overrides,
   };
 }
