@@ -7,23 +7,9 @@ import {
   OctagonXIcon,
   TriangleAlertIcon,
 } from "lucide-react"
-import { useSyncExternalStore } from "react"
 import { Toaster as Sonner, type ToasterProps } from "sonner"
 
-/** The theme on <html data-theme>, set by the inline theme script in
- * app/layout.tsx (lib/ui/theme-preference.ts). Light on the server. */
-function subscribeTheme(onChange: () => void) {
-  const observer = new MutationObserver(onChange)
-  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] })
-  return () => observer.disconnect()
-}
-function useDocumentTheme(): "light" | "dark" {
-  return useSyncExternalStore(
-    subscribeTheme,
-    () => (document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "light"),
-    () => "light",
-  )
-}
+import { useDocumentTheme } from "@/lib/ui/use-document-theme"
 
 /**
  * Follows the app's light/dark theme (no next-themes, unlike shadcn's
