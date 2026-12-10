@@ -1691,6 +1691,11 @@ export const batchEnrollmentStatusEnum = pgEnum("batch_enrollment_status", [
 /** Migration 0057: "full" = free, "partial" = part of the fee waived. */
 export const SCHOLARSHIP_KINDS = ["full", "partial"] as const;
 export type ScholarshipKind = (typeof SCHOLARSHIP_KINDS)[number];
+/** What staff can choose for a new enrollment or a fee change. Partial
+ * scholarships were removed from the product (2026-12-10): part of a fee
+ * off is entered as a discount. "partial" stays valid in the database for
+ * rows saved before and is still shown, but is never written again. */
+export const SELECTABLE_SCHOLARSHIP_KINDS = ["full"] as const;
 
 export const batchEnrollments = pgTable(
   "batch_enrollments",

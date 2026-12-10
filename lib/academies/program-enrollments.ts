@@ -18,7 +18,7 @@ import {
   studentCourseRefunds,
   studentPayments,
   students,
-  SCHOLARSHIP_KINDS,
+  SELECTABLE_SCHOLARSHIP_KINDS,
   type ScholarshipKind,
 } from "@/lib/db/schema";
 import { checkAcademyAccessForContext } from "@/lib/academies/access-gate";
@@ -204,8 +204,8 @@ export const enrollStudentInProgramSchema = z
     /** A program-based batch: the program and its courses come from it. */
     batchId: z.string().uuid("Select a program batch"),
     /** Migration 0057. "full" = free: no program fee, no installments.
-     * "partial" = the discount is a scholarship. */
-    scholarship: z.enum(SCHOLARSHIP_KINDS).optional(),
+     * Partial scholarships are no longer offered: use a discount. */
+    scholarship: z.enum(SELECTABLE_SCHOLARSHIP_KINDS).optional(),
     /** The full program fee before discount, typed in by staff (not needed
      * for a full scholarship). */
     programFeeCents: z.number().int("Fee must be a whole number of cents").nonnegative("Enter the program fee").default(0),
@@ -228,8 +228,6 @@ export const enrollStudentInProgramSchema = z
       ctx.addIssue({ code: "custom", path: ["programFeeCents"], message: "Enter the program fee" });
     } else if (data.discountCents >= data.programFeeCents) {
       ctx.addIssue({ code: "custom", path: ["discountCents"], message: "The discount must be less than the program fee." });
-    } else if (data.scholarship === "partial" && data.discountCents <= 0) {
-      ctx.addIssue({ code: "custom", path: ["discountCents"], message: "Enter the scholarship amount taken off the program fee." });
     }
   });
 

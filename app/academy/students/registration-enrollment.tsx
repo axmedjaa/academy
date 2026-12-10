@@ -31,11 +31,11 @@ import { DField, controlClass } from "@/app/academy/_shell/design-form";
 
 export type EnrollmentMode = "none" | "courses" | "program";
 type Method = "cash" | "mobile_money" | "bank_transfer";
-type Scholarship = "none" | "partial" | "full";
+type Scholarship = "none" | "full";
 
+/** Part of a fee off is a discount; there is no partial scholarship. */
 const SCHOLARSHIPS: [Scholarship, string][] = [
   ["none", "No scholarship"],
-  ["partial", "Partial"],
   ["full", "Full (free)"],
 ];
 /** Why the student isn't enrolled yet ("Don't enroll yet"). */
@@ -88,9 +88,7 @@ function figures(draft: MoneyDraft, canRecordPayments: boolean): MoneyFigures {
   let problem: string | null = null;
   if (feeCents === null || feeCents <= 0) problem = "Enter the fee, for example 100 or 100.50.";
   else if (discountCents === null) problem = "Enter the discount as an amount, for example 10.";
-  else if (discountCents >= feeCents)
-    problem = draft.scholarship === "partial" ? "The scholarship must be less than the fee. Choose Full (free) instead." : "The discount must be less than the fee.";
-  else if (draft.scholarship === "partial" && discountCents <= 0) problem = "Enter the scholarship amount taken off the fee.";
+  else if (discountCents >= feeCents) problem = "The discount must be less than the fee.";
   else if (paidCents === null) problem = "Enter the amount paid, for example 40.";
   else if (paidCents > feeCents - discountCents) problem = "The amount paid is more than the fee after discount.";
   else if (paidCents > 0 && !draft.method) problem = "Choose how the payment was made.";
@@ -154,11 +152,7 @@ function MoneyFields({
           className={controlClass(false)}
         />
       </DField>
-      <DField
-        label={draft.scholarship === "partial" ? "Scholarship amount (USD)" : "Discount (USD, optional)"}
-        name={`${idPrefix}-discount`}
-        required={draft.scholarship === "partial"}
-      >
+      <DField label="Discount (USD, optional)" name={`${idPrefix}-discount`}>
         <input
           type="text"
           inputMode="decimal"
@@ -298,7 +292,7 @@ export function RegistrationEnrollmentFields({
         if (!problem && money.problem) problem = `${course?.name ?? "A course"}: ${money.problem}`;
         summary.push({
           label: course?.name ?? "Course",
-          detail: `${batch ? batch.name : "No batch chosen"} · ${line.scholarship === "full" ? "Full scholarship (free)" : `${describePaymentPlan(money.finalCents ?? 0, line.installments, CURRENCY)}${line.scholarship === "partial" ? " after scholarship" : ""}`}`,
+          detail: `${batch ? batch.name : "No batch chosen"} · ${line.scholarship === "full" ? "Full scholarship (free)" : `${describePaymentPlan(money.finalCents ?? 0, line.installments, CURRENCY)}`}`,
           finalCents: money.finalCents ?? 0,
           paidCents: money.paidCents ?? 0,
           outstandingCents: money.outstandingCents ?? 0,
@@ -335,7 +329,7 @@ export function RegistrationEnrollmentFields({
       const summary = [
         {
           label: `${batch.programName} (complete program)`,
-          detail: `${batch.batchName} · ${batch.courses.length} course${batch.courses.length === 1 ? "" : "s"} · ${nextProgram.scholarship === "full" ? "Full scholarship (free)" : `${describePaymentPlan(money.finalCents ?? 0, nextProgram.installments, CURRENCY)}${nextProgram.scholarship === "partial" ? " after scholarship" : ""}`}`,
+          detail: `${batch.batchName} · ${batch.courses.length} course${batch.courses.length === 1 ? "" : "s"} · ${nextProgram.scholarship === "full" ? "Full scholarship (free)" : `${describePaymentPlan(money.finalCents ?? 0, nextProgram.installments, CURRENCY)}`}`,
           finalCents: money.finalCents ?? 0,
           paidCents: money.paidCents ?? 0,
           outstandingCents: money.outstandingCents ?? 0,

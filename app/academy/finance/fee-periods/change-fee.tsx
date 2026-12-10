@@ -12,11 +12,11 @@ import { ROW_BTN } from "@/app/academy/_shell/page-blocks";
 import { PaymentPlanField } from "@/app/academy/_shell/payment-plan-field";
 import { ActionDialog, ChoiceChips, DField, controlClass } from "@/app/academy/_shell/design-form";
 
-type Scholarship = "none" | "partial" | "full";
+type Scholarship = "none" | "full";
 
+/** Part of a fee off is a discount; there is no partial scholarship. */
 const SCHOLARSHIP_OPTIONS: { value: Scholarship; label: string }[] = [
   { value: "none", label: "No scholarship" },
-  { value: "partial", label: "Partial scholarship" },
   { value: "full", label: "Full scholarship (free)" },
 ];
 
@@ -60,7 +60,8 @@ export function ChangeFeeButton({
         if (!result.ok) return setLoadError(result.error.message);
         const current = result.position;
         setPosition(current);
-        setScholarship(current.scholarship ?? "none");
+        // A partial scholarship saved before keeps its amount as a discount.
+        setScholarship(current.scholarship === "full" ? "full" : "none");
         setFee(current.feeCents > 0 ? centsToDollars(current.feeCents) : "");
         setDiscount(current.discountCents > 0 ? centsToDollars(current.discountCents) : "");
         setInstallments(current.installments ?? 1);
@@ -81,8 +82,7 @@ export function ChangeFeeButton({
   if (!free) {
     if (feeCents === null || feeCents <= 0) problem = "Enter the fee, for example 120 or 120.50.";
     else if (discountCents === null) problem = "Enter the amount taken off, for example 20.";
-    else if (discountCents >= feeCents) problem = scholarship === "partial" ? "The scholarship must be less than the fee. Choose Full scholarship for free." : "The discount must be less than the fee.";
-    else if (scholarship === "partial" && discountCents <= 0) problem = "Enter the scholarship amount taken off the fee.";
+    else if (discountCents >= feeCents) problem = "The discount must be less than the fee.";
   }
   const finalCents = free ? 0 : feeCents !== null && discountCents !== null ? Math.max(0, feeCents - discountCents) : null;
   const paidCents = position?.paidCents ?? 0;
@@ -169,11 +169,7 @@ export function ChangeFeeButton({
                       className={controlClass(false)}
                     />
                   </DField>
-                  <DField
-                    label={scholarship === "partial" ? `Scholarship amount (${currency})` : `Discount (${currency}, optional)`}
-                    name="cf-discount"
-                    required={scholarship === "partial"}
-                  >
+                  <DField label={`Discount (${currency}, optional)`} name="cf-discount">
                     <input
                       type="text"
                       inputMode="decimal"
