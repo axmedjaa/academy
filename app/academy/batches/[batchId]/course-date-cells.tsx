@@ -84,7 +84,7 @@ export function CourseDatesAction({
         type="button"
         onClick={() => setOpen(true)}
         aria-label={`${startDate || endDate ? "Edit" : "Set"} the dates of ${courseName}`}
-        className="inline-flex min-h-11 items-center whitespace-nowrap font-semibold text-brand hover:underline"
+        className="inline-flex min-h-11 items-center whitespace-nowrap font-semibold text-brand-text hover:underline"
       >
         {startDate || endDate ? "Edit dates" : "Set dates"}
       </button>
@@ -237,7 +237,7 @@ function DatesForm({
                   setEndTouched(false);
                   setErrors((current) => ({ ...current, end: undefined }));
                 }}
-                className="mt-2 inline-flex min-h-11 items-center self-start rounded-full border border-brand px-4 text-sm font-semibold text-brand hover:bg-brand-tint"
+                className="mt-2 inline-flex min-h-11 items-center self-start rounded-full border border-brand px-4 text-sm font-semibold text-brand-text hover:bg-brand-tint"
               >
                 Course length, {durationWeeks} weeks
               </button>

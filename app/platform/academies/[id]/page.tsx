@@ -56,7 +56,7 @@ function Kv({ rows }: { rows: KvRow[] }) {
     <dl className="@container">
       {rows.map(([label, value]) => (
         <div key={label} className="grid grid-cols-1 gap-0.5 py-1.5 text-sm @[360px]:grid-cols-[112px_minmax(0,1fr)] @[360px]:gap-3">
-          <dt className="text-[#4B5563]">{label}</dt>
+          <dt className="text-text3">{label}</dt>
           <dd className="min-w-0 text-ink [overflow-wrap:anywhere]">{value ?? "—"}</dd>
         </div>
       ))}
@@ -104,7 +104,7 @@ export default async function AcademyDetailPage({
         <BackLink href="/platform/academies" label="Academies" />
         <Section>
           <h1 className="text-lg font-semibold text-ink">Academy not found</h1>
-          <p className="mt-1 text-sm text-[#374151]">It may have been deleted, or the link is wrong.</p>
+          <p className="mt-1 text-sm text-text2">It may have been deleted, or the link is wrong.</p>
         </Section>
       </div>
     );
@@ -149,7 +149,7 @@ export default async function AcademyDetailPage({
           <h1 className="text-[26px] font-bold leading-tight text-ink">{academy.name}</h1>
           <Badge label={approvalLabel(academy.status)} tone={approvalTone(academy.status)} />
         </div>
-        <p className="mt-1 text-sm text-[#4B5563]">
+        <p className="mt-1 text-sm text-text3">
           {[academy.planName ? planLabel(academy.planName) : "No plan", academy.type].filter(Boolean).join(" · ")}
         </p>
       </div>
@@ -185,12 +185,12 @@ export default async function AcademyDetailPage({
 
             <Card title="Owner and contact">
               <div className="mb-3 flex items-center gap-3 border-b border-border pb-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-tint text-sm font-bold text-brand">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-tint text-sm font-bold text-brand-text">
                   {initials(contactName)}
                 </span>
                 <span className="min-w-0">
                   <span className="block font-semibold text-ink [overflow-wrap:anywhere]">{contactName}</span>
-                  <span className="block text-xs text-[#4B5563]">Primary contact</span>
+                  <span className="block text-xs text-text3">Primary contact</span>
                 </span>
               </div>
               <Kv
@@ -207,16 +207,16 @@ export default async function AcademyDetailPage({
 
             <Card title="Payment history">
               {payments.length === 0 ? (
-                <p className="text-sm text-[#4B5563]">No subscription payments recorded yet.</p>
+                <p className="text-sm text-text3">No subscription payments recorded yet.</p>
               ) : (
                 <ul role="list" className="border-t border-border">
                   {payments.map((payment) => (
                     <li key={payment.id} className="flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-b border-border py-3 last:border-b-0">
                       <span className="min-w-0">
-                        <span className="block font-mono text-xs uppercase text-[#374151]" title={payment.id}>
+                        <span className="block font-mono text-xs uppercase text-text2" title={payment.id}>
                           {payment.id.slice(0, 8)}
                         </span>
-                        <span className="block text-xs text-[#4B5563] [overflow-wrap:anywhere]">
+                        <span className="block text-xs text-text3 [overflow-wrap:anywhere]">
                           {formatCalendarDate(payment.receivedAt)} · {payment.paymentMethod}
                           {payment.verifiedByEmail ? ` · verified by ${payment.verifiedByEmail}` : payment.recordedByEmail ? ` · recorded by ${payment.recordedByEmail}` : ""}
                         </span>
@@ -245,14 +245,14 @@ export default async function AcademyDetailPage({
             </Card>
 
             <Card title="Subscription & plan">
-              <p className="mb-3 text-xs text-[#4B5563]">Renewals are handled on the Subscriptions page.</p>
+              <p className="mb-3 text-xs text-text3">Renewals are handled on the Subscriptions page.</p>
               {subscription ? (
                 <>
                   <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
                     <span className="font-semibold text-ink">{planLabel(subscription.planName)}</span>
                     <Badge label={subscriptionLabel(subscription.effectiveStatus)} tone={subscriptionTone(subscription.effectiveStatus)} />
                     {daysLeft !== null && (
-                      <span className="text-sm text-[#4B5563]">
+                      <span className="text-sm text-text3">
                         {daysLeft > 0
                           ? `Ends in ${daysLeft} day${daysLeft === 1 ? "" : "s"}`
                           : daysLeft === 0
@@ -309,16 +309,16 @@ export default async function AcademyDetailPage({
                   )}
                 </>
               ) : (
-                <p className="text-sm text-[#4B5563]">No subscription has been created for this academy yet.</p>
+                <p className="text-sm text-text3">No subscription has been created for this academy yet.</p>
               )}
             </Card>
 
             <Card
               title="Usage vs. allowances"
-              aside={usage ? <span className="text-xs text-[#4B5563]">Snapshot {formatDate(usage.calculatedAt)}</span> : undefined}
+              aside={usage ? <span className="text-xs text-text3">Snapshot {formatDate(usage.calculatedAt)}</span> : undefined}
             >
               {overLimitRows.length > 0 && (
-                <div role="status" className="mb-3 rounded-lg border border-[#FDE68A] bg-warning-bg p-3 text-sm text-ink">
+                <div role="status" className="mb-3 rounded-lg border border-warning-line bg-warning-bg p-3 text-sm text-ink">
                   <p className="font-semibold text-warning">Above the current plan&apos;s limits</p>
                   <ul className="mt-1 grid gap-0.5">
                     {overLimitRows.map((row) => {
@@ -330,7 +330,7 @@ export default async function AcademyDetailPage({
                       );
                     })}
                   </ul>
-                  <p className="mt-1 text-xs text-[#374151]">
+                  <p className="mt-1 text-xs text-text2">
                     Their data is kept. They can&apos;t add more of these until they&apos;re under the limit.
                   </p>
                 </div>
@@ -344,19 +344,19 @@ export default async function AcademyDetailPage({
                   <UsageBar label="Storage (GB)" current={usage.storageUsedBytes} limit={limits.maxStorageBytes} format={formatGb} />
                 </div>
               ) : (
-                <p className="text-sm text-[#4B5563]">
+                <p className="text-sm text-text3">
                   {limits ? "No usage snapshot yet. " : "No plan allowances to compare. "}
                   <Link href="/platform/usage">Recalculate on the Usage page</Link>.
                 </p>
               )}
-              <p className="mt-3 text-xs text-[#4B5563]">Display only. Allowances are enforced when records are created.</p>
+              <p className="mt-3 text-xs text-text3">Display only. Allowances are enforced when records are created.</p>
             </Card>
 
-            <Card title="Danger zone" className="border-[#FECACA]">
+            <Card title="Danger zone" className="border-danger-line">
               {deletionEligibility.ok ? (
                 <DeleteAcademySection eligibility={deletionEligibility.eligibility} />
               ) : (
-                <p className="text-sm text-[#4B5563]">{deletionEligibility.error.message}</p>
+                <p className="text-sm text-text3">{deletionEligibility.error.message}</p>
               )}
             </Card>
           </div>

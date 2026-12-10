@@ -27,9 +27,9 @@ type Money = { cents: number; currency: string };
 
 function Bar({ value, max, tone = "brand" }: { value: number; max: number; tone?: "brand" | "gold" | "muted" }) {
   const width = max > 0 ? Math.max(value > 0 ? 3 : 0, Math.round((value / max) * 100)) : 0;
-  const color = tone === "brand" ? "bg-brand" : tone === "gold" ? "bg-[#A9BF03]" : "bg-[#CBD5E1]";
+  const color = tone === "brand" ? "bg-brand" : tone === "gold" ? "bg-[#A9BF03]" : "bg-border-strong";
   return (
-    <span aria-hidden="true" className="block h-2 w-full overflow-hidden rounded-full bg-[#F1F2F5]">
+    <span aria-hidden="true" className="block h-2 w-full overflow-hidden rounded-full bg-subtle-mid">
       <span className={`block h-full rounded-full ${color}`} style={{ width: `${width}%` }} />
     </span>
   );
@@ -38,11 +38,11 @@ function Bar({ value, max, tone = "brand" }: { value: number; max: number; tone?
 function Panel({ title, icon, children, className = "" }: { title: string; icon: string; children: ReactNode; className?: string }) {
   return (
     <section className={`${CARD} overflow-hidden ${className}`}>
-      <div className="flex items-center gap-2.5 border-b border-[#DCE8A8] bg-brand-tint px-4 py-3">
+      <div className="flex items-center gap-2.5 border-b border-brand-tint-strong bg-brand-tint px-4 py-3">
         <span aria-hidden="true" className="flex h-8 w-8 items-center justify-center rounded-lg bg-brand text-white">
           <Icon name={icon} width={17} height={17} />
         </span>
-        <h3 className="font-bold text-brand">{title}</h3>
+        <h3 className="font-bold text-brand-text">{title}</h3>
       </div>
       <div className="p-4">{children}</div>
     </section>
@@ -334,7 +334,7 @@ export default async function BookReportsPage({ searchParams }: { searchParams: 
                         <td className="border-b border-border px-4 py-3">
                           <span className="flex items-center gap-2">
                             <Bar value={row.ordered + row.sold} max={topCopies} />
-                            <span className="w-8 shrink-0 text-right text-xs font-semibold tabular-nums text-brand">{row.ordered + row.sold}</span>
+                            <span className="w-8 shrink-0 text-right text-xs font-semibold tabular-nums text-brand-text">{row.ordered + row.sold}</span>
                           </span>
                         </td>
                       </tr>

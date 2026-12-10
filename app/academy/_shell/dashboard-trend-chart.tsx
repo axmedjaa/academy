@@ -86,7 +86,7 @@ export function DashboardTrendChart({
           {deltaSuffix && count > 1 && (
             <span
               className={`mt-1 inline-flex h-[22px] items-center rounded-full px-2 text-xs font-semibold ${
-                delta > 0 ? "bg-[#DCFCE7] text-[#166534]" : delta < 0 ? "bg-danger-bg text-danger" : "bg-app text-muted"
+                delta > 0 ? "bg-success-bg text-success-strong" : delta < 0 ? "bg-danger-bg text-danger" : "bg-app text-muted"
               }`}
             >
               {delta > 0 ? "↑" : delta < 0 ? "↓" : "→"} {Math.abs(delta).toLocaleString()} {deltaSuffix}
@@ -116,8 +116,8 @@ export function DashboardTrendChart({
           >
             <defs>
               <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#3D5901" stopOpacity=".14" />
-                <stop offset="100%" stopColor="#3D5901" stopOpacity="0" />
+                <stop className="[stop-color:var(--color-brand-text)]" offset="0%" stopOpacity=".14" />
+                <stop className="[stop-color:var(--color-brand-text)]" offset="100%" stopOpacity="0" />
               </linearGradient>
             </defs>
             {grid.map((g, i) => (
@@ -127,16 +127,16 @@ export function DashboardTrendChart({
                 x2="100"
                 y1={100 - g.pct}
                 y2={100 - g.pct}
-                stroke={i === 0 ? "#CBD5E1" : "#E2E5EA"}
+                className={i === 0 ? "stroke-border-strong" : "stroke-border"}
                 strokeWidth="1"
                 vectorEffect="non-scaling-stroke"
               />
             ))}
             <path d={area} fill={`url(#${gradientId})`} />
-            <path
+            <path className="stroke-brand-text"
               d={line}
               fill="none"
-              stroke="#3D5901"
+             
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -159,7 +159,7 @@ export function DashboardTrendChart({
                 className={`pointer-events-none absolute z-[1] box-border rounded-full ${
                   on
                     ? "-ml-[7px] -mt-[7px] h-3.5 w-3.5 border-[3px] border-white bg-brand shadow-[0_0_0_4px_rgba(61,89,1,0.15)]"
-                    : "-ml-1 -mt-1 h-2 w-2 border-2 border-brand bg-white"
+                    : "-ml-1 -mt-1 h-2 w-2 border-2 border-brand bg-surface"
                 }`}
                 style={{ left: `${c.x}%`, top: `${c.y}%` }}
               />
@@ -168,7 +168,7 @@ export function DashboardTrendChart({
           {activeCoord && (
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute z-[2] whitespace-nowrap rounded-lg bg-ink px-3 py-1.5 text-center text-white shadow-[0_8px_24px_rgba(17,24,39,0.25)]"
+              className="pointer-events-none absolute z-[2] whitespace-nowrap rounded-lg bg-night px-3 py-1.5 text-center text-white shadow-[0_8px_24px_rgba(17,24,39,0.25)]"
               style={{
                 left: `${Math.min(Math.max(activeCoord.x, 16), 84)}%`,
                 top: `${activeCoord.y}%`,

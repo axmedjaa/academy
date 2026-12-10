@@ -82,7 +82,7 @@ export function ContactMessagesList({
               href={filter.key === "all" ? "/platform/website/messages" : `/platform/website/messages?status=${filter.key}`}
               aria-current={on ? "page" : undefined}
               className={`inline-flex h-10 items-center gap-2 rounded-full border px-4 text-sm font-semibold no-underline ${
-                on ? "border-brand bg-brand-tint !text-brand" : "border-border bg-surface !text-ink hover:bg-app"
+                on ? "border-brand bg-brand-tint !text-brand-text" : "border-border bg-surface !text-ink hover:bg-app"
               }`}
             >
               {filter.label}

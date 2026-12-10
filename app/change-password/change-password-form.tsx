@@ -7,7 +7,7 @@ import { changeTemporaryPasswordAction, type ChangePasswordFormState } from "@/l
 import { signOut } from "@/lib/auth/actions";
 import { useFieldErrors } from "@/lib/validation/use-field-errors";
 import { AuthErrorBanner, PrimaryButton, fieldInputStyle, fieldLabelStyle, formColumnStyle } from "@/lib/ui/auth-components";
-import { color } from "@/lib/ui/theme";
+import { cssColor as color } from "@/lib/ui/theme";
 
 const initialState: ChangePasswordFormState = { ok: false };
 

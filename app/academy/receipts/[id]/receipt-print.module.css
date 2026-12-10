@@ -3,7 +3,7 @@
 
 .page {
   min-height: 100vh;
-  background: #f1f3f6;
+  background: var(--color-subtle-mid);
   padding: 2rem 1rem;
   display: flex;
   flex-direction: column;

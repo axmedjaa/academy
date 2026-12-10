@@ -184,7 +184,7 @@ export function ResultsList({
                 className={`${controlClass(false)} pl-10`}
               />
             </label>
-            <div role="group" aria-label="Filter by status" className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-xl bg-[#EEF0F3] p-1">
+            <div role="group" aria-label="Filter by status" className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-xl bg-subtle p-1">
               {[{ key: "all", label: "All" }, ...CHIPS].map((c) => {
                 const on = chip === c.key;
                 return (
@@ -197,7 +197,7 @@ export function ResultsList({
                       setLimit(EXAMS_STEP);
                     }}
                     className={`inline-flex min-h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3.5 text-[13px] font-semibold transition-colors duration-150 ${
-                      on ? "bg-surface text-brand shadow-card" : "text-[#374151] hover:text-ink"
+                      on ? "bg-surface text-brand-text shadow-card" : "text-text2 hover:text-ink"
                     }`}
                   >
                     {c.label}
@@ -532,7 +532,7 @@ function RejectResultDialog({
                 rows={3}
                 value={reason}
                 onChange={(event) => setReason(event.target.value)}
-                className={`${fieldControlArea} ${errors.reason ? "border-[#B91C1C]" : "border-border-strong"} min-h-[88px]`}
+                className={`${fieldControlArea} ${errors.reason ? "border-danger" : "border-border-strong"} min-h-[88px]`}
                 {...invalidProps("reason", errors.reason)}
               />
             </DField>
@@ -616,7 +616,7 @@ function CorrectionDialog({
                 rows={3}
                 value={reason}
                 onChange={(event) => setReason(event.target.value)}
-                className={`${fieldControlArea} ${errors.reason ? "border-[#B91C1C]" : "border-border-strong"} min-h-[88px]`}
+                className={`${fieldControlArea} ${errors.reason ? "border-danger" : "border-border-strong"} min-h-[88px]`}
                 {...invalidProps("reason", errors.reason)}
               />
             </DField>
@@ -673,7 +673,7 @@ function RejectCorrectionButton({ correctionId, onDone }: { correctionId: string
                 rows={3}
                 value={reason}
                 onChange={(event) => setReason(event.target.value)}
-                className={`${fieldControlArea} ${error ? "border-[#B91C1C]" : "border-border-strong"} min-h-[88px]`}
+                className={`${fieldControlArea} ${error ? "border-danger" : "border-border-strong"} min-h-[88px]`}
                 {...invalidProps("reason", error ?? undefined)}
               />
             </DField>

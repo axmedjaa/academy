@@ -172,8 +172,8 @@ export default async function AcademyBooksStockPage({
               >
                 <span className={`h-2.5 w-2.5 shrink-0 rounded-full ${item.dot}`} aria-hidden="true" />
                 <span className="min-w-0">
-                  <span className={`block text-lg font-bold leading-none tabular-nums ${on ? "text-brand" : "text-ink"}`}>{item.count}</span>
-                  <span className={`mt-1 block truncate text-xs font-semibold ${on ? "text-brand" : "text-muted"}`}>{item.label}</span>
+                  <span className={`block text-lg font-bold leading-none tabular-nums ${on ? "text-brand-text" : "text-ink"}`}>{item.count}</span>
+                  <span className={`mt-1 block truncate text-xs font-semibold ${on ? "text-brand-text" : "text-muted"}`}>{item.label}</span>
                 </span>
               </Link>
             );
@@ -181,7 +181,7 @@ export default async function AcademyBooksStockPage({
         </nav>
 
         {needRestock > 0 && (
-          <p className="mt-4 flex items-start gap-2 text-sm text-[#78350F]">
+          <p className="mt-4 flex items-start gap-2 text-sm text-warning-strong">
             <Icon name="warning" width={16} height={16} className="mt-0.5 shrink-0" />
             <span>
               {needRestock} {needRestock === 1 ? "title needs" : "titles need"} restocking: {counts.out_of_stock} out of stock, {counts.low_stock} with{" "}
@@ -244,7 +244,7 @@ export default async function AcademyBooksStockPage({
                 <tr key={book.id} className={trHover}>
                   <td className={rtTd} data-label="Book">
                     <span className="flex min-w-0 items-center gap-3">
-                      <span className="flex h-14 w-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-gradient-to-br from-brand-tint to-[#D6E49A] text-xs font-bold text-brand shadow-[0_1px_2px_rgba(15,23,42,0.12)]">
+                      <span className="flex h-14 w-10 shrink-0 items-center justify-center overflow-hidden rounded-md bg-gradient-to-br from-brand-tint to-brand-tint-deep text-xs font-bold text-brand-text shadow-[0_1px_2px_rgba(15,23,42,0.12)]">
                         {coverUrls[book.id] ? (
                           // eslint-disable-next-line @next/next/no-img-element -- short-lived signed storage URL.
                           <img src={coverUrls[book.id]!} alt="" className="h-full w-full object-cover" />
@@ -290,7 +290,7 @@ export default async function AcademyBooksStockPage({
                         href={`/academy/books/stock/${book.id}`}
                         title="Stock history"
                         aria-label={`Stock history of ${book.name}`}
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-strong bg-surface text-[#374151] no-underline shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition-colors duration-150 hover:bg-app hover:text-ink hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-border-strong bg-surface text-text2 no-underline shadow-[0_1px_2px_rgba(15,23,42,0.05)] transition-colors duration-150 hover:bg-app hover:text-ink hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
                       >
                         <Icon name="history" width={17} height={17} />
                       </Link>

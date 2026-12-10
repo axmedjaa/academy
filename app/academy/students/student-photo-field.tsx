@@ -201,7 +201,7 @@ export function StudentPhotoField(props: Props) {
             <PhotoLightbox open={viewerOpen} onOpenChange={setViewerOpen} photoUrl={displayedPreviewUrl} fullName={props.hero.fullName} />
           </>
         ) : (
-          <span className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-surface bg-brand-tint text-[28px] font-bold text-brand shadow-[0_2px_10px_rgba(17,24,39,0.14)]">
+          <span className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-full border-4 border-surface bg-brand-tint text-[28px] font-bold text-brand-text shadow-[0_2px_10px_rgba(17,24,39,0.14)]">
             <span aria-hidden="true">{initials}</span>
           </span>
         )}
@@ -211,7 +211,7 @@ export function StudentPhotoField(props: Props) {
             Shown on the student list and the ID card. JPEG, PNG, WebP or AVIF, up to {MAX_SIZE_LABEL}.
           </p>
           {error && (
-            <span role="alert" className="mt-1 block text-xs font-medium text-[#B91C1C]">
+            <span role="alert" className="mt-1 block text-xs font-medium text-danger">
               {error}
             </span>
           )}
@@ -242,7 +242,7 @@ export function StudentPhotoField(props: Props) {
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex flex-wrap items-center gap-3">
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-dashed border-border-strong bg-[#FAFBFC] text-[11px] font-medium text-muted">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-dashed border-border-strong bg-subtle-soft text-[11px] font-medium text-muted">
           {displayedPreviewUrl ? (
             // eslint-disable-next-line @next/next/no-img-element -- a local blob: preview or a short-lived signed R2 URL.
             <img src={displayedPreviewUrl} alt="Preview" className="h-full w-full object-cover" />
@@ -251,7 +251,7 @@ export function StudentPhotoField(props: Props) {
           )}
         </div>
         <label
-          className={`relative inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-brand px-4 text-sm font-semibold text-brand transition-colors duration-150 hover:bg-brand-tint ${busy ? "pointer-events-none opacity-60" : ""}`}
+          className={`relative inline-flex min-h-11 cursor-pointer items-center justify-center rounded-lg border border-brand px-4 text-sm font-semibold text-brand-text transition-colors duration-150 hover:bg-brand-tint ${busy ? "pointer-events-none opacity-60" : ""}`}
         >
           {busy ? (status === "confirming" ? "Verifying…" : "Uploading…") : displayedPreviewUrl ? "Change image" : "Choose image"}
           <input
@@ -285,7 +285,7 @@ export function StudentPhotoField(props: Props) {
         <span className="text-xs font-normal text-muted">JPEG, PNG, WebP or AVIF, up to {MAX_SIZE_LABEL}</span>
       </div>
       {error && (
-        <span role="alert" className="text-xs font-medium text-[#B91C1C]">
+        <span role="alert" className="text-xs font-medium text-danger">
           {error}
         </span>
       )}

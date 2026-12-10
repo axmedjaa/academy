@@ -71,7 +71,7 @@ function PaginationLink({ className, isActive, href, ...props }: PaginationLinkP
       data-active={isActive}
       className={cn(
         LINK_BASE,
-        isActive ? "bg-brand-tint font-semibold text-brand" : "text-ink hover:bg-app",
+        isActive ? "bg-brand-tint font-semibold text-brand-text" : "text-ink hover:bg-app",
         className,
       )}
       {...props}

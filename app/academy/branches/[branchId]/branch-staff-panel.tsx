@@ -208,7 +208,7 @@ export function BranchStaffPanel({
 
       <NoteBlock>
         A staff member keeps one account and one role, and can work at several branches. Roles are changed on the{" "}
-        <Link href="/academy/staff" className="!text-brand">
+        <Link href="/academy/staff" className="!text-brand-text">
           Staff page
         </Link>
         .{" "}

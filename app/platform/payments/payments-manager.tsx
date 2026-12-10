@@ -195,7 +195,7 @@ export function PaymentsManager({
       </p>
 
       {payments.length === 0 && filtersActive ? (
-        <div className="mb-8 rounded-card border border-border bg-surface px-4 py-10 text-center text-[#374151]">
+        <div className="mb-8 rounded-card border border-border bg-surface px-4 py-10 text-center text-text2">
           No payments match these filters. <ClearFilters params={FILTER_PARAMS} compact />
         </div>
       ) : payments.length === 0 ? (
@@ -219,7 +219,7 @@ export function PaymentsManager({
             {payments.map((payment) => (
               <tr key={payment.id}>
                 <td className={rtTd} data-label="Payment">
-                  <span className="font-mono text-xs uppercase text-[#374151]" title={payment.id}>
+                  <span className="font-mono text-xs uppercase text-text2" title={payment.id}>
                     {payment.id.slice(0, 8)}
                   </span>
                   {payment.paymentReference && (
@@ -229,7 +229,7 @@ export function PaymentsManager({
                 <td className={rtTd} data-label="Academy">
                   <Link
                     href={`/platform/academies/${payment.academyId}`}
-                    className="font-semibold !text-ink no-underline [overflow-wrap:anywhere] hover:!text-brand hover:underline"
+                    className="font-semibold !text-ink no-underline [overflow-wrap:anywhere] hover:!text-brand-text hover:underline"
                   >
                     {academyNames[payment.academyId] ?? "Unknown academy"}
                   </Link>

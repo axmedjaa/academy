@@ -222,15 +222,15 @@ export function WebsiteSettingsForm({
                 aria-checked={draft.contactFormEnabled}
                 aria-label="Show the contact form on the website"
                 onClick={() => set("contactFormEnabled", !draft.contactFormEnabled)}
-                className="group inline-flex min-h-11 shrink-0 items-center gap-2.5 text-[13px] font-semibold text-[#374151] disabled:cursor-not-allowed"
+                className="group inline-flex min-h-11 shrink-0 items-center gap-2.5 text-[13px] font-semibold text-text2 disabled:cursor-not-allowed"
               >
                 {draft.contactFormEnabled ? "On" : "Off"}
                 <span
                   aria-hidden="true"
-                  className={`relative h-6 w-11 shrink-0 rounded-full transition-colors duration-150 ${draft.contactFormEnabled ? "bg-brand" : "bg-[#CBD5E1]"}`}
+                  className={`relative h-6 w-11 shrink-0 rounded-full transition-colors duration-150 ${draft.contactFormEnabled ? "bg-brand" : "bg-border-strong"}`}
                 >
                   <span
-                    className={`absolute top-0.5 left-0 h-5 w-5 rounded-full bg-white shadow transition-transform duration-150 motion-reduce:transition-none ${
+                    className={`absolute top-0.5 left-0 h-5 w-5 rounded-full bg-surface shadow transition-transform duration-150 motion-reduce:transition-none ${
                       draft.contactFormEnabled ? "translate-x-[22px]" : "translate-x-0.5"
                     }`}
                   />
@@ -285,7 +285,7 @@ export function WebsiteSettingsForm({
           preview.contactFormEnabled ? (
             <>
               <ContactSection contact={preview} preview />
-              <div className="bg-ink px-6 py-8 text-[#D1D5DB]">
+              <div className="bg-night px-6 py-8 text-[#D1D5DB]">
                 <FooterContact contact={preview} />
               </div>
             </>

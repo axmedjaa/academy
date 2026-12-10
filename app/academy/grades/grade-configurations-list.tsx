@@ -148,7 +148,7 @@ export function GradeConfigurationsList({
                         {config.bands.map((band) => (
                           <span
                             key={band.id}
-                            className="inline-flex items-center rounded-full bg-brand-tint px-2.5 py-1 text-xs font-semibold text-brand"
+                            className="inline-flex items-center rounded-full bg-brand-tint px-2.5 py-1 text-xs font-semibold text-brand-text"
                           >
                             {bandTag(band)}
                           </span>
@@ -465,13 +465,13 @@ function BandsFields({ config, onCancel, onSaved }: { config: Config; onCancel: 
                   type="button"
                   aria-label={`Remove grade ${band.label || index + 1}`}
                   onClick={() => setBands((current) => current.filter((_, i) => i !== index))}
-                  className="flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:bg-app hover:text-[#B91C1C]"
+                  className="flex h-11 w-11 items-center justify-center rounded-lg text-muted hover:bg-app hover:text-danger"
                 >
                   <Icon name="close" width={18} height={18} />
                 </button>
               </div>
               {rowErrors[index] && (
-                <span role="alert" className="text-xs font-medium text-[#B91C1C]">
+                <span role="alert" className="text-xs font-medium text-danger">
                   {rowErrors[index]}
                 </span>
               )}
@@ -530,7 +530,7 @@ function RejectFields({ config, onCancel, onDone }: { config: Config; onCancel: 
             rows={3}
             value={reason}
             onChange={(event) => setReason(event.target.value)}
-            className={`${fieldControlArea} ${error ? "border-[#B91C1C]" : "border-border-strong"} min-h-[88px]`}
+            className={`${fieldControlArea} ${error ? "border-danger" : "border-border-strong"} min-h-[88px]`}
             {...invalidProps("reason", error ?? undefined)}
           />
         </DField>

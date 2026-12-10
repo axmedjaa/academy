@@ -53,7 +53,7 @@ export function TimetablePrintView({ data, autoPrint }: Props) {
         </Button>
       </div>
 
-      <div className={styles.sheet}>
+      <div className={`${styles.sheet} theme-light`}>
         <div className={styles.header}>
           <div>
             {academy.logoUrl && (

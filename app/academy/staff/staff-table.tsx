@@ -155,7 +155,7 @@ export function StaffTable({ staff, canManage, canDelete, workplaceOptions }: Pr
                   <span className="flex w-[280px] max-w-full min-w-0 items-center gap-3">
                     <span
                       aria-hidden="true"
-                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-tint text-[13px] font-bold text-brand"
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-tint text-[13px] font-bold text-brand-text"
                     >
                       {getInitials(row.fullName)}
                     </span>

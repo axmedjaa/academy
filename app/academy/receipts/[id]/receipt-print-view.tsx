@@ -67,7 +67,7 @@ export function ReceiptPrintView({ data, autoPrint }: Props) {
         </p>
       )}
 
-      <div className={styles.sheet}>
+      <div className={`${styles.sheet} theme-light`}>
         <div className={styles.header}>
           <div>
             {academy.logoUrl && (

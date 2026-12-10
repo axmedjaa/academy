@@ -109,7 +109,7 @@ export function RolePermissionsSection({ roles }: { roles: RolePermissions[] }) 
                       title={allowed ? undefined : "More than this role's normal access"}
                       onClick={() => choose(row.action, setting, option.value)}
                       className={`min-h-9 min-w-[4.5rem] border-l border-border px-3 text-[13px] font-semibold transition-colors duration-150 first:border-l-0 disabled:cursor-not-allowed ${
-                        checked ? "bg-ink text-white" : allowed ? "bg-surface text-[#374151] hover:bg-app" : "bg-surface text-[#CBD5E1]"
+                        checked ? "bg-ink text-surface" : allowed ? "bg-surface text-text2 hover:bg-app" : "bg-surface text-border-strong"
                       }`}
                     >
                       {option.label}

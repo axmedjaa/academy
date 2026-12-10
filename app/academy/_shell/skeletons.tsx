@@ -22,7 +22,7 @@ import { DataTable, rtTd, rtTh } from "./page-blocks";
 export function Bone({ className = "" }: { className?: string }) {
   // A rounding class passed in (rounded-full for avatars, ...) replaces the default.
   const rounding = /\brounded(-|\b)/.test(className) ? "" : "rounded-md";
-  return <span aria-hidden="true" className={`block ${rounding} bg-[#EEF0F3] motion-safe:animate-pulse ${className}`} />;
+  return <span aria-hidden="true" className={`block ${rounding} bg-subtle motion-safe:animate-pulse ${className}`} />;
 }
 
 /** The loading region: page width, status semantics, an accessible label. */
@@ -85,7 +85,7 @@ export function SkeletonHeader({
 export function SkeletonDetailHeader({ backLabel, actions = 0 }: { backLabel: string; actions?: number }) {
   return (
     <>
-      <span className="mb-3 inline-flex min-h-11 items-center text-sm font-semibold text-brand">‹ {backLabel}</span>
+      <span className="mb-3 inline-flex min-h-11 items-center text-sm font-semibold text-brand-text">‹ {backLabel}</span>
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div className="min-w-0 flex-[1_1_280px]">
           <Bone className="h-8 w-[min(340px,90%)]" />
@@ -119,7 +119,7 @@ export function SkeletonTabs({ labels, count = 3, variant = "pill" }: { labels?:
   return variant === "underline" ? (
     <div aria-hidden="true" className="mb-7 flex overflow-x-auto border-b border-border">
       {labels.map((label) => (
-        <span key={label} className="inline-flex min-h-11 shrink-0 items-center px-3 text-[14px] font-medium text-[#9CA3AF] sm:px-4 sm:text-[15px]">
+        <span key={label} className="inline-flex min-h-11 shrink-0 items-center px-3 text-[14px] font-medium text-faint sm:px-4 sm:text-[15px]">
           {label}
         </span>
       ))}
@@ -127,7 +127,7 @@ export function SkeletonTabs({ labels, count = 3, variant = "pill" }: { labels?:
   ) : (
     <div aria-hidden="true" className="mb-6 flex flex-wrap gap-1">
       {labels.map((label) => (
-        <span key={label} className="inline-flex min-h-11 items-center rounded-full px-4 text-[15px] font-semibold text-[#9CA3AF]">
+        <span key={label} className="inline-flex min-h-11 items-center rounded-full px-4 text-[15px] font-semibold text-faint">
           {label}
         </span>
       ))}
@@ -138,9 +138,9 @@ export function SkeletonTabs({ labels, count = 3, variant = "pill" }: { labels?:
 /** Segmented status chips (ChipParamFilter). */
 export function SkeletonChips({ count = 3 }: { count?: number }) {
   return (
-    <div aria-hidden="true" className="mb-4 flex w-fit max-w-full gap-1 rounded-xl bg-[#EEF0F3] p-1">
+    <div aria-hidden="true" className="mb-4 flex w-fit max-w-full gap-1 rounded-xl bg-subtle p-1">
       {Array.from({ length: count }).map((_, i) => (
-        <span key={i} className={`block h-10 rounded-lg ${i === 0 ? "w-16 bg-surface" : "w-24 bg-[#E2E5EA]"}`} />
+        <span key={i} className={`block h-10 rounded-lg ${i === 0 ? "w-16 bg-surface" : "w-24 bg-border"}`} />
       ))}
     </div>
   );

@@ -65,7 +65,7 @@ const EXAM_TONE: Record<ExamRecord["status"], "blue" | "amber" | "green" | "gray
   archived: "gray",
 };
 
-const ROW_LINK = "inline-flex min-h-11 items-center font-semibold !text-brand no-underline hover:underline";
+const ROW_LINK = "inline-flex min-h-11 items-center font-semibold !text-brand-text no-underline hover:underline";
 
 export function ExamsList({ exams, batches, courseNames, canManage, canEnterMarks }: Props) {
   const router = useRouter();

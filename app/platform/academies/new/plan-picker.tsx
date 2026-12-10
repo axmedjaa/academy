@@ -9,7 +9,7 @@ const INITIAL_ROWS = 4;
 const MORE_ROWS = 6;
 
 const PLAN_LIST_BUTTON =
-  "flex min-h-11 flex-1 items-center justify-center rounded-lg border border-border bg-surface px-3 text-[13px] font-semibold text-brand transition-colors duration-150 hover:bg-brand-tint";
+  "flex min-h-11 flex-1 items-center justify-center rounded-lg border border-border bg-surface px-3 text-[13px] font-semibold text-brand-text transition-colors duration-150 hover:bg-brand-tint";
 
 const PERIOD_SHORT: Record<string, string> = { monthly: "/mo", quarterly: "/qtr", annual: "/yr" };
 const PERIOD_NOUN: Record<string, string> = { monthly: "month", quarterly: "quarter", annual: "year" };
@@ -87,7 +87,7 @@ export function PlanPicker({
         <legend className="mb-2 flex w-full items-baseline justify-between gap-3">
           <span className="text-[13px] font-medium text-ink">
             Plan
-            <span aria-hidden="true" className="text-[#B91C1C]">
+            <span aria-hidden="true" className="text-danger">
               {" "}
               *
             </span>
@@ -123,13 +123,13 @@ export function PlanPicker({
               <input type="radio" name="planChoice" value={plan.id} checked={on} onChange={() => onChange(plan.id)} className="sr-only" />
               <span
                 aria-hidden="true"
-                className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-2 ${on ? "border-brand" : "border-[#9CA3AF]"}`}
+                className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full border-2 ${on ? "border-brand" : "border-faint"}`}
               >
                 <span className={`h-2 w-2 rounded-full ${on ? "bg-brand" : "bg-transparent"}`} />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block font-semibold text-ink [overflow-wrap:anywhere]">{plan.name}</span>
-                <span className="block text-xs text-[#374151]">
+                <span className="block text-xs text-text2">
                   {formatCount(plan.maxStudents)} students, {formatCount(plan.maxBranches)} branches,{" "}
                   {formatPlanBytes(plan.maxStorageBytes)}
                 </span>
@@ -143,12 +143,12 @@ export function PlanPicker({
         })}
 
         {matching.length === 0 && (
-          <div className="rounded-card border border-dashed border-border-strong p-4 text-center text-[#374151]">
+          <div className="rounded-card border border-dashed border-border-strong p-4 text-center text-text2">
             No plans match that search.
             <button
               type="button"
               onClick={() => setQuery("")}
-              className="mt-1 block w-full text-[13px] font-semibold text-brand hover:underline"
+              className="mt-1 block w-full text-[13px] font-semibold text-brand-text hover:underline"
             >
               Clear search
             </button>
@@ -181,7 +181,7 @@ export function PlanPicker({
         )}
       </fieldset>
 
-      <section aria-label="Selected plan" aria-live="polite" className="min-w-0 rounded-card border border-border bg-[#FAFBFC] p-4">
+      <section aria-label="Selected plan" aria-live="polite" className="min-w-0 rounded-card border border-border bg-subtle-soft p-4">
         <div className="text-xs font-semibold uppercase tracking-[0.06em] text-muted">Selected plan</div>
         {selected ? (
           <>
@@ -192,7 +192,7 @@ export function PlanPicker({
             <dl>
               {allowances.map(([label, amount]) => (
                 <div key={label} className="flex justify-between gap-4 border-t border-border py-2">
-                  <dt className="text-[#374151]">{label}</dt>
+                  <dt className="text-text2">{label}</dt>
                   <dd className="font-semibold tabular-nums text-ink">{amount}</dd>
                 </div>
               ))}

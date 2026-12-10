@@ -94,7 +94,7 @@ export function CoursePictureCard({ course, canManage }: { course: CourseWithIns
 
   return (
     <section className="mb-8 flex flex-wrap items-center gap-5 rounded-card border border-border bg-surface p-5 shadow-card">
-      <span className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-4 border-white bg-brand-tint text-[28px] font-bold text-brand shadow-[0_0_0_1px_#E2E5EA,0_2px_6px_rgba(17,24,39,0.08)]">
+      <span className="flex h-24 w-24 shrink-0 items-center justify-center overflow-hidden rounded-2xl border-4 border-white bg-brand-tint text-[28px] font-bold text-brand-text shadow-[0_0_0_1px_var(--color-border),0_2px_6px_rgba(17,24,39,0.08)]">
         {course.imageUrl ? (
           // eslint-disable-next-line @next/next/no-img-element -- signed storage URL; this codebase renders images with plain <img>
           <img src={course.imageUrl} alt={`${course.name} course picture`} className="h-full w-full object-cover" />

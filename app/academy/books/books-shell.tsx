@@ -61,7 +61,7 @@ export function BooksShell({
 
   const hero = (
     <section className="relative mb-7 overflow-hidden rounded-[20px] bg-[linear-gradient(135deg,#3D5901_0%,#2C4100_55%,#243600_100%)] p-[22px] text-white shadow-[0_10px_28px_rgba(61,89,1,0.28)] sm:px-8 sm:pb-8 sm:pt-9">
-      <div aria-hidden="true" className="absolute -right-10 -top-24 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(245,182,56,0.30),rgba(245,182,56,0)_68%)]" />
+      <div aria-hidden="true" className="absolute -right-10 -top-24 h-80 w-80 rounded-full bg-[radial-gradient(circle,rgba(169,191,3,0.30),rgba(169,191,3,0)_68%)]" />
       <div className="relative min-w-0">
         <h1 className="text-[28px] font-bold leading-[1.1] tracking-[-0.02em] sm:text-[36px]">Book Management</h1>
         <p className="mt-3 max-w-[60ch] leading-normal text-white/90">Manage academy books, orders, payments and books issued to students.</p>

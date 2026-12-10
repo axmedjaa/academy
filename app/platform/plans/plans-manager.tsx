@@ -171,7 +171,7 @@ export function PlansManager({
         {overallCount === 1 ? "" : "s"}. Plans appear in this order on the website.
       </p>
       {plans.length === 0 && filtersActive && (
-        <div className="mb-8 rounded-card border border-border bg-surface px-4 py-10 text-center text-[#374151]">
+        <div className="mb-8 rounded-card border border-border bg-surface px-4 py-10 text-center text-text2">
           No plans match these filters. <ClearFilters params={PLAN_FILTER_PARAMS} compact />
         </div>
       )}
@@ -242,24 +242,24 @@ function PlanCard({
       <p className="mt-2">
         {priced ? (
           <>
-            <span className="text-[30px] font-bold leading-none tracking-[-0.01em] text-brand tabular-nums">
+            <span className="text-[30px] font-bold leading-none tracking-[-0.01em] text-brand-text tabular-nums">
               {formatMoney(plan.priceAmountCents as number, plan.currency)}
             </span>{" "}
             <span className="text-sm text-muted">{per}</span>
           </>
         ) : (
-          <span className="text-sm text-[#374151]">Set a price to offer this plan.</span>
+          <span className="text-sm text-text2">Set a price to offer this plan.</span>
         )}
       </p>
       {plan.description && <p className="mt-2 line-clamp-2 text-[13px] text-muted">{plan.description}</p>}
-      <p className="mt-3 text-[13px] text-[#374151]">
+      <p className="mt-3 text-[13px] text-text2">
         <span className="font-semibold text-ink tabular-nums">{subscribers.toLocaleString("en-US")}</span>{" "}
         {subscribers === 1 ? "academy" : "academies"} on this plan
       </p>
       <dl className="mt-3 divide-y divide-border border-y border-border text-sm">
         {PLAN_LIMITS.map((limit) => (
           <div key={limit.key} className="flex items-center justify-between gap-3 py-2">
-            <dt className="text-[#374151]">{limit.label}</dt>
+            <dt className="text-text2">{limit.label}</dt>
             <dd className="font-semibold tabular-nums text-ink">{formatLimit(limit.unit, plan[limit.key])}</dd>
           </div>
         ))}
@@ -439,7 +439,7 @@ function PlanForm({ mode, plan, onDone }: { mode: "create" | "edit"; plan?: Subs
       {mode === "edit" && plan && <input type="hidden" name="planId" value={plan.id} />}
       <DialogBody>
         {impact && (
-          <div role="alert" className="mb-5 rounded-lg border border-[#FDE68A] bg-warning-bg p-4 text-sm text-ink">
+          <div role="alert" className="mb-5 rounded-lg border border-warning-line bg-warning-bg p-4 text-sm text-ink">
             <p className="font-semibold text-warning">
               {academiesAffected} {academiesAffected === 1 ? "academy is" : "academies are"} already above the new limits
             </p>
@@ -454,7 +454,7 @@ function PlanForm({ mode, plan, onDone }: { mode: "create" | "edit"; plan?: Subs
                 );
               })}
             </ul>
-            <p className="mt-2 text-[#374151]">
+            <p className="mt-2 text-text2">
               Nothing is deleted and no academy is suspended. They can&apos;t add more of these until they&apos;re under the limit.
             </p>
             <div className="mt-3 flex flex-wrap gap-2">
@@ -567,7 +567,7 @@ function PlanForm({ mode, plan, onDone }: { mode: "create" | "edit"; plan?: Subs
                 />
                 <span>
                   <span className="block text-sm font-semibold text-ink">{feature.label}</span>
-                  <span className="block text-[13px] text-[#374151]">{feature.description}</span>
+                  <span className="block text-[13px] text-text2">{feature.description}</span>
                 </span>
               </label>
             ))}

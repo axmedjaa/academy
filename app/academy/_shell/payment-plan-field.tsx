@@ -5,7 +5,7 @@ import { MONTHLY_INSTALLMENT_COUNTS } from "@/lib/ui/payment-plan";
 import { controlClass } from "./design-form";
 
 const CHIP =
-  "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-app has-[:checked]:border-brand has-[:checked]:bg-brand-tint has-[:checked]:text-brand has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/30";
+  "inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-app has-[:checked]:border-brand has-[:checked]:bg-brand-tint has-[:checked]:text-brand-text has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/30";
 
 /**
  * The payment-plan choice used wherever a fee plan is set: Full payment, or

@@ -133,7 +133,7 @@ function MoneyFields({
               aria-checked={draft.scholarship === value}
               onClick={() => set({ scholarship: value, ...(value === "full" ? { paid: "", method: "" } : {}) })}
               className={`flex min-h-11 items-center justify-center rounded-lg border px-2 text-center text-[13px] font-semibold leading-tight transition-colors duration-150 ${
-                draft.scholarship === value ? "border-brand bg-brand-tint text-brand" : "border-border-strong bg-surface text-ink hover:bg-app"
+                draft.scholarship === value ? "border-brand bg-brand-tint text-brand-text" : "border-border-strong bg-surface text-ink hover:bg-app"
               }`}
             >
               {label}
@@ -207,7 +207,7 @@ function MoneyFields({
         {canRecordPayments && money.status && <span className="text-muted">{money.status}</span>}
       </div>
       {money.problem && (draft.fee || draft.discount || draft.paid) && (
-        <span role="alert" className="col-span-full text-xs font-medium text-[#B91C1C]">
+        <span role="alert" className="col-span-full text-xs font-medium text-danger">
           {money.problem}
         </span>
       )}
@@ -459,7 +459,7 @@ export function RegistrationEnrollmentFields({
                     type="button"
                     onClick={() => update({ lines: lines.filter((entry) => entry.key !== line.key) })}
                     aria-label={`Remove ${course?.name ?? "this course"}`}
-                    className="text-xs font-semibold text-[#B91C1C] hover:underline"
+                    className="text-xs font-semibold text-danger hover:underline"
                   >
                     Remove
                   </button>

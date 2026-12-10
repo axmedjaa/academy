@@ -61,7 +61,7 @@ export function AuditRows({
               </td>
               <td className={rtTd} data-label="Who">
                 <span className="flex min-w-0 items-center gap-2.5">
-                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-tint text-xs font-bold text-brand">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-brand-tint text-xs font-bold text-brand-text">
                     {row.actorUserId ? initials(who) : "SY"}
                   </span>
                   <span className="min-w-0">
@@ -88,7 +88,7 @@ export function AuditRows({
                     type="button"
                     onClick={() => setOpenId(open ? null : row.id)}
                     aria-expanded={open}
-                    className="inline-flex h-10 items-center gap-1 rounded-lg px-2.5 text-[13px] font-semibold text-[#374151] hover:bg-app"
+                    className="inline-flex h-10 items-center gap-1 rounded-lg px-2.5 text-[13px] font-semibold text-text2 hover:bg-app"
                   >
                     {open ? "Hide details" : "Details"}
                     <Icon name="expand_more" width={16} height={16} className={open ? "rotate-180" : ""} />

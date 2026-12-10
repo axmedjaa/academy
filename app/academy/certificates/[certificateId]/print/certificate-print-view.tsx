@@ -79,7 +79,7 @@ export function CertificatePrintView({ certificateId, data, autoPrint }: Props) 
       )}
 
       <div className={styles.sheetWrap}>
-        <div className={styles.sheet}>
+        <div className={`${styles.sheet} theme-light`}>
           <div className={styles.borderOuter} />
           <div className={styles.borderInner} />
           {isCancelled && <div className={styles.cancelledBanner}>Cancelled</div>}

@@ -159,7 +159,7 @@ export function CreatedPasswordDisplay({ value }: { value: string }) {
         aria-label={copied ? "Password copied" : "Copy password"}
         className={iconButton}
       >
-        {copied ? <Check size={18} aria-hidden className="text-[#15803D]" /> : <Copy size={18} aria-hidden />}
+        {copied ? <Check size={18} aria-hidden className="text-success-strong" /> : <Copy size={18} aria-hidden />}
       </button>
     </div>
   );

@@ -81,15 +81,15 @@ export default async function GiveBooksPage({ searchParams }: { searchParams: Pr
                 </span>
                 <span className="text-right tabular-nums text-muted">
                   {i.issuedQuantity} of {i.quantity} given
-                  {left > 0 && <span className={stock >= left ? "text-[#166534]" : "text-[#B45309]"}> · {stock} in stock</span>}
+                  {left > 0 && <span className={stock >= left ? "text-success-strong" : "text-warning"}> · {stock} in stock</span>}
                 </span>
               </div>
             );
           })}
         </div>
         <div className="flex flex-wrap items-center justify-end gap-2 border-t border-border bg-app px-4 py-3">
-          {toGive.length > 0 && !fullyPaid && <span className="mr-auto text-sm text-[#92400E]">Fully pay the order before giving books.</span>}
-          {toGive.length > 0 && fullyPaid && !canGiveNow && <span className="mr-auto text-sm text-[#92400E]">Not enough copies in stock yet.</span>}
+          {toGive.length > 0 && !fullyPaid && <span className="mr-auto text-sm text-warning-strong">Fully pay the order before giving books.</span>}
+          {toGive.length > 0 && fullyPaid && !canGiveNow && <span className="mr-auto text-sm text-warning-strong">Not enough copies in stock yet.</span>}
           {o.outstandingCents > 0 && <PayButton orderId={o.id} />}
           {o.paidCents === 0 && o.issuedCopies === 0 && (
             <>

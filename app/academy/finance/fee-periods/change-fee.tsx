@@ -142,7 +142,7 @@ export function ChangeFeeButton({
       >
         {() =>
           loadError ? (
-            <p role="alert" className="col-span-full text-[13px] font-medium text-[#B91C1C]">
+            <p role="alert" className="col-span-full text-[13px] font-medium text-danger">
               {loadError}
             </p>
           ) : !position ? (
@@ -193,14 +193,14 @@ export function ChangeFeeButton({
                   </div>
                 </>
               )}
-              <div className="col-span-full rounded-lg border border-border bg-[#FAFBFC] p-3 text-[13px]" aria-live="polite">
+              <div className="col-span-full rounded-lg border border-border bg-subtle-soft p-3 text-[13px]" aria-live="polite">
                 <dl className="grid grid-cols-1 gap-1 tabular-nums">
                   <div className="flex justify-between gap-3">
-                    <dt className="text-[#374151]">New fee after {scholarship === "none" ? "discount" : "scholarship"}</dt>
+                    <dt className="text-text2">New fee after {scholarship === "none" ? "discount" : "scholarship"}</dt>
                     <dd className="font-semibold text-ink">{finalCents === null ? "—" : formatMoney(finalCents, currency)}</dd>
                   </div>
                   <div className="flex justify-between gap-3">
-                    <dt className="text-[#374151]">Already paid (kept)</dt>
+                    <dt className="text-text2">Already paid (kept)</dt>
                     <dd className="font-semibold text-ink">{formatMoney(paidCents, currency)}</dd>
                   </div>
                   <div className="flex justify-between gap-3 border-t border-border pt-1">
@@ -220,7 +220,7 @@ export function ChangeFeeButton({
                         : describePaymentPlan(leftCents, installments, currency)}
                 </p>
                 {problem && (fee || discount || free) && (
-                  <p role="alert" className="mt-1.5 font-medium text-[#B91C1C]">
+                  <p role="alert" className="mt-1.5 font-medium text-danger">
                     {problem}
                   </p>
                 )}

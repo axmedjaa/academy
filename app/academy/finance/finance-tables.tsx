@@ -165,7 +165,7 @@ function CorrectionDialog({
                 ).map(([value, label]) => (
                   <label
                     key={value}
-                    className="inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-app has-[:checked]:border-brand has-[:checked]:bg-brand-tint has-[:checked]:text-brand has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/30"
+                    className="inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-app has-[:checked]:border-brand has-[:checked]:bg-brand-tint has-[:checked]:text-brand-text has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/30"
                   >
                     <input
                       type="radio"
@@ -252,8 +252,8 @@ function LedgerItemCell({
     <td className={`${rtTd} min-w-[16rem]`} data-label={label}>
       <span className="block max-w-[52ch] font-semibold leading-snug text-ink [overflow-wrap:break-word]">{title}</span>
       <span className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[13px] leading-snug text-muted">
-        <span className="inline-flex items-center gap-1.5 font-medium text-[#374151]">
-          <Icon name={categoryIcon(category)} width={15} height={15} className="shrink-0 text-brand" />
+        <span className="inline-flex items-center gap-1.5 font-medium text-text2">
+          <Icon name={categoryIcon(category)} width={15} height={15} className="shrink-0 text-brand-text" />
           {category}
         </span>
         <span aria-hidden="true">·</span>
@@ -374,7 +374,7 @@ export function PaymentsTable({
                     {appliesToDetail && <span className="text-xs text-muted">{appliesToDetail}</span>}
                     {payment.reference && <span className="break-all text-xs text-muted">Ref. {payment.reference}</span>}
                     {refundedCents > 0 && (
-                      <span className="text-xs font-semibold text-[#9A5B00]">
+                      <span className="text-xs font-semibold text-warning-strong">
                         {formatMoney(refundedCents, payment.currency)} refunded on withdrawal
                       </span>
                     )}
@@ -605,7 +605,7 @@ export function ExpensesTable({
                   byLine={`by ${submittedByName}`}
                 >
                   {record.status === "rejected" && record.rejectionReason && (
-                    <span className="mt-1.5 block text-[13px] text-[#B91C1C]">Rejected: {record.rejectionReason}</span>
+                    <span className="mt-1.5 block text-[13px] text-danger">Rejected: {record.rejectionReason}</span>
                   )}
                 </LedgerItemCell>
                 <td className={`${rtTd} whitespace-nowrap tabular-nums`} data-label="Date">

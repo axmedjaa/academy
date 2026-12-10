@@ -135,7 +135,7 @@ function CoursePictureField({
   return (
     <div className="flex flex-col gap-1.5">
       <div className="flex flex-wrap items-center gap-3">
-        <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-dashed border-border-strong bg-[#FAFBFC] text-xs font-normal text-muted">
+        <span className="flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-[10px] border border-dashed border-border-strong bg-subtle-soft text-xs font-normal text-muted">
           {preview ? (
             // eslint-disable-next-line @next/next/no-img-element -- local preview or signed storage URL
             <img src={preview} alt="Course picture preview" className="h-full w-full object-cover" />
@@ -147,7 +147,7 @@ function CoursePictureField({
           type="button"
           disabled={uploading}
           onClick={() => inputRef.current?.click()}
-          className="inline-flex h-11 items-center rounded-lg border border-brand bg-surface px-4 text-[15px] font-semibold text-brand transition-colors duration-150 hover:bg-brand-tint disabled:opacity-60"
+          className="inline-flex h-11 items-center rounded-lg border border-brand bg-surface px-4 text-[15px] font-semibold text-brand-text transition-colors duration-150 hover:bg-brand-tint disabled:opacity-60"
         >
           {uploading ? "Uploading…" : preview ? "Change image" : "Choose image"}
         </button>
@@ -157,7 +157,7 @@ function CoursePictureField({
       {/* An edit without a new picture keeps the stored one. */}
       {key && <input type="hidden" name="imageRef" value={key} />}
       {message && (
-        <span role="alert" className="text-xs font-medium text-[#B91C1C]">
+        <span role="alert" className="text-xs font-medium text-danger">
           {message}
         </span>
       )}
@@ -269,7 +269,7 @@ function CourseFields({
                     if (weeksRef.current) weeksRef.current.value = String(weeks);
                     blur("durationWeeks")();
                   }}
-                  className="inline-flex min-h-9 items-center rounded-full border border-brand bg-surface px-3 text-[13px] font-medium text-brand transition-colors duration-150 hover:bg-brand-tint"
+                  className="inline-flex min-h-9 items-center rounded-full border border-brand bg-surface px-3 text-[13px] font-medium text-brand-text transition-colors duration-150 hover:bg-brand-tint"
                 >
                   {weeks} weeks
                 </button>

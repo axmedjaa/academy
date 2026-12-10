@@ -2,12 +2,14 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore, useTransition, type ReactNode } from "react";
 import Link from "next/link";
+import { MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { BrandMark, Icon } from "@/app/academy/_shell/icons";
 import { signOut } from "@/lib/auth/actions";
 import { markNotificationReadAction, markNotificationsReadAction } from "@/lib/notifications/list-notifications-actions";
 import { NETWORK_ERROR_MESSAGE } from "@/lib/ui/guard-action";
 import { showErrorToast } from "@/lib/ui/toast";
+import { readThemeChoice, saveThemeChoice, THEME_CHOICES, type ThemeChoice } from "@/lib/ui/theme-preference";
 import {
   searchAcademyConsoleAction,
   searchPlatformConsoleAction,
@@ -244,7 +246,7 @@ export function ConsoleShell({
     >
       <a
         href="#main-content"
-        className="fixed left-3 top-3 z-[200] -translate-y-16 rounded-lg bg-ink px-4 py-2 text-sm font-semibold !text-white transition-transform duration-150 focus-visible:translate-y-0"
+        className="fixed left-3 top-3 z-[200] -translate-y-16 rounded-lg bg-night px-4 py-2 text-sm font-semibold !text-white transition-transform duration-150 focus-visible:translate-y-0"
       >
         Skip to main content
       </a>
@@ -301,7 +303,7 @@ export function ConsoleShell({
         {/* Identity card: whose console this is. The academy's own logo (or
             its initials), or the Hirgal mark for the Platform Console. */}
         <div className="cs-identity mt-3 flex shrink-0 items-center gap-3 rounded-xl border border-border bg-app px-3 py-2.5" title={data.brand.title}>
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-brand-tint text-sm font-bold text-brand shadow-[inset_0_0_0_1px_rgba(61,89,1,0.12)]">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-brand-tint text-sm font-bold text-brand-text shadow-[inset_0_0_0_1px_rgba(61,89,1,0.12)]">
             {data.brand.logoUrl ? (
               // eslint-disable-next-line @next/next/no-img-element -- signed storage URL; this codebase renders images with plain <img>
               <img src={data.brand.logoUrl} alt={`${data.brand.title} logo`} className="h-full w-full bg-white object-contain p-0.5" />
@@ -313,7 +315,7 @@ export function ConsoleShell({
           </span>
           <span className="cs-label min-w-0 flex-1 leading-tight">
             <span className="line-clamp-2 block text-sm font-semibold break-words text-ink">{data.brand.title}</span>
-            <span className="mt-0.5 block truncate text-xs text-[#4B5563]">{data.brand.subtitle}</span>
+            <span className="mt-0.5 block truncate text-xs text-text3">{data.brand.subtitle}</span>
           </span>
         </div>
 
@@ -333,7 +335,7 @@ export function ConsoleShell({
                     type="button"
                     onClick={() => setClosedGroups((current) => ({ ...current, [group.title]: !current[group.title] }))}
                     aria-expanded={!closed}
-                    className="cs-group-title flex min-h-8 w-full items-center justify-between gap-2 border-0 bg-transparent px-3 py-1 text-left text-[11px] font-bold uppercase tracking-[0.08em] text-muted transition-colors duration-150 hover:text-brand"
+                    className="cs-group-title flex min-h-8 w-full items-center justify-between gap-2 border-0 bg-transparent px-3 py-1 text-left text-[11px] font-bold uppercase tracking-[0.08em] text-muted transition-colors duration-150 hover:text-brand-text"
                   >
                     <span>{group.title}</span>
                     <Icon
@@ -360,7 +362,7 @@ export function ConsoleShell({
                         closed ? "hidden" : "flex"
                       } ${
                         isCurrent
-                          ? "bg-brand-tint font-semibold !text-brand shadow-[inset_3px_0_0_#A9BF03]"
+                          ? "bg-brand-tint font-semibold !text-brand-text shadow-[inset_3px_0_0_#A9BF03]"
                           : "font-medium !text-ink hover:bg-app"
                       }`}
                     >
@@ -385,7 +387,7 @@ export function ConsoleShell({
             aria-label="Back to Home"
             className="cs-item group relative mt-2 flex h-11 items-center gap-3 rounded-lg px-2 text-[14px] font-medium !text-ink no-underline transition-colors duration-150 hover:bg-app hover:no-underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
           >
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand-tint text-brand transition-colors duration-150 group-hover:bg-brand group-hover:text-white">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand-tint text-brand-text transition-colors duration-150 group-hover:bg-brand group-hover:text-white">
               <Icon name="language" width={16} height={16} />
             </span>
             <span className="cs-label min-w-0 flex-1 truncate whitespace-nowrap">Back to Home</span>
@@ -398,7 +400,7 @@ export function ConsoleShell({
             className="cs-item flex items-center gap-3 rounded-lg px-1 pt-3 !text-ink no-underline hover:no-underline"
             aria-label={`${data.user.name}, account settings`}
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-tint font-semibold text-brand">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-tint font-semibold text-brand-text">
               {userInitials}
             </span>
             <span className="cs-label min-w-0">
@@ -606,7 +608,7 @@ function HeaderSearch({
                 onClick={() => go(result.href)}
                 className="flex min-h-11 w-full items-center gap-3 rounded-lg border-0 bg-transparent px-2 py-1.5 text-left transition-colors duration-150 hover:bg-brand-tint"
               >
-                <span className="shrink-0 text-brand">
+                <span className="shrink-0 text-brand-text">
                   <Icon name={result.icon} width={18} height={18} />
                 </span>
                 <span className="min-w-0 flex-1">
@@ -676,8 +678,8 @@ function NotificationBell({
         aria-haspopup="menu"
         aria-expanded={open}
         aria-label={`Notifications${count > 0 ? `, ${count} unread` : ""}`}
-        className={`relative flex h-10 w-10 items-center justify-center rounded-lg border-0 transition-colors duration-150 hover:bg-brand-tint hover:text-brand ${
-          open ? "bg-brand-tint text-brand" : "bg-transparent text-ink"
+        className={`relative flex h-10 w-10 items-center justify-center rounded-lg border-0 transition-colors duration-150 hover:bg-brand-tint hover:text-brand-text ${
+          open ? "bg-brand-tint text-brand-text" : "bg-transparent text-ink"
         }`}
       >
         <Icon name="notifications" />
@@ -708,7 +710,7 @@ function NotificationBell({
                     }
                   })
                 }
-                className="border-0 bg-transparent py-2 text-[13px] text-brand hover:underline disabled:opacity-60"
+                className="border-0 bg-transparent py-2 text-[13px] text-brand-text hover:underline disabled:opacity-60"
               >
                 {pending ? "Marking…" : "Mark all as read"}
               </button>
@@ -740,7 +742,7 @@ function NotificationBell({
                       disabled={marking || pending}
                       onClick={() => void markOne(item.id)}
                       aria-label={`Mark as read: ${item.label}`}
-                      className="-my-1 min-h-9 shrink-0 rounded-md border-0 bg-transparent px-2 text-xs font-semibold text-brand hover:bg-brand-tint disabled:opacity-60"
+                      className="-my-1 min-h-9 shrink-0 rounded-md border-0 bg-transparent px-2 text-xs font-semibold text-brand-text hover:bg-brand-tint disabled:opacity-60"
                     >
                       {marking ? "Marking…" : "Mark as read"}
                     </button>
@@ -753,7 +755,7 @@ function NotificationBell({
             <Link
               href={notifications.viewAllHref}
               role="menuitem"
-              className="flex min-h-11 items-center justify-center text-[13px] font-medium !text-brand hover:bg-app hover:no-underline"
+              className="flex min-h-11 items-center justify-center text-[13px] font-medium !text-brand-text hover:bg-app hover:no-underline"
             >
               View all notifications
             </Link>
@@ -788,7 +790,7 @@ function AccountMenu({
         aria-label="Account menu"
         className="flex h-11 items-center gap-2 rounded-full border-0 bg-transparent px-1 text-ink transition-colors duration-150 hover:bg-app"
       >
-        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-tint text-[13px] font-semibold text-brand">
+        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-tint text-[13px] font-semibold text-brand-text">
           {userInitials}
         </span>
         <span className="hidden text-left leading-tight min-[1025px]:block">
@@ -805,7 +807,7 @@ function AccountMenu({
           <div className="mb-2 border-b border-border px-3 pb-3 pt-2">
             <div className="font-semibold text-ink">{user.name}</div>
             <div className="text-xs text-muted [overflow-wrap:anywhere]">{user.email}</div>
-            <span className="mt-2 inline-flex h-6 items-center rounded-full bg-brand-tint px-2.5 text-xs font-semibold text-brand">
+            <span className="mt-2 inline-flex h-6 items-center rounded-full bg-brand-tint px-2.5 text-xs font-semibold text-brand-text">
               {user.roleLabel}
             </span>
           </div>
@@ -827,15 +829,60 @@ function AccountMenu({
               Notifications
             </Link>
           )}
+          <ThemeChoiceGroup />
           <div className="my-2 h-px bg-border" />
           <form action={signOut}>
-            <button type="submit" role="menuitem" className={`${MENU_ITEM} !text-[#B91C1C] hover:!bg-[#FEF2F2]`}>
+            <button type="submit" role="menuitem" className={`${MENU_ITEM} !text-danger hover:!bg-danger-bg`}>
               <Icon name="logout" width={18} height={18} />
               Sign out
             </button>
           </form>
         </div>
       )}
+    </div>
+  );
+}
+
+const THEME_OPTIONS: Record<ThemeChoice, { label: string; Icon: typeof SunIcon }> = {
+  light: { label: "Light", Icon: SunIcon },
+  dark: { label: "Dark", Icon: MoonIcon },
+  system: { label: "System", Icon: MonitorIcon },
+};
+
+/** Light / Dark / System, saved on this device (lib/ui/theme-preference.ts).
+ * Rendered only inside the open account menu, so reading localStorage in the
+ * initial state never runs on the server. */
+function ThemeChoiceGroup() {
+  const [choice, setChoice] = useState<ThemeChoice>(readThemeChoice);
+  return (
+    <div className="mt-2 border-t border-border px-3 pb-1 pt-3">
+      <div id="theme-choice-label" className="mb-2 text-xs font-semibold text-muted">
+        Theme
+      </div>
+      <div role="group" aria-labelledby="theme-choice-label" className="grid grid-cols-3 gap-1 rounded-lg bg-app p-1">
+        {THEME_CHOICES.map((option) => {
+          const { label, Icon: OptionIcon } = THEME_OPTIONS[option];
+          const selected = choice === option;
+          return (
+            <button
+              key={option}
+              type="button"
+              role="menuitemradio"
+              aria-checked={selected}
+              onClick={() => {
+                saveThemeChoice(option);
+                setChoice(option);
+              }}
+              className={`flex min-h-9 flex-col items-center justify-center gap-0.5 rounded-md border-0 px-1 py-1.5 text-xs font-semibold transition-colors duration-150 ${
+                selected ? "bg-brand-tint text-brand-text ring-1 ring-brand-line" : "bg-transparent text-muted hover:text-ink"
+              }`}
+            >
+              <OptionIcon className="size-4" aria-hidden="true" />
+              {label}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }

@@ -99,14 +99,14 @@ export function AdmissionsList({ admissions, canManage, canEnroll: canEnrollRole
                     <StudentAvatar
                       fullName={row.fullName}
                       photoUrl={photoUrlByStudentId.get(row.id) ?? null}
-                      sizeClassName="h-10 w-10 ring-2 ring-white shadow-[0_0_0_1px_#E2E5EA]"
+                      sizeClassName="h-10 w-10 ring-2 ring-white shadow-[0_0_0_1px_var(--color-border)]"
                       onPreview={() => setPreviewRowId(row.id)}
                     />
                     <span className="min-w-0">
                       {row.fullName}, <span className="tabular-nums">{row.studentNumber}</span>
                       {row.enrollmentNote && (
                         <span className="mt-0.5 block text-xs text-muted [overflow-wrap:anywhere]" title={row.enrollmentNote}>
-                          <span className="font-semibold text-[#374151]">Note:</span> {row.enrollmentNote}
+                          <span className="font-semibold text-text2">Note:</span> {row.enrollmentNote}
                         </span>
                       )}
                     </span>

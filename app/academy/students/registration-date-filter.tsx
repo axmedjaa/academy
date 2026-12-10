@@ -83,10 +83,10 @@ export function RegistrationDateFilter({
         aria-label={`Registration date: ${shown}`}
         onClick={() => setOpen(!open)}
         className={`inline-flex h-12 items-center gap-2.5 rounded-[10px] border px-3.5 shadow-[0_1px_2px_rgba(17,24,39,0.04)] transition-[border-color,box-shadow,background-color] duration-150 ${
-          open ? "border-brand shadow-[0_0_0_3px_rgba(61,89,1,0.12)]" : current ? "border-[#CBD6A6] bg-[#F7FAE6]" : "border-border-strong bg-surface"
+          open ? "border-brand shadow-[0_0_0_3px_rgba(61,89,1,0.12)]" : current ? "border-brand-line bg-brand-tint-soft" : "border-border-strong bg-surface"
         } ${pending ? "opacity-70" : ""}`}
       >
-        <span className="inline-flex text-brand">
+        <span className="inline-flex text-brand-text">
           <Icon name="calendar" width={18} height={18} />
         </span>
         <span className="flex min-w-0 flex-col items-start leading-[1.15]">
@@ -118,7 +118,7 @@ export function RegistrationDateFilter({
           </div>
 
           <form
-            className="border-t border-border bg-[#FAFBFC] px-3 pb-3 pt-2.5"
+            className="border-t border-border bg-subtle-soft px-3 pb-3 pt-2.5"
             onSubmit={(event) => {
               event.preventDefault();
               if (!rangeReady || rangeBackwards) return;
@@ -139,7 +139,7 @@ export function RegistrationDateFilter({
               </button>
             </div>
             {rangeBackwards && (
-              <p role="alert" className="mt-1.5 text-xs font-medium text-[#B91C1C]">
+              <p role="alert" className="mt-1.5 text-xs font-medium text-danger">
                 The From date must be on or before the To date.
               </p>
             )}
@@ -166,17 +166,17 @@ function PeriodRow({ label, hint, count, on, onClick }: { label: string; hint?: 
         on ? "bg-brand-tint font-semibold" : "bg-transparent font-medium"
       }`}
     >
-      <span className="inline-flex w-[18px] shrink-0 text-brand">{on && <Icon name="check_circle" width={16} height={16} />}</span>
+      <span className="inline-flex w-[18px] shrink-0 text-brand-text">{on && <Icon name="check_circle" width={16} height={16} />}</span>
       <span className="whitespace-nowrap">{label}</span>
       <span className="ml-auto whitespace-nowrap pl-3 text-xs font-normal text-muted tabular-nums">{hint}</span>
-      <span className={`min-w-[2.25rem] text-right text-xs font-semibold tabular-nums ${count === 0 ? "text-[#9CA3AF]" : "text-[#4B5563]"}`}>{count}</span>
+      <span className={`min-w-[2.25rem] text-right text-xs font-semibold tabular-nums ${count === 0 ? "text-faint" : "text-text3"}`}>{count}</span>
     </button>
   );
 }
 
 function DateInput({ label, value, min, max, onChange }: { label: string; value: string; min?: string; max?: string; onChange: (value: string) => void }) {
   return (
-    <label className="flex min-w-0 flex-col gap-1 text-xs font-semibold text-[#374151]">
+    <label className="flex min-w-0 flex-col gap-1 text-xs font-semibold text-text2">
       {label}
       <input
         type="date"

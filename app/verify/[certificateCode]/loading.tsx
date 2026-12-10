@@ -1,6 +1,6 @@
 import { Bone } from "@/app/academy/_shell/skeletons";
 import { AuthLogo } from "@/lib/ui/auth-components";
-import { color, radius, spacing } from "@/lib/ui/theme";
+import { cssColor as color, radius, spacing } from "@/lib/ui/theme";
 
 /** Public certificate check: the real heading stays; the lookup form and
  * the result card are placeholders while the code is verified. */

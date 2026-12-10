@@ -184,7 +184,7 @@ export function PlatformStaffManager({
                   >
                     <span
                       className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xs font-bold ring-1 ring-white ${
-                        isArchived(account) ? "bg-app text-muted" : "bg-brand-tint text-brand"
+                        isArchived(account) ? "bg-app text-muted" : "bg-brand-tint text-brand-text"
                       }`}
                     >
                       {initials(account)}
@@ -194,13 +194,13 @@ export function PlatformStaffManager({
                         {displayName(account)}
                         {account.userId === currentUserId ? " (you)" : ""}
                       </span>
-                      {account.fullName && <span className="block truncate text-xs text-[#374151]">{account.email}</span>}
-                      <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#374151]">
+                      {account.fullName && <span className="block truncate text-xs text-text2">{account.email}</span>}
+                      <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-text2">
                         {ROLE_LABEL[account.role]}
                         <StatusBadgeFor account={account} />
                       </span>
                     </span>
-                    <span className="hidden shrink-0 text-xs tabular-nums text-[#374151] min-[420px]:block">
+                    <span className="hidden shrink-0 text-xs tabular-nums text-text2 min-[420px]:block">
                       Added {formatDate(account.createdAt)}
                     </span>
                   </button>
@@ -294,7 +294,7 @@ function StaffDetail({
 
   const kv = (label: string, value: ReactNode) => (
     <div className="grid grid-cols-[88px_minmax(0,1fr)] gap-3 border-b border-border py-2.5 text-sm">
-      <dt className="text-[#374151]">{label}</dt>
+      <dt className="text-text2">{label}</dt>
       <dd className="min-w-0 text-ink [overflow-wrap:anywhere]">{value}</dd>
     </div>
   );
@@ -312,14 +312,14 @@ function StaffDetail({
       <div className="mb-3 flex items-center gap-3 border-b border-border pb-4">
         <span
           className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
-            archived ? "bg-app text-muted" : "bg-brand-tint text-brand"
+            archived ? "bg-app text-muted" : "bg-brand-tint text-brand-text"
           }`}
         >
           {initials(account)}
         </span>
         <span className="min-w-0 flex-1">
           <span className="block truncate text-base font-semibold text-ink">{displayName(account)}</span>
-          <span className="block text-xs text-[#374151]">
+          <span className="block text-xs text-text2">
             {ROLE_LABEL[account.role]}
             {isSelf ? " · You" : ""}
           </span>
@@ -395,7 +395,7 @@ function StaffDetail({
         <>
           <h3 className="mt-6 text-sm font-semibold text-ink">Permissions</h3>
           {isOwner ? (
-            <p className="mt-1 text-sm text-[#374151]">A Platform Owner holds every capability. Grants apply to Platform Admins only.</p>
+            <p className="mt-1 text-sm text-text2">A Platform Owner holds every capability. Grants apply to Platform Admins only.</p>
           ) : (
             <>
               <p className="mt-0.5 text-xs text-muted">Presets are a shortcut only: they tick the boxes below and grant nothing else.</p>
@@ -428,7 +428,7 @@ function StaffDetail({
                         />
                         <span className="min-w-0">
                           <span className="block text-sm font-semibold text-ink">{GRANTABLE_COPY[capability].label}</span>
-                          <span className="block text-xs text-[#374151]">{GRANTABLE_COPY[capability].hint}</span>
+                          <span className="block text-xs text-text2">{GRANTABLE_COPY[capability].hint}</span>
                         </span>
                       </label>
                     </li>
@@ -440,11 +440,11 @@ function StaffDetail({
               <ul role="list" className="mt-2 border-t border-border">
                 {ungrantableCapabilities.map((capability) => (
                   <li key={capability} className="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 border-b border-border py-2">
-                    <label className="flex items-center gap-3 text-sm text-[#4B5563]">
+                    <label className="flex items-center gap-3 text-sm text-text3">
                       <input type="checkbox" checked={false} disabled readOnly className="h-[18px] w-[18px] shrink-0" />
                       {OWNER_ONLY_LABELS[capability] ?? capability}
                     </label>
-                    <span className="text-xs text-[#4B5563]">Platform Owner only. Cannot be granted.</span>
+                    <span className="text-xs text-text3">Platform Owner only. Cannot be granted.</span>
                   </li>
                 ))}
               </ul>

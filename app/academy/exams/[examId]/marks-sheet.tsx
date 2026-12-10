@@ -129,7 +129,7 @@ export function MarksSheet({
       />
 
       {banner && (
-        <div role="alert" className="mb-4 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-3 py-2.5 text-[13px] text-[#991B1B]">
+        <div role="alert" className="mb-4 rounded-lg border border-danger-line bg-danger-bg px-3 py-2.5 text-[13px] text-danger-strong">
           {banner}
         </div>
       )}
@@ -186,11 +186,11 @@ export function MarksSheet({
                             })
                           }
                           className={`h-11 w-24 rounded-lg border bg-surface px-3 text-center text-[15px] tabular-nums text-ink focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 ${
-                            error ? "border-[#B91C1C]" : "border-border-strong"
+                            error ? "border-danger" : "border-border-strong"
                           }`}
                         />
                         {error && (
-                          <span id={`mark-${row.studentId}`} role="alert" className="text-xs font-medium text-[#B91C1C]">
+                          <span id={`mark-${row.studentId}`} role="alert" className="text-xs font-medium text-danger">
                             {error}
                           </span>
                         )}

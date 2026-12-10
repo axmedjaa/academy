@@ -79,20 +79,20 @@ const BILLING_PERIOD_LABEL: Record<string, string> = { monthly: "Monthly", quart
 
 /** Status rows, labels and pill colours exactly as the design lists them. */
 const STATUS_ROWS: readonly [SubscriptionStatus | "none", string, string, string][] = [
-  ["active", "Active", "#ECFDF5", "#047857"],
-  ["trial", "Trial", "#EFF6FF", "#1D4ED8"],
-  ["past_due", "Past due, grace period", "#FFFBEB", "#92400E"],
-  ["suspended", "Suspended", "#FEF2F2", "#B91C1C"],
-  ["expired", "Expired", "#FEF2F2", "#B91C1C"],
-  ["cancelled", "Cancelled", "#FEF2F2", "#B91C1C"],
-  ["draft", "Draft", "#F3F4F6", "#374151"],
-  ["none", "No subscription", "#F3F4F6", "#374151"],
+  ["active", "Active", "var(--color-success-bg)", "var(--color-success)"],
+  ["trial", "Trial", "var(--color-info-bg)", "var(--color-info)"],
+  ["past_due", "Past due, grace period", "var(--color-warning-bg)", "var(--color-warning-strong)"],
+  ["suspended", "Suspended", "var(--color-danger-bg)", "var(--color-danger)"],
+  ["expired", "Expired", "var(--color-danger-bg)", "var(--color-danger)"],
+  ["cancelled", "Cancelled", "var(--color-danger-bg)", "var(--color-danger)"],
+  ["draft", "Draft", "var(--color-subtle-mid)", "var(--color-text2)"],
+  ["none", "No subscription", "var(--color-subtle-mid)", "var(--color-text2)"],
 ];
 
 const LIFECYCLE_ROWS: readonly [string, string, string, string][] = [
-  ["approved", "Approved", "#ECFDF5", "#047857"],
-  ["pending_approval", "Pending approval", "#FFFBEB", "#92400E"],
-  ["closed", "Closed", "#F3F4F6", "#374151"],
+  ["approved", "Approved", "var(--color-success-bg)", "var(--color-success)"],
+  ["pending_approval", "Pending approval", "var(--color-warning-bg)", "var(--color-warning-strong)"],
+  ["closed", "Closed", "var(--color-subtle-mid)", "var(--color-text2)"],
 ];
 
 const PLAN_COLORS = ["#3D5901", "#6E8C02", "#CBDC80", "#6B7280"];
@@ -257,19 +257,19 @@ export function ReportsManager({
 
   return (
     <div className="mx-auto w-full max-w-[1400px] px-4 pb-10 pt-4 sm:px-6 sm:pt-6 min-[1025px]:px-8 min-[1025px]:pb-14 min-[1025px]:pt-8">
-      <header className="mb-8 overflow-hidden rounded-xl border border-[#E2E5EA] bg-white shadow-[0_1px_3px_rgba(17,24,39,.07),0_1px_2px_rgba(17,24,39,.04)]">
+      <header className="mb-8 overflow-hidden rounded-xl border border-border bg-surface shadow-[0_1px_3px_rgba(17,24,39,.07),0_1px_2px_rgba(17,24,39,.04)]">
         <div className="h-[3px]" style={{ background: BRAND_RULE }} />
         <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-5 p-6">
           <div className="min-w-0 flex-[1_1_340px]">
-            <div className="mb-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#3D5901]">Platform</div>
-            <h1 className="m-0 text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-[#111827]">Platform reports</h1>
-            <p className="mt-2 max-w-[620px] text-[15px] leading-[1.55] text-[#4B5563]">
+            <div className="mb-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-brand-text">Platform</div>
+            <h1 className="m-0 text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-ink">Platform reports</h1>
+            <p className="mt-2 max-w-[620px] text-[15px] leading-[1.55] text-text3">
               Subscriptions, revenue, academy growth and plan adoption across every academy on Hirgal.
             </p>
           </div>
           <div className="flex min-w-[min(100%,280px)] flex-[0_1_480px] flex-col items-stretch gap-2">
-            <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#4B5563]">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3D5901" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <span className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.08em] text-text3">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" className="stroke-brand-text" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <rect x="3" y="4" width="18" height="18" rx="2" />
                 <path d="M16 2v4M8 2v4M3 10h18" />
               </svg>
@@ -298,26 +298,26 @@ export function ReportsManager({
             </div>
           </div>
         </div>
-        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-[#E2E5EA] bg-[#F7F8FA] px-6 py-3 text-[13px] text-[#4B5563]">
-          <span className="font-semibold text-[#111827]">{cap}</span>
-          <span aria-hidden="true" className="text-[#CBD5E1]">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-border bg-app px-6 py-3 text-[13px] text-text3">
+          <span className="font-semibold text-ink">{cap}</span>
+          <span aria-hidden="true" className="text-border-strong">
             |
           </span>
           <span className="min-w-0 flex-[1_1_260px]">Collected means verified. Expected is a provisional definition.</span>
-          <span role="status" aria-live="polite" className="text-[#6B7280]">
+          <span role="status" aria-live="polite" className="text-muted">
             {loading ? "Updating…" : ""}
           </span>
         </div>
       </header>
 
       {error && (
-        <div role="alert" className={`${CARD} mb-6 flex flex-wrap items-center gap-x-4 gap-y-3 !border-[#FECACA] !bg-[#FEF2F2]`}>
+        <div role="alert" className={`${CARD} mb-6 flex flex-wrap items-center gap-x-4 gap-y-3 !border-danger-line !bg-danger-bg`}>
           <span aria-hidden="true" className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-[#B91C1C] font-bold text-white">
             !
           </span>
           <div className="flex-[1_1_260px]">
-            <div className="font-semibold text-[#7F1D1D]">Reports could not be loaded</div>
-            <div className="text-[13px] text-[#7F1D1D]">{error} Nothing on this page has changed. Try again.</div>
+            <div className="font-semibold text-danger-strong">Reports could not be loaded</div>
+            <div className="text-[13px] text-danger-strong">{error} Nothing on this page has changed. Try again.</div>
           </div>
           <button type="button" className={SECONDARY_BTN} onClick={() => load(range, groupBy)} disabled={loading}>
             Retry
@@ -329,11 +329,11 @@ export function ReportsManager({
         <LoadingBody />
       ) : isEmpty ? (
         <div className={`${CARD} !px-6 !py-12 text-center`}>
-          <div aria-hidden="true" className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-[#ECF2C1] text-[22px] font-bold text-[#3D5901]">
+          <div aria-hidden="true" className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-tint text-[22px] font-bold text-brand-text">
             0
           </div>
-          <div className="text-base font-semibold text-[#111827]">No report data in this range</div>
-          <div className="mx-auto mb-4 mt-1 max-w-[420px] text-[13px] text-[#6B7280]">
+          <div className="text-base font-semibold text-ink">No report data in this range</div>
+          <div className="mx-auto mb-4 mt-1 max-w-[420px] text-[13px] text-muted">
             Reports fill in once academies are registered and subscription payments are verified. Try a longer range.
           </div>
           {range !== "all" && (
@@ -373,15 +373,15 @@ export function LoadingBody() {
       <div className="grid grid-cols-2 gap-4 min-[1025px]:grid-cols-[minmax(0,1.3fr)_repeat(2,minmax(0,1fr))]">
         {[1, 2, 3, 4, 5].map((i) => (
           <div key={i} className={`${CARD} grid h-[104px] content-center gap-2.5`}>
-            <div className="h-3 w-1/2 rounded-md bg-[#EEF0F3]" />
-            <div className="h-7 w-[35%] rounded-md bg-[#E2E5EA]" />
-            <div className="h-2.5 w-[65%] rounded-md bg-[#EEF0F3]" />
+            <div className="h-3 w-1/2 rounded-md bg-subtle" />
+            <div className="h-7 w-[35%] rounded-md bg-border" />
+            <div className="h-2.5 w-[65%] rounded-md bg-subtle" />
           </div>
         ))}
       </div>
       <div className={`${CARD} grid h-[280px] grid-cols-12 content-end gap-3`}>
         {heights.map((h, i) => (
-          <div key={i} className="rounded-t bg-[#EEF0F3]" style={{ height: h }} />
+          <div key={i} className="rounded-t bg-subtle" style={{ height: h }} />
         ))}
       </div>
     </div>
@@ -408,24 +408,24 @@ function Overview({ data, span }: { data: PlatformReportsResult; span: string })
       sub: lifecycle
         ? `${lifecycle.total.toLocaleString("en-US")} registered, ${(lifecycle.byStatus.closed ?? 0).toLocaleString("en-US")} closed`
         : "Not closed, any status",
-      fg: "#111827",
+      fg: "var(--color-ink)",
     },
-    { label: "Active students", value: data.population.activeStudents.toLocaleString("en-US"), sub: "Across open academies", fg: "#111827" },
-    { label: "Active staff", value: data.population.activeStaff.toLocaleString("en-US"), sub: "Across open academies", fg: "#111827" },
+    { label: "Active students", value: data.population.activeStudents.toLocaleString("en-US"), sub: "Across open academies", fg: "var(--color-ink)" },
+    { label: "Active staff", value: data.population.activeStaff.toLocaleString("en-US"), sub: "Across open academies", fg: "var(--color-ink)" },
     collected === null
-      ? { label: "Collected", value: "Platform Owner only", sub: "Revenue is restricted", fg: "#6B7280" }
-      : { label: "Collected", value: money(collected), sub: `Verified payments, ${span}`, fg: "#3D5901" },
+      ? { label: "Collected", value: "Platform Owner only", sub: "Revenue is restricted", fg: "var(--color-muted)" }
+      : { label: "Collected", value: money(collected), sub: `Verified payments, ${span}`, fg: "var(--color-brand-text)" },
   ];
 
   return (
     <section aria-label="Overview" className="mb-10 grid grid-cols-2 gap-4 min-[1025px]:grid-cols-[minmax(0,1.3fr)_repeat(2,minmax(0,1fr))]">
-      <div className="relative col-span-full flex min-h-[200px] flex-col overflow-hidden rounded-xl border border-[#E2E5EA] bg-[linear-gradient(135deg,#ECF2C1_0%,#D6E49A_100%)] p-6 shadow-[0_1px_2px_rgba(17,24,39,.05)] min-[1025px]:col-span-1 min-[1025px]:row-span-2">
+      <div className="relative col-span-full flex min-h-[200px] flex-col overflow-hidden rounded-xl border border-border bg-[linear-gradient(135deg,var(--color-brand-tint)_0%,var(--color-brand-tint-deep)_100%)] p-6 shadow-[0_1px_2px_rgba(17,24,39,.05)] min-[1025px]:col-span-1 min-[1025px]:row-span-2">
         <div className="absolute left-0 top-7 h-10 w-1 rounded-r bg-[#A9BF03]" />
-        <div className="text-xs font-semibold uppercase tracking-[0.06em] text-[#374151]">Active subscriptions</div>
-        <div className="mt-0.5 text-[13px] text-[#374151]">Today, one per open academy</div>
+        <div className="text-xs font-semibold uppercase tracking-[0.06em] text-text2">Active subscriptions</div>
+        <div className="mt-0.5 text-[13px] text-text2">Today, one per open academy</div>
         <div className="mt-auto flex items-baseline gap-2.5 pt-3">
-          <span className="text-[68px] font-bold leading-none tracking-[-0.02em] tabular-nums text-[#3D5901]">{serving.toLocaleString("en-US")}</span>
-          <span className="text-sm text-[#374151]">of {open.toLocaleString("en-US")} open academies</span>
+          <span className="text-[68px] font-bold leading-none tracking-[-0.02em] tabular-nums text-brand-text">{serving.toLocaleString("en-US")}</span>
+          <span className="text-sm text-text2">of {open.toLocaleString("en-US")} open academies</span>
         </div>
         <div className="mt-4 grid grid-cols-3 gap-2 border-t border-[rgba(61,89,1,.4)] pt-3.5">
           {[
@@ -434,8 +434,8 @@ function Overview({ data, span }: { data: PlatformReportsResult; span: string })
             [status.suspended, "Suspended"],
           ].map(([v, l]) => (
             <div key={l}>
-              <div className="text-xl font-bold tabular-nums text-[#111827]">{v.toLocaleString("en-US")}</div>
-              <div className="text-xs text-[#374151]">{l}</div>
+              <div className="text-xl font-bold tabular-nums text-ink">{v.toLocaleString("en-US")}</div>
+              <div className="text-xs text-text2">{l}</div>
             </div>
           ))}
         </div>
@@ -443,13 +443,13 @@ function Overview({ data, span }: { data: PlatformReportsResult; span: string })
       {kpis.map((k) => (
         <div
           key={k.label}
-          className="flex min-w-0 flex-col gap-2 rounded-xl border border-t-[3px] border-[#E2E5EA] border-t-[#3D5901] bg-white px-[22px] py-5 shadow-[0_1px_3px_rgba(17,24,39,.07),0_1px_2px_rgba(17,24,39,.04)]"
+          className="flex min-w-0 flex-col gap-2 rounded-xl border border-t-[3px] border-border border-t-brand-text bg-surface px-[22px] py-5 shadow-[0_1px_3px_rgba(17,24,39,.07),0_1px_2px_rgba(17,24,39,.04)]"
         >
-          <div className="text-xs font-semibold uppercase tracking-[0.06em] text-[#4B5563]">{k.label}</div>
+          <div className="text-xs font-semibold uppercase tracking-[0.06em] text-text3">{k.label}</div>
           <div className="text-[34px] font-bold leading-[1.1] tracking-[-0.02em] tabular-nums [overflow-wrap:anywhere]" style={{ color: k.fg }}>
             {k.value}
           </div>
-          <div className="text-[13px] text-[#4B5563]">{k.sub}</div>
+          <div className="text-[13px] text-text3">{k.sub}</div>
         </div>
       ))}
     </section>
@@ -520,19 +520,19 @@ function RevenueChartCard({ trend, cap, mobile }: { trend: RevenueBreakdownResul
         <div className={CARD_TITLE}>Revenue by month</div>
         <div className={CARD_SUB}>{cap}</div>
         <div className="flex flex-wrap gap-3">
-          <div className="min-w-[170px] rounded-xl border border-[#D6E49A] bg-[#ECF2C1] px-[18px] py-3.5">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#4B5563]">
-              <span className="h-[3px] w-4 rounded-sm bg-[#3D5901]" />
+          <div className="min-w-[170px] rounded-xl border border-brand-tint-deep bg-brand-tint px-[18px] py-3.5">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-text3">
+              <span className="h-[3px] w-4 rounded-sm bg-brand" />
               Collected
             </div>
-            <div className="mt-1 text-[38px] font-bold leading-[1.15] tracking-[-0.02em] tabular-nums text-[#3D5901]">{money(trend.totals.collectedCents)}</div>
+            <div className="mt-1 text-[38px] font-bold leading-[1.15] tracking-[-0.02em] tabular-nums text-brand-text">{money(trend.totals.collectedCents)}</div>
           </div>
-          <div className="min-w-[170px] rounded-xl border border-dashed border-[#6E8C02] bg-white px-[18px] py-3.5">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[#4B5563]">
-              <span className="h-0 w-4 border-t-2 border-dashed border-[#3D5901] opacity-60" />
+          <div className="min-w-[170px] rounded-xl border border-dashed border-[#6E8C02] bg-surface px-[18px] py-3.5">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-text3">
+              <span className="h-0 w-4 border-t-2 border-dashed border-brand-text opacity-60" />
               Expected
             </div>
-            <div className="mt-1 text-[38px] font-bold leading-[1.15] tracking-[-0.02em] tabular-nums text-[#374151]">{money(trend.totals.expectedCents)}</div>
+            <div className="mt-1 text-[38px] font-bold leading-[1.15] tracking-[-0.02em] tabular-nums text-text2">{money(trend.totals.expectedCents)}</div>
           </div>
         </div>
       </div>
@@ -583,19 +583,19 @@ function BreakdownCard({
       <PillGroup asTabs label="Group by" value={groupBy} options={BREAKDOWN_OPTIONS} onChange={onGroupBy} />
       <div className="flex flex-1 flex-col gap-3.5">
         {shown.length === 0 ? (
-          <div className="px-2 py-8 text-center text-sm text-[#6B7280]">No revenue recorded in this range.</div>
+          <div className="px-2 py-8 text-center text-sm text-muted">No revenue recorded in this range.</div>
         ) : (
           shown.map((r) => (
             <div key={r.groupKey}>
               <div className="mb-1.5 flex items-baseline justify-between gap-3">
                 <span className="min-w-0 text-sm font-medium [overflow-wrap:anywhere]">{groupLabel(breakdown.groupBy, r)}</span>
                 <span className="whitespace-nowrap text-[13px] tabular-nums">
-                  <strong className="text-[#3D5901]">{money2(r.collectedCents)}</strong>{" "}
-                  <span className="text-[#6B7280]">/ {money2(r.expectedCents)} exp.</span>
+                  <strong className="text-brand-text">{money2(r.collectedCents)}</strong>{" "}
+                  <span className="text-muted">/ {money2(r.expectedCents)} exp.</span>
                 </span>
               </div>
-              <div className="flex h-3 overflow-hidden rounded-md bg-[#F7F8FA]">
-                <div className="bg-[#3D5901]" style={{ width: `${(r.collectedCents / max) * 100}%` }} />
+              <div className="flex h-3 overflow-hidden rounded-md bg-app">
+                <div className="bg-brand" style={{ width: `${(r.collectedCents / max) * 100}%` }} />
                 <div
                   className="rounded-r-md shadow-[inset_0_0_0_1px_#3D5901]"
                   style={{ width: `${(r.expectedCents / max) * 100}%`, background: r.expectedCents > 0 ? HATCH : undefined }}
@@ -605,14 +605,14 @@ function BreakdownCard({
           ))
         )}
         {sorted.length > shown.length && (
-          <div className="text-xs text-[#6B7280]">
+          <div className="text-xs text-muted">
             Showing the {shown.length} largest of {sorted.length}. Detailed data below lists every row.
           </div>
         )}
       </div>
-      <div className="flex flex-wrap gap-4 text-xs text-[#6B7280]">
+      <div className="flex flex-wrap gap-4 text-xs text-muted">
         <span className="flex items-center gap-2">
-          <span className="h-3 w-3 rounded-[3px] bg-[#3D5901]" />
+          <span className="h-3 w-3 rounded-[3px] bg-brand" />
           Collected
         </span>
         <span className="flex items-center gap-2">
@@ -653,7 +653,7 @@ function AcademiesSection({ data, mobile }: { data: PlatformReportsResult; mobil
             </div>
             <div className="text-right">
               <div className="text-[28px] font-bold leading-[1.1] tabular-nums">{now.toLocaleString("en-US")}</div>
-              <div className="text-xs text-[#6B7280]">
+              <div className="text-xs text-muted">
                 {delta >= 0 ? "+" : ""}
                 {delta} in range
               </div>
@@ -680,9 +680,9 @@ function AcademiesSection({ data, mobile }: { data: PlatformReportsResult; mobil
       {lifecycle && (
         <div className={`${CARD} mt-6 flex flex-wrap items-center gap-x-10 gap-y-5`}>
           <div className="flex-none">
-            <div className="text-xs text-[#6B7280]">Academy lifecycle</div>
+            <div className="text-xs text-muted">Academy lifecycle</div>
             <div className="text-[44px] font-bold leading-[1.1] tabular-nums">{lifecycle.total.toLocaleString("en-US")}</div>
-            <div className="text-xs text-[#6B7280]">registered academies</div>
+            <div className="text-xs text-muted">registered academies</div>
           </div>
           <div className="grid min-w-0 flex-[1_1_320px] gap-3">
             {LIFECYCLE_ROWS.map(([key, label, bg, fg]) => (
@@ -708,7 +708,7 @@ function NewAcademiesCard({ registrations, mobile }: { registrations: { month: s
         </div>
         <div className="text-right">
           <div className="text-[28px] font-bold leading-[1.1] tabular-nums">{sum.toLocaleString("en-US")}</div>
-          <div className="text-xs text-[#6B7280]">in range</div>
+          <div className="text-xs text-muted">in range</div>
         </div>
       </div>
       <TrendChart
@@ -748,16 +748,16 @@ function SubscriptionsSection({ data, mobile, expiringCap }: { data: PlatformRep
           <div className={CARD_TITLE}>Status distribution</div>
           <div className={CARD_SUB}>{open.toLocaleString("en-US")} open academies, one current subscription each</div>
           <div className="my-4 grid grid-cols-2 gap-3">
-            <div className="rounded-[10px] bg-[#ECF2C1] px-3.5 py-3">
-              <div className="text-xs text-[#374151]">Serving (active, trial, past due)</div>
-              <div className="text-2xl font-bold tabular-nums text-[#3D5901]">
-                {serving.toLocaleString("en-US")} <span className="text-xs font-semibold text-[#374151]">{pct(serving, open)}</span>
+            <div className="rounded-[10px] bg-brand-tint px-3.5 py-3">
+              <div className="text-xs text-text2">Serving (active, trial, past due)</div>
+              <div className="text-2xl font-bold tabular-nums text-brand-text">
+                {serving.toLocaleString("en-US")} <span className="text-xs font-semibold text-text2">{pct(serving, open)}</span>
               </div>
             </div>
-            <div className="rounded-[10px] border border-[#E2E5EA] bg-[#F7F8FA] px-3.5 py-3">
-              <div className="text-xs text-[#374151]">Not serving</div>
+            <div className="rounded-[10px] border border-border bg-app px-3.5 py-3">
+              <div className="text-xs text-text2">Not serving</div>
               <div className="text-2xl font-bold tabular-nums">
-                {notServing.toLocaleString("en-US")} <span className="text-xs font-semibold text-[#374151]">{pct(notServing, open)}</span>
+                {notServing.toLocaleString("en-US")} <span className="text-xs font-semibold text-text2">{pct(notServing, open)}</span>
               </div>
             </div>
           </div>
@@ -780,7 +780,7 @@ function SubscriptionsSection({ data, mobile, expiringCap }: { data: PlatformRep
 function ExpiringRows({ rows, totalCount, cap }: { rows: ExpiringSubscriptionRow[]; totalCount: number; cap: number }) {
   const [page, setPage] = useState(0);
   if (rows.length === 0) {
-    return <div className="px-2 py-8 text-center text-sm text-[#6B7280]">No subscriptions end in the next 30 days.</div>;
+    return <div className="px-2 py-8 text-center text-sm text-muted">No subscriptions end in the next 30 days.</div>;
   }
   const pages = Math.max(1, Math.ceil(rows.length / EXPIRING_PAGE_ROWS));
   const current = Math.min(page, pages - 1);
@@ -794,11 +794,11 @@ function ExpiringRows({ rows, totalCount, cap }: { rows: ExpiringSubscriptionRow
             <li key={row.subscriptionId}>
               <Link
                 href={`/platform/academies/${row.academyId}`}
-                className="flex items-center gap-3 border-t border-[#E2E5EA] py-2.5 !text-[#111827] no-underline transition-colors duration-150 hover:bg-[#FCF5F6] hover:no-underline"
+                className="flex items-center gap-3 border-t border-border py-2.5 !text-ink no-underline transition-colors duration-150 hover:bg-brand-tint-soft hover:no-underline"
               >
                 <span className="min-w-0 flex-1">
                   <span className="block font-medium [overflow-wrap:anywhere]">{row.academyName}</span>
-                  <span className="block text-xs text-[#6B7280]">{planLabel(row.planName)}</span>
+                  <span className="block text-xs text-muted">{planLabel(row.planName)}</span>
                 </span>
                 <span className="shrink-0">
                   <Badge label={badge.label} tone={badge.tone} />
@@ -810,7 +810,7 @@ function ExpiringRows({ rows, totalCount, cap }: { rows: ExpiringSubscriptionRow
       </ul>
       {pages > 1 && <Pager page={current} pages={pages} onPage={setPage} />}
       {totalCount > rows.length && (
-        <p className="mt-2 text-xs text-[#6B7280]">
+        <p className="mt-2 text-xs text-muted">
           {totalCount.toLocaleString("en-US")} in total. The list shows the {cap} soonest.
         </p>
       )}
@@ -878,7 +878,7 @@ function PlansSection({ data, mobile }: { data: PlatformReportsResult; mobile: b
           <div className={CARD_TITLE}>Plan adoption</div>
           <div className={CARD_SUB}>Open academies by current plan</div>
           {segments.length === 0 ? (
-            <div className="px-2 py-8 text-center text-sm text-[#6B7280]">No open academies are on a plan yet.</div>
+            <div className="px-2 py-8 text-center text-sm text-muted">No open academies are on a plan yet.</div>
           ) : (
             <div className="mt-4 flex flex-wrap items-center gap-x-7 gap-y-5">
               <Donut segments={segments} total={totalAcademies} hovered={hovered} onHover={setHovered} />
@@ -904,14 +904,14 @@ function PlansSection({ data, mobile }: { data: PlatformReportsResult; mobile: b
             </div>
           </div>
           {rows.length === 0 ? (
-            <div className="px-2 py-8 text-center text-sm text-[#6B7280]">No plans to show.</div>
+            <div className="px-2 py-8 text-center text-sm text-muted">No plans to show.</div>
           ) : mobile ? (
             <div className="grid gap-3">
               {rows.map((r) => (
                 <RowCard key={r.planId} title={r.planName} amount={lock ? dash : money2(r.collectedCents)}>
                   <div className="mt-2.5 flex items-center gap-2.5">
-                    <span className="h-2 flex-1 rounded bg-[#F1F3F6]">
-                      <span className="block h-2 rounded bg-[#3D5901]" style={{ width: pct(r.academies, totalAcademies) }} />
+                    <span className="h-2 flex-1 rounded bg-subtle-mid">
+                      <span className="block h-2 rounded bg-brand" style={{ width: pct(r.academies, totalAcademies) }} />
                     </span>
                     <span className="text-[13px] font-semibold tabular-nums">{pct(r.academies, totalAcademies)}</span>
                   </div>
@@ -1006,12 +1006,12 @@ function DetailSection({
       <div className={CARD}>
         <div className="mb-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
           <div className={CARD_TITLE}>Revenue by {title.toLowerCase()}</div>
-          <span className="whitespace-nowrap rounded-full border border-[#E2E5EA] bg-[#F7F8FA] px-3 py-[3px] text-xs font-semibold text-[#374151]">
+          <span className="whitespace-nowrap rounded-full border border-border bg-app px-3 py-[3px] text-xs font-semibold text-text2">
             {all.length.toLocaleString("en-US")} {all.length === 1 ? "row" : "rows"}
           </span>
         </div>
         {all.length === 0 ? (
-          <div className="px-2 py-8 text-center text-sm text-[#6B7280]">No revenue recorded in this range.</div>
+          <div className="px-2 py-8 text-center text-sm text-muted">No revenue recorded in this range.</div>
         ) : mobile ? (
           <div className="grid gap-3">
             {rows.map((r) => (

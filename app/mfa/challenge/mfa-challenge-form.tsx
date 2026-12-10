@@ -12,7 +12,7 @@ import {
   SecondaryButton,
   SuccessBanner,
 } from "@/lib/ui/auth-components";
-import { color } from "@/lib/ui/theme";
+import { cssColor as color } from "@/lib/ui/theme";
 
 const initialState: ChallengeMfaState = { ok: false };
 
@@ -26,7 +26,7 @@ const linkButtonStyle = {
   padding: 0,
   font: "inherit",
   fontWeight: 600,
-  color: color.primaryBlue,
+  color: color.brandText,
   cursor: "pointer",
 };
 

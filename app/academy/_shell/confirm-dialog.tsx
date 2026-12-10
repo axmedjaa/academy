@@ -32,7 +32,7 @@ type Variant = "primary" | "secondary" | "success" | "danger" | "dangerSolid";
  * `success` button variant it now pairs with.
  */
 const VARIANT_ICON_TONE_CLASS: Record<Variant, string> = {
-  primary: "bg-brand-tint text-brand",
+  primary: "bg-brand-tint text-brand-text",
   secondary: "bg-app text-muted",
   success: "bg-success-bg text-success",
   danger: "bg-danger-bg text-danger",

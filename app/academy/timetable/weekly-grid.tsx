@@ -23,10 +23,10 @@ export interface BranchTone {
 }
 
 const TONES: BranchTone[] = [
-  { card: "bg-brand-tint border-l-brand", code: "text-brand", bar: "bg-brand", dot: "bg-brand" },
-  { card: "bg-[#EFF6FF] border-l-[#1E40AF]", code: "text-[#1E40AF]", bar: "bg-[#1E40AF]", dot: "bg-[#1E40AF]" },
-  { card: "bg-[#ECFDF5] border-l-[#047857]", code: "text-[#047857]", bar: "bg-[#047857]", dot: "bg-[#047857]" },
-  { card: "bg-[#FFFBEB] border-l-[#B45309]", code: "text-[#92400E]", bar: "bg-[#B45309]", dot: "bg-[#B45309]" },
+  { card: "bg-brand-tint border-l-brand", code: "text-brand-text", bar: "bg-brand", dot: "bg-brand" },
+  { card: "bg-info-bg border-l-info-strong", code: "text-info-strong", bar: "bg-[#1E40AF]", dot: "bg-[#1E40AF]" },
+  { card: "bg-success-bg border-l-success", code: "text-success", bar: "bg-[#047857]", dot: "bg-[#047857]" },
+  { card: "bg-warning-bg border-l-warning", code: "text-warning-strong", bar: "bg-[#B45309]", dot: "bg-[#B45309]" },
 ];
 
 /** Stable colour per branch, by the branch's position in the academy's
@@ -73,14 +73,14 @@ export function WeeklyGrid({
       <div className="hidden @[700px]:block">
         <table className="w-full table-fixed border-collapse text-sm">
           <thead>
-            <tr className="bg-[#FAFBFC]">
-              <th className="w-24 border-b border-border px-3 py-3 text-left text-xs font-bold uppercase tracking-[0.05em] text-[#374151]">
+            <tr className="bg-subtle-soft">
+              <th className="w-24 border-b border-border px-3 py-3 text-left text-xs font-bold uppercase tracking-[0.05em] text-text2">
                 Time
               </th>
               {days.map((day) => (
                 <th
                   key={day}
-                  className="border-b border-l border-border px-3 py-3 text-left text-xs font-bold uppercase tracking-[0.05em] text-[#374151]"
+                  className="border-b border-l border-border px-3 py-3 text-left text-xs font-bold uppercase tracking-[0.05em] text-text2"
                 >
                   {DAY_LABELS[day]}
                 </th>
@@ -118,7 +118,7 @@ export function WeeklyGrid({
                 <div className="flex flex-col gap-2">
                   {dayEntries.map(({ slot, entry }) => (
                     <div key={entry.id} className="flex gap-3">
-                      <div className="w-[88px] shrink-0 pt-2 text-xs font-semibold tabular-nums text-[#374151]">
+                      <div className="w-[88px] shrink-0 pt-2 text-xs font-semibold tabular-nums text-text2">
                         {formatTimetableTime(slot.startTime)} to {formatTimetableTime(slot.endTime)}
                       </div>
                       <div className="min-w-0 flex-1">{entryCard(entry)}</div>

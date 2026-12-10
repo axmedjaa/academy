@@ -1,5 +1,4 @@
 import type { ReactNode } from "react";
-import { color } from "@/lib/ui/theme";
 
 /**
  * Shared chart primitives for `/academy/*` report/dashboard screens —
@@ -88,7 +87,7 @@ export function TrendAreaChart({
   points,
   ariaLabel,
   emptyMessage,
-  lineColor = color.primaryBlue,
+  lineColor = "var(--color-brand-text)",
   formatAxisValue = String,
 }: {
   id: string;
@@ -140,30 +139,28 @@ export function TrendAreaChart({
       >
         <defs>
           <linearGradient id={`${id}-fill`} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={lineColor} stopOpacity="0.22" />
-            <stop offset="100%" stopColor={lineColor} stopOpacity="0" />
+            <stop offset="0%" style={{ stopColor: lineColor }} stopOpacity="0.22" />
+            <stop offset="100%" style={{ stopColor: lineColor }} stopOpacity="0" />
           </linearGradient>
         </defs>
 
         {gridFractions.map((fraction) => {
           const y = MARGIN.top + plotHeight * (1 - fraction);
           return (
-            <line
+            <line className="stroke-border"
               key={fraction}
               x1={MARGIN.left}
               x2={VIEW_WIDTH - MARGIN.right}
               y1={y}
               y2={y}
-              stroke={color.border}
               strokeWidth={1}
             />
           );
         })}
-        <text
+        <text className="fill-muted"
           x={MARGIN.left}
           y={MARGIN.top - 10}
           fontSize="10"
-          fill={color.textMuted}
         >
           {formatAxisValue(ceiling)}
         </text>
@@ -172,7 +169,7 @@ export function TrendAreaChart({
         <path
           d={linePath}
           fill="none"
-          stroke={lineColor}
+          style={{ stroke: lineColor }}
           strokeWidth={2.5}
           strokeLinecap="round"
           strokeLinejoin="round"
@@ -196,20 +193,18 @@ export function TrendAreaChart({
               x2={x}
               y1={MARGIN.top}
               y2={baselineY}
-              stroke={color.borderStrong}
               strokeWidth={1}
-              className="opacity-0 transition-opacity duration-150 group-hover:opacity-60"
+              className="opacity-0 transition-opacity duration-150 group-hover:opacity-60 stroke-border-strong"
             />
             <g
               style={{ transformBox: "fill-box", transformOrigin: "center" }}
               className="transition-transform duration-150 group-hover:scale-150"
             >
-              <circle
+              <circle className="fill-surface"
                 cx={x}
                 cy={y}
                 r={3.5}
-                fill={color.card}
-                stroke={lineColor}
+                style={{ stroke: lineColor }}
                 strokeWidth={2}
               />
             </g>
@@ -220,14 +215,13 @@ export function TrendAreaChart({
                 text={formatPoint(point.value, point.display)}
               />
             </g>
-            <text
+            <text className="fill-muted"
               x={x}
               y={height - 8}
               fontSize="10"
               textAnchor={
                 i === 0 ? "start" : i === coords.length - 1 ? "end" : "middle"
               }
-              fill={color.textMuted}
             >
               {point.label}
             </text>
@@ -235,13 +229,12 @@ export function TrendAreaChart({
         ))}
 
         {last && (
-          <text
+          <text className="fill-ink"
             x={Math.min(last.x, VIEW_WIDTH - MARGIN.right - 2)}
             y={Math.max(last.y - 12, 14)}
             fontSize="13"
             fontWeight={700}
             textAnchor="end"
-            fill={color.text}
           >
             {formatPoint(last.point.value, last.point.display)}
           </text>
@@ -337,22 +330,20 @@ export function BarChart({
           {gridFractions.map((fraction) => {
             const y = MARGIN.top + plotHeight * (1 - fraction);
             return (
-              <line
+              <line className="stroke-border"
                 key={fraction}
                 x1={MARGIN.left}
                 x2={VIEW_WIDTH - MARGIN.right}
                 y1={y}
                 y2={y}
-                stroke={color.border}
                 strokeWidth={1}
               />
             );
           })}
-          <text
+          <text className="fill-muted"
             x={MARGIN.left}
             y={MARGIN.top - 10}
             fontSize="10"
-            fill={color.textMuted}
           >
             {formatAxisValue(ceiling)}
           </text>
@@ -395,7 +386,7 @@ export function BarChart({
                             barHeight,
                             4,
                           )}
-                          fill={series[seriesIndex]?.color ?? color.primaryBlue}
+                          style={{ fill: series[seriesIndex]?.color ?? "var(--color-brand-text)" }}
                           className="transition-opacity duration-150 group-hover:opacity-80"
                         />
                       </g>
@@ -409,12 +400,11 @@ export function BarChart({
                     </g>
                   );
                 })}
-                <text
+                <text className="fill-muted"
                   x={slotStart + slotWidth / 2}
                   y={height - 8}
                   fontSize="10"
                   textAnchor="middle"
-                  fill={color.textMuted}
                 >
                   {group.label.length > 10
                     ? `${group.label.slice(0, 9)}…`
@@ -446,21 +436,19 @@ function TooltipPill({ x, y, text }: { x: number; y: number; text: string }) {
   );
   return (
     <g>
-      <rect
+      <rect className="fill-ink"
         x={clampedX - width / 2}
         y={y - 18}
         width={width}
         height={20}
         rx={5}
-        fill={color.text}
       />
-      <text
+      <text className="fill-surface"
         x={clampedX}
         y={y - 4}
         fontSize="10"
         fontWeight={600}
         textAnchor="middle"
-        fill="#FFFFFF"
       >
         {text}
       </text>

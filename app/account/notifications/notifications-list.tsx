@@ -13,11 +13,11 @@ import { Button, EmptyState } from "@/app/academy/_shell/ui";
 import { Icon } from "@/app/academy/_shell/icons";
 
 const CATEGORY: Record<NotificationIconCategory, { icon: string; tile: string; kind: string }> = {
-  success: { icon: "check_circle", tile: "bg-[#F0FDF4] text-[#166534]", kind: "Update" },
-  error: { icon: "cancel", tile: "bg-[#FEF2F2] text-[#B91C1C]", kind: "Problem" },
-  warning: { icon: "warning", tile: "bg-[rgba(245,182,56,0.22)] text-ink", kind: "Attention" },
-  info: { icon: "info", tile: "bg-brand-tint text-brand", kind: "Info" },
-  security: { icon: "lock", tile: "bg-[#EEF2F6] text-[#374151]", kind: "Security" },
+  success: { icon: "check_circle", tile: "bg-success-bg text-success-strong", kind: "Update" },
+  error: { icon: "cancel", tile: "bg-danger-bg text-danger", kind: "Problem" },
+  warning: { icon: "warning", tile: "bg-[rgba(169,191,3,0.22)] text-ink", kind: "Attention" },
+  info: { icon: "info", tile: "bg-brand-tint text-brand-text", kind: "Info" },
+  security: { icon: "lock", tile: "bg-subtle-mid text-text2", kind: "Security" },
 };
 
 const WHEN = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
@@ -79,7 +79,7 @@ export function NotificationsList({
   return (
     <>
       <section className="mb-3 overflow-hidden rounded-card border border-border bg-surface shadow-card">
-        <div className="flex flex-wrap items-center gap-3 border-b border-border bg-[#FAFBFC] px-4 py-3">
+        <div className="flex flex-wrap items-center gap-3 border-b border-border bg-subtle-soft px-4 py-3">
           <nav aria-label="Filter notifications" className="flex overflow-hidden rounded-lg border border-border-strong bg-surface">
             <Link href={basePath} aria-current={!unreadOnly ? "page" : undefined} className={segment(!unreadOnly)}>
               All
@@ -90,7 +90,7 @@ export function NotificationsList({
               className={`${segment(unreadOnly)} border-l border-border-strong`}
             >
               Unread
-              <span className={`rounded-full px-1.5 text-xs tabular-nums ${unreadOnly ? "bg-white !text-brand" : "bg-brand !text-white"}`}>{unreadCount}</span>
+              <span className={`rounded-full px-1.5 text-xs tabular-nums ${unreadOnly ? "bg-surface !text-brand-text" : "bg-brand !text-white"}`}>{unreadCount}</span>
             </Link>
           </nav>
           <div className="flex-1" />
@@ -120,7 +120,7 @@ export function NotificationsList({
               return (
                 <li
                   key={notification.id}
-                  className={`flex items-center gap-3 border-b border-border px-4 py-3 last:border-b-0 ${unread ? "bg-[#FBF5F6]" : ""}`}
+                  className={`flex items-center gap-3 border-b border-border px-4 py-3 last:border-b-0 ${unread ? "bg-brand-tint-soft" : ""}`}
                 >
                   <label className="flex h-11 w-8 shrink-0 cursor-pointer items-center justify-center">
                     <input
@@ -144,11 +144,11 @@ export function NotificationsList({
                   <span className="min-w-0 flex-1">
                     <span className="flex flex-wrap items-center gap-2">
                       <span className={unread ? "font-semibold text-ink" : "text-ink"}>{title}</span>
-                      <span className="rounded-md border border-border bg-app px-1.5 text-[11px] font-semibold leading-[18px] text-[#374151]">
+                      <span className="rounded-md border border-border bg-app px-1.5 text-[11px] font-semibold leading-[18px] text-text2">
                         {category.kind}
                       </span>
                     </span>
-                    {notification.status === "failed" && <span className="block text-xs text-[#B91C1C]">Delivery failed.</span>}
+                    {notification.status === "failed" && <span className="block text-xs text-danger">Delivery failed.</span>}
                   </span>
                   <span className="flex shrink-0 flex-col items-end gap-1">
                     <span className="flex items-center gap-2 whitespace-nowrap text-xs text-muted">
@@ -160,7 +160,7 @@ export function NotificationsList({
                         type="button"
                         disabled={pending}
                         onClick={() => mark([notification.id])}
-                        className="min-h-8 text-xs font-semibold text-brand hover:underline disabled:opacity-50"
+                        className="min-h-8 text-xs font-semibold text-brand-text hover:underline disabled:opacity-50"
                       >
                         Mark as read
                       </button>

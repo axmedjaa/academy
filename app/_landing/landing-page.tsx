@@ -20,12 +20,12 @@ import styles from "./landing.module.css";
  * (lib/marketing/landing.ts), never from this file.
  */
 
-const BODY = "text-[#374151]";
+const BODY = "text-text2";
 const MAX = "mx-auto max-w-[1160px]";
 const H2 = "text-[clamp(26px,3.4vw,36px)] leading-[1.2] font-normal text-balance";
-const EYEBROW = "mb-2 text-[13px] font-semibold tracking-[0.06em] text-brand uppercase";
+const EYEBROW = "mb-2 text-[13px] font-semibold tracking-[0.06em] text-brand-text uppercase";
 const LIFT =
-  "transition-[transform,box-shadow,border-color] duration-250 hover:-translate-y-1 hover:border-[#CBD6A6] hover:shadow-[0_12px_28px_rgba(17,24,39,0.10)]";
+  "transition-[transform,box-shadow,border-color] duration-250 hover:-translate-y-1 hover:border-brand-line hover:shadow-[0_12px_28px_rgba(17,24,39,0.10)]";
 
 const NAV = [
   { label: "Home", href: "#top" },
@@ -294,21 +294,22 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
   return (
     <div ref={rootRef} className="w-full overflow-x-clip bg-app font-sans leading-normal text-ink">
       <header
-        className={`sticky top-0 z-30 border-b border-border bg-white/92 backdrop-blur-md backdrop-saturate-[1.4] transition-shadow duration-250 ${
+        className={`sticky top-0 z-30 border-b border-border bg-surface/92 backdrop-blur-md backdrop-saturate-[1.4] transition-shadow duration-250 ${
           scrolled ? "shadow-[0_4px_16px_rgba(17,24,39,0.08)]" : ""
         }`}
       >
         <div className="h-[3px] bg-[linear-gradient(90deg,#3D5901_0%,#3D5901_70%,#A9BF03_70%,#A9BF03_100%)]" />
         <div className={`${MAX} flex h-[72px] items-center gap-6 px-6`}>
           <Link href="/" aria-label="Hirgal home" className="flex items-center">
-            <Image src="/hirgal-logo.png" alt="Hirgal" width={104} height={38} priority className="h-[38px] w-auto" />
+            <Image src="/hirgal-logo.png" alt="Hirgal" width={104} height={38} priority className="theme-img-light h-[38px] w-auto" />
+            <Image src="/hirgal-logo-white.png" alt="Hirgal" width={104} height={38} priority className="theme-img-dark h-[38px] w-auto" />
           </Link>
           <nav aria-label="Main" className="hidden flex-1 justify-center gap-7 min-[900px]:flex">
             {nav.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="border-b-[3px] border-transparent px-0.5 pt-[26px] pb-[22px] text-sm font-medium tracking-[0.01em] !text-[#374151] no-underline transition-colors duration-200 hover:border-accent-gold hover:!text-brand"
+                className="border-b-[3px] border-transparent px-0.5 pt-[26px] pb-[22px] text-sm font-medium tracking-[0.01em] !text-text2 no-underline transition-colors duration-200 hover:border-accent-gold hover:!text-brand-text"
               >
                 {link.label}
               </a>
@@ -317,7 +318,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
           <div className="hidden items-center gap-3 min-[900px]:flex">
             <Link
               href={signIn.href}
-              className="inline-flex h-[42px] items-center rounded-full border border-brand px-5 text-sm font-semibold !text-brand no-underline transition-colors duration-200 hover:bg-brand-tint"
+              className="inline-flex h-[42px] items-center rounded-full border border-brand px-5 text-sm font-semibold !text-brand-text no-underline transition-colors duration-200 hover:bg-brand-tint"
             >
               {signIn.label}
             </Link>
@@ -343,7 +344,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
               aria-label="Menu"
               aria-expanded={menuOpen}
               aria-controls="mobile-menu"
-              className="flex h-11 w-11 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-full border border-border-strong bg-white p-0"
+              className="flex h-11 w-11 cursor-pointer flex-col items-center justify-center gap-[5px] rounded-full border border-border-strong bg-surface p-0"
             >
               <span className="h-0.5 w-[18px] bg-ink" />
               <span className="h-0.5 w-[18px] bg-ink" />
@@ -355,19 +356,19 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
           <nav
             id="mobile-menu"
             aria-label="Mobile"
-            className={`${styles.menu} flex flex-col border-t border-border bg-white px-6 pt-2 pb-4 min-[900px]:hidden`}
+            className={`${styles.menu} flex flex-col border-t border-border bg-surface px-6 pt-2 pb-4 min-[900px]:hidden`}
           >
             {nav.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="border-b border-[#F1F2F5] px-1 py-3.5 text-base font-medium !text-ink no-underline"
+                className="border-b border-subtle-mid px-1 py-3.5 text-base font-medium !text-ink no-underline"
               >
                 {link.label}
               </a>
             ))}
-            <Link href={signIn.href} className="px-1 py-3.5 text-base font-semibold !text-brand no-underline">
+            <Link href={signIn.href} className="px-1 py-3.5 text-base font-semibold !text-brand-text no-underline">
               {signIn.label}
             </Link>
           </nav>
@@ -376,13 +377,13 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
 
       <main id="top">
         {/* HERO */}
-        <section className="bg-[linear-gradient(#fff,#F7F8FA)] px-6 pt-16 pb-[72px]">
+        <section className="bg-[linear-gradient(var(--color-surface),var(--color-app))] px-6 pt-16 pb-[72px]">
           <div className={`${MAX} grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] items-center gap-12`}>
             <div>
               <div
                 data-rv
                 style={{ transitionDelay: "80ms" }}
-                className="inline-flex items-center gap-2 rounded-full bg-brand-tint px-3.5 py-1.5 text-[13px] font-semibold text-brand"
+                className="inline-flex items-center gap-2 rounded-full bg-brand-tint px-3.5 py-1.5 text-[13px] font-semibold text-brand-text"
               >
                 <span className={`${styles.pulse} h-2 w-2 rounded-full bg-accent-gold`} />
                 Academy management platform
@@ -408,7 +409,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
                 </button>
                 <a
                   href="#features"
-                  className="inline-flex h-12 items-center justify-center rounded-lg border border-brand bg-white px-6 text-base font-semibold whitespace-nowrap !text-brand no-underline hover:bg-brand-tint"
+                  className="inline-flex h-12 items-center justify-center rounded-lg border border-brand bg-surface px-6 text-base font-semibold whitespace-nowrap !text-brand-text no-underline hover:bg-brand-tint"
                 >
                   Explore Features
                 </a>
@@ -422,7 +423,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
         </section>
 
         {/* PROBLEM */}
-        <section className="bg-white px-6 py-[72px]">
+        <section className="bg-surface px-6 py-[72px]">
           <div className={MAX}>
             <h2 data-rv className={`mb-3 max-w-[720px] ${H2}`}>
               Running an Academy Shouldn&apos;t Mean Managing Endless Paperwork.
@@ -452,7 +453,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
                       className={`flex min-h-14 w-full cursor-pointer items-center gap-3.5 rounded-xl border px-[18px] text-left text-base font-semibold transition-[background-color,border-color,color,box-shadow] duration-200 hover:border-brand ${
                         on
                           ? "border-brand bg-brand text-white shadow-[0_8px_20px_rgba(61,89,1,0.25)]"
-                          : "border-border bg-white text-ink"
+                          : "border-border bg-surface text-ink"
                       }`}
                     >
                       <span className="flex-none text-[13px] font-bold opacity-70">0{index + 1}</span>
@@ -468,7 +469,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
                 role="tabpanel"
                 id="problem-panel"
                 aria-labelledby={`problem-tab-${problem}`}
-                className="flex flex-col overflow-hidden rounded-2xl border border-border bg-white shadow-[0_12px_36px_rgba(17,24,39,0.08)]"
+                className="flex flex-col overflow-hidden rounded-2xl border border-border bg-surface shadow-[0_12px_36px_rgba(17,24,39,0.08)]"
               >
                 <div className="border-b border-border bg-app px-8 py-7">
                   <div className="mb-2.5 text-xs font-semibold tracking-[0.1em] text-muted uppercase">The problem</div>
@@ -476,7 +477,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
                   <div className={`text-[15px] leading-[1.6] ${BODY}`}>{current.p}</div>
                 </div>
                 <div className="flex-1 bg-brand px-8 py-7 text-white">
-                  <div className="mb-2.5 text-xs font-semibold tracking-[0.1em] text-[#D6E49A] uppercase">With Hirgal</div>
+                  <div className="mb-2.5 text-xs font-semibold tracking-[0.1em] text-brand-tint-deep uppercase">With Hirgal</div>
                   <div className="text-[19px] leading-[1.55] text-pretty">{current.s}</div>
                 </div>
               </div>
@@ -507,16 +508,16 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
                 />
               }
               visual={
-                <div className="overflow-hidden rounded-xl border border-border bg-white text-[13px]" aria-label="Sample student list">
+                <div className="overflow-hidden rounded-xl border border-border bg-surface text-[13px]" aria-label="Sample student list">
                   <div className="flex gap-2 border-b border-border px-3.5 py-3">
                     <div className="flex-1 rounded-lg border border-border-strong px-2.5 py-2 text-muted">Search students</div>
                     <div className="rounded-lg border border-border-strong px-2.5 py-2 text-muted">Status: Active</div>
                   </div>
                   {SAMPLE_STUDENTS.map((s) => (
-                    <div key={s.n} className="flex justify-between gap-2 border-b border-[#F1F2F5] px-3.5 py-[11px]">
+                    <div key={s.n} className="flex justify-between gap-2 border-b border-subtle-mid px-3.5 py-[11px]">
                       <span className="font-semibold">{s.n}</span>
                       <span className="text-muted">{s.c}</span>
-                      <span className="rounded-full bg-[#DCFCE7] px-2 text-xs text-[#166534]">Active</span>
+                      <span className="rounded-full bg-success-bg px-2 text-xs text-success-strong">Active</span>
                     </div>
                   ))}
                 </div>
@@ -533,12 +534,12 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
                 />
               }
               visual={
-                <div className="grid gap-3 rounded-xl border border-border bg-white p-4 text-[13px]" aria-label="Sample batches">
+                <div className="grid gap-3 rounded-xl border border-border bg-surface p-4 text-[13px]" aria-label="Sample batches">
                   {SAMPLE_BATCHES.map((b) => (
                     <div key={b.n} className="rounded-[10px] border border-border p-3">
                       <div className="flex justify-between font-semibold">
                         <span>{b.n}</span>
-                        <span className="text-brand">{b.k} courses</span>
+                        <span className="text-brand-text">{b.k} courses</span>
                       </div>
                       <div className="mt-0.5 text-muted">{b.d}</div>
                     </div>
@@ -557,14 +558,14 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
                 />
               }
               visual={
-                <div className="overflow-hidden rounded-xl border border-border bg-white text-[13px]" aria-label="Sample payment records">
+                <div className="overflow-hidden rounded-xl border border-border bg-surface text-[13px]" aria-label="Sample payment records">
                   <div className="grid grid-cols-[1.4fr_1fr_1fr] bg-app px-3.5 py-2.5 font-semibold text-muted">
                     <span>Student</span>
                     <span>Method</span>
                     <span className="text-right">Amount</span>
                   </div>
                   {SAMPLE_PAYMENTS.map((p) => (
-                    <div key={p.n} className="grid grid-cols-[1.4fr_1fr_1fr] border-t border-[#F1F2F5] px-3.5 py-[11px]">
+                    <div key={p.n} className="grid grid-cols-[1.4fr_1fr_1fr] border-t border-subtle-mid px-3.5 py-[11px]">
                       <span>{p.n}</span>
                       <span className="text-muted">{p.m}</span>
                       <span className="text-right font-semibold">{p.a}</span>
@@ -572,7 +573,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
                   ))}
                   <div className="flex justify-between border-t border-border bg-app px-3.5 py-[11px]">
                     <span>Outstanding balance</span>
-                    <span className="font-bold text-brand">$2,150</span>
+                    <span className="font-bold text-brand-text">$2,150</span>
                   </div>
                 </div>
               }
@@ -580,16 +581,16 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
 
             <div
               data-rv
-              className="overflow-hidden rounded-xl border border-border bg-white shadow-[0_1px_2px_rgba(17,24,39,0.04)]"
+              className="overflow-hidden rounded-xl border border-border bg-surface shadow-[0_1px_2px_rgba(17,24,39,0.04)]"
             >
               <div className="flex items-center justify-between gap-3 border-b border-border bg-app px-6 py-4">
-                <span className="text-xs font-semibold tracking-[0.1em] text-brand uppercase">Also included</span>
+                <span className="text-xs font-semibold tracking-[0.1em] text-brand-text uppercase">Also included</span>
                 <span className="h-[3px] w-10 rounded-sm bg-accent-gold" />
               </div>
               <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-px bg-border">
                 {MINI_FEATURES.map((f) => (
-                  <div key={f.t} className="flex items-start gap-4 bg-white px-6 py-7 transition-colors duration-200 hover:bg-[#FCF5F6]">
-                    <div className="flex h-11 w-11 flex-none items-center justify-center rounded-[10px] bg-brand-tint text-brand">
+                  <div key={f.t} className="flex items-start gap-4 bg-surface px-6 py-7 transition-colors duration-200 hover:bg-brand-tint-soft">
+                    <div className="flex h-11 w-11 flex-none items-center justify-center rounded-[10px] bg-brand-tint text-brand-text">
                       <svg
                         width="22"
                         height="22"
@@ -616,7 +617,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
         </section>
 
         {/* BEFORE / WITH */}
-        <section className="bg-white px-6 py-[72px]">
+        <section className="bg-surface px-6 py-[72px]">
           <div className={MAX}>
             <h2 data-rv className={`mb-8 ${H2}`}>
               Before Hirgal and with Hirgal
@@ -633,8 +634,8 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
                   <li>Limited visibility into academy activity</li>
                 </ul>
               </div>
-              <div data-rv style={{ transitionDelay: "90ms" }} className="rounded-xl border-2 border-brand bg-white p-6">
-                <div className="mb-3.5 font-semibold text-brand">With Hirgal</div>
+              <div data-rv style={{ transitionDelay: "90ms" }} className="rounded-xl border-2 border-brand bg-surface p-6">
+                <div className="mb-3.5 font-semibold text-brand-text">With Hirgal</div>
                 <ul className="grid list-none gap-2 pl-5 text-ink">
                   <li>Organized student records</li>
                   <li>Centralized course and batch information</li>
@@ -666,7 +667,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
                   key={step.t}
                   data-rv
                   style={{ transitionDelay: `${index * 90}ms` }}
-                  className={`relative rounded-xl border border-border bg-white p-5 ${LIFT}`}
+                  className={`relative rounded-xl border border-border bg-surface p-5 ${LIFT}`}
                 >
                   <div className="mb-3.5 flex h-9 w-9 items-center justify-center rounded-full bg-brand font-bold text-white">
                     {index + 1}
@@ -680,7 +681,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
         </section>
 
         {/* ROLES */}
-        <section className="bg-white px-6 py-[72px]">
+        <section className="bg-surface px-6 py-[72px]">
           <div className={MAX}>
             <h2 data-rv className={`mb-3 ${H2}`}>
               Built for each person on your team
@@ -696,7 +697,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
                   style={{ transitionDelay: `${index * 90}ms` }}
                   className={`rounded-xl border border-border bg-app p-5 ${LIFT}`}
                 >
-                  <div className="mb-2.5 text-lg font-semibold text-brand">{role.t}</div>
+                  <div className="mb-2.5 text-lg font-semibold text-brand-text">{role.t}</div>
                   <ul className={`grid list-none gap-1.5 pl-[18px] text-sm ${BODY}`}>
                     {role.items.map((item) => (
                       <li key={item}>{item}</li>
@@ -729,7 +730,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
             ) : (
               <div
                 data-rv
-                className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-white p-6"
+                className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-surface p-6"
               >
                 <p className={`max-w-[620px] ${BODY}`}>
                   Plan details, limits and prices are shared after your request is reviewed.
@@ -751,7 +752,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
         </section>
 
         {/* FAQ */}
-        <section id="faq" className="scroll-mt-20 bg-white px-6 py-[72px]">
+        <section id="faq" className="scroll-mt-20 bg-surface px-6 py-[72px]">
           <div className="mx-auto max-w-[820px]">
             <h2 data-rv className={`mb-7 ${H2}`}>
               Frequently asked questions
@@ -771,7 +772,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
                         className="flex min-h-14 w-full cursor-pointer items-center justify-between gap-4 border-0 bg-transparent py-3 text-left text-base font-semibold text-ink"
                       >
                         <span>{question}</span>
-                        <span aria-hidden="true" className="flex-none text-[22px] leading-none text-brand">
+                        <span aria-hidden="true" className="flex-none text-[22px] leading-none text-brand-text">
                           {open ? "−" : "+"}
                         </span>
                       </button>
@@ -807,7 +808,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
               <button
                 type="button"
                 onClick={openApply}
-                className="h-12 cursor-pointer rounded-lg bg-accent-gold px-[26px] text-base font-semibold text-ink"
+                className="h-12 cursor-pointer rounded-lg bg-accent-gold px-[26px] text-base font-semibold text-night"
               >
                 Get Started
               </button>
@@ -822,7 +823,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
         </section>
       </main>
 
-      <footer className="relative bg-ink text-[#D1D5DB]">
+      <footer className="relative bg-night text-[#D1D5DB]">
         <div className="h-[3px] bg-[linear-gradient(90deg,#3D5901_0%,#3D5901_60%,#A9BF03_60%,#A9BF03_100%)]" />
         <div className={`${MAX} px-6 pt-14 pb-8`}>
           <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,200px),1fr))] gap-x-8 gap-y-10">
@@ -830,14 +831,14 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
               <div className="inline-block rounded-[10px] bg-white px-3.5 py-2.5">
                 <Image src="/hirgal-logo.png" alt="Hirgal" width={82} height={30} className="h-[30px] w-auto" />
               </div>
-              <p className="mt-[18px] mb-[22px] text-[15px] leading-[1.65] text-[#9CA3AF]">
+              <p className="mt-[18px] mb-[22px] text-[15px] leading-[1.65] text-faint">
                 Academy management for training academies: students, courses, batches, fee records, staff, and certificates in
                 one organized system.
               </p>
               <button
                 type="button"
                 onClick={openApply}
-                className="h-11 cursor-pointer rounded-lg bg-accent-gold px-5 text-sm font-semibold text-ink hover:bg-[#98AC03]"
+                className="h-11 cursor-pointer rounded-lg bg-accent-gold px-5 text-sm font-semibold text-night hover:bg-[#98AC03]"
               >
                 Get Started
               </button>
@@ -846,7 +847,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
               <div className="mb-4 text-xs font-semibold tracking-[0.1em] text-accent-gold uppercase">Explore</div>
               <div className="grid gap-3 text-[15px]">
                 {nav.slice(1).map((link) => (
-                  <a key={link.href} href={link.href} className="!text-[#E5E7EB] no-underline hover:!text-white hover:!underline">
+                  <a key={link.href} href={link.href} className="!text-border no-underline hover:!text-white hover:!underline">
                     {link.label}
                   </a>
                 ))}
@@ -855,11 +856,11 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
             <nav aria-label="Account">
               <div className="mb-4 text-xs font-semibold tracking-[0.1em] text-accent-gold uppercase">Account</div>
               <div className="grid gap-3 text-[15px]">
-                <Link href={signIn.href} className="!text-[#E5E7EB] no-underline hover:!text-white hover:!underline">
+                <Link href={signIn.href} className="!text-border no-underline hover:!text-white hover:!underline">
                   {signIn.label}
                 </Link>
                 {showContact && (
-                  <a href="#contact" className="!text-[#E5E7EB] no-underline hover:!text-white hover:!underline">
+                  <a href="#contact" className="!text-border no-underline hover:!text-white hover:!underline">
                     Contact us
                   </a>
                 )}
@@ -867,7 +868,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
             </nav>
             <FooterContact contact={contact} />
           </div>
-          <div className="mt-12 flex flex-wrap justify-between gap-x-6 gap-y-3 border-t border-[#374151] pt-5 text-[13px] text-[#9CA3AF]">
+          <div className="mt-12 flex flex-wrap justify-between gap-x-6 gap-y-3 border-t border-text2 pt-5 text-[13px] text-faint">
             <span>© {year} Hirgal</span>
             <span>Academies are reviewed before activation.</span>
           </div>
@@ -887,7 +888,7 @@ function DashboardPreview() {
       style={{ transitionDelay: "300ms" }}
       role="img"
       aria-label="Hirgal dashboard preview with sample data"
-      className="overflow-hidden rounded-xl border border-border bg-white shadow-[0_12px_40px_rgba(17,24,39,0.10)]"
+      className="overflow-hidden rounded-xl border border-border bg-surface shadow-[0_12px_40px_rgba(17,24,39,0.10)]"
     >
       <div className="flex items-center gap-1.5 border-b border-border bg-app px-3.5 py-2.5">
         <span className="h-[9px] w-[9px] rounded-full bg-border" />
@@ -905,7 +906,7 @@ function DashboardPreview() {
           ].map(([label, value], index) => (
             <div key={label} className="rounded-[10px] border border-border p-3">
               <div className="text-xs text-muted">{label}</div>
-              <div className={`text-2xl font-bold ${index === 3 ? "text-brand" : ""}`}>{value}</div>
+              <div className={`text-2xl font-bold ${index === 3 ? "text-brand-text" : ""}`}>{value}</div>
             </div>
           ))}
         </div>
@@ -923,7 +924,7 @@ function DashboardPreview() {
           </div>
         </div>
         <div className="mt-3 rounded-[10px] border border-border text-[13px]">
-          <div className="flex justify-between border-b border-[#F1F2F5] px-3 py-2.5">
+          <div className="flex justify-between border-b border-subtle-mid px-3 py-2.5">
             <span>Amina Yusuf · Web Development</span>
             <span className="font-semibold">$120 · Mobile money</span>
           </div>
@@ -992,7 +993,7 @@ function PlanCard({
     <div
       data-rv
       style={{ transitionDelay: `${delay}ms` }}
-      className={`flex flex-col rounded-xl bg-white p-6 transition-[transform,box-shadow] duration-250 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(17,24,39,0.10)] ${
+      className={`flex flex-col rounded-xl bg-surface p-6 transition-[transform,box-shadow] duration-250 hover:-translate-y-1 hover:shadow-[0_12px_28px_rgba(17,24,39,0.10)] ${
         featured ? "border-2 border-brand" : "border border-border"
       }`}
     >
@@ -1007,7 +1008,7 @@ function PlanCard({
       </div>
       <ul className={`grid list-none gap-2 p-0 text-sm ${BODY}`}>
         {limits.map(([label, value]) => (
-          <li key={label} className="flex justify-between border-b border-[#F1F2F5] pb-2">
+          <li key={label} className="flex justify-between border-b border-subtle-mid pb-2">
             <span>{label}</span>
             <span className="font-semibold text-ink">{value}</span>
           </li>
@@ -1016,7 +1017,7 @@ function PlanCard({
       <ul className={`mt-4 mb-6 grid flex-1 content-start list-none gap-2 p-0 text-sm ${BODY}`} aria-label={`${plan.name} features`}>
         {features.map((feature) => (
           <li key={feature.key} className="flex items-start gap-2">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="mt-0.5 flex-none text-brand">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="mt-0.5 flex-none text-brand-text">
               <path d="M5 12l5 5L20 7" />
             </svg>
             {feature.label}
@@ -1027,7 +1028,7 @@ function PlanCard({
         type="button"
         onClick={onGetStarted}
         className={`h-11 cursor-pointer rounded-lg border border-brand font-semibold ${
-          featured ? "bg-brand text-white hover:bg-brand-hover" : "bg-white text-brand hover:bg-brand-tint"
+          featured ? "bg-brand text-white hover:bg-brand-hover" : "bg-surface text-brand-text hover:bg-brand-tint"
         }`}
       >
         Get Started
@@ -1066,7 +1067,7 @@ function GetStartedDialog({
             the dialog content scroll, so a tall form must scroll inside it. */}
         <div className="pointer-events-none fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6">
           <DialogPrimitive.Content
-            className={`${styles.dialog} pointer-events-auto max-h-[calc(100dvh-2rem)] w-full max-w-[480px] overflow-y-auto overscroll-contain rounded-xl bg-white font-sans text-ink focus:outline-none sm:max-h-[calc(100dvh-3rem)]`}
+            className={`${styles.dialog} pointer-events-auto max-h-[calc(100dvh-2rem)] w-full max-w-[480px] overflow-y-auto overscroll-contain rounded-xl bg-surface font-sans text-ink focus:outline-none sm:max-h-[calc(100dvh-3rem)]`}
           >
             <div className="h-[3px] bg-accent-gold" />
             <div className="p-6">
@@ -1108,7 +1109,7 @@ function GetStartedDialog({
                     {contact.supportEmail && (
                       <a
                         href={`mailto:${contact.supportEmail}?subject=${encodeURIComponent("New academy request")}`}
-                        className="flex min-h-12 items-center justify-center rounded-lg border border-brand font-semibold !text-brand no-underline hover:bg-brand-tint"
+                        className="flex min-h-12 items-center justify-center rounded-lg border border-brand font-semibold !text-brand-text no-underline hover:bg-brand-tint"
                       >
                         Email {contact.supportEmail}
                       </a>
@@ -1116,7 +1117,7 @@ function GetStartedDialog({
                     {contact.phone && (
                       <a
                         href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`}
-                        className="flex min-h-12 items-center justify-center rounded-lg border border-brand font-semibold !text-brand no-underline hover:bg-brand-tint"
+                        className="flex min-h-12 items-center justify-center rounded-lg border border-brand font-semibold !text-brand-text no-underline hover:bg-brand-tint"
                       >
                         Call {contact.phone}
                       </a>
@@ -1127,7 +1128,7 @@ function GetStartedDialog({
 
               <p className="mt-4 text-[13px] text-muted">
                 Already approved?{" "}
-                <Link href={signIn.href} className="!text-brand hover:!text-brand-hover hover:!underline">
+                <Link href={signIn.href} className="!text-brand-text hover:!text-brand-hover hover:!underline">
                   {signIn.label === "Sign In" ? "Sign in" : signIn.label}
                 </Link>
                 .

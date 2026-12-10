@@ -167,7 +167,7 @@ export function BatchesList({ batches, branches, courses, canManage, canDelete }
               </label>
             )}
             {filtered && (
-              <button type="button" onClick={clearFilters} className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-brand hover:underline">
+              <button type="button" onClick={clearFilters} className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-brand-text hover:underline">
                 Clear filters
               </button>
             )}
@@ -216,7 +216,7 @@ export function BatchesList({ batches, branches, courses, canManage, canDelete }
                           const names = batch.courseIds.map((id) => courseNameById.get(id) ?? "Unavailable course");
                           const shown = names.slice(0, 2);
                           const rest = names.slice(2);
-                          const chip = "inline-flex max-w-full items-center rounded-full bg-brand-tint px-2.5 py-1 text-xs font-semibold leading-snug text-brand";
+                          const chip = "inline-flex max-w-full items-center rounded-full bg-brand-tint px-2.5 py-1 text-xs font-semibold leading-snug text-brand-text";
                           return (
                             <span className="flex flex-wrap gap-1.5" title={rest.length ? names.join(", ") : undefined}>
                               {shown.map((name, index) => (
@@ -243,7 +243,7 @@ export function BatchesList({ batches, branches, courses, canManage, canDelete }
                         <Badge label={BATCH_STATUS_LABEL[batch.status]} tone={BATCH_STATUS_TONE[batch.status]} />
                       </td>
                       <td className={rtTd} data-label="Roster">
-                        <Link href={`/academy/batches/${batch.id}`} className="inline-flex min-h-11 items-center font-semibold !text-brand hover:underline">
+                        <Link href={`/academy/batches/${batch.id}`} className="inline-flex min-h-11 items-center font-semibold !text-brand-text hover:underline">
                           Open
                         </Link>
                       </td>

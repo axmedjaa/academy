@@ -239,10 +239,10 @@ function ConfirmDialog({ request, onClose, onDone }: { request: ConfirmRequest |
         >
           <DialogBody>
             <div className="flex items-start gap-3">
-              <span className="mt-0.5 shrink-0 text-brand">
+              <span className="mt-0.5 shrink-0 text-brand-text">
                 <Icon name="check_circle" />
               </span>
-              <div className="text-sm leading-relaxed text-[#374151]">{request.body}</div>
+              <div className="text-sm leading-relaxed text-text2">{request.body}</div>
             </div>
             <FormErrorBanner message={error} />
           </DialogBody>
@@ -262,13 +262,13 @@ function useConfirmStep() {
 
 function ConfirmPanel({ title, body }: { title: string; body: ReactNode }) {
   return (
-    <div role="alert" className="flex items-start gap-3 rounded-xl border border-[#DCE8A8] bg-brand-tint p-4">
-      <span className="mt-0.5 shrink-0 text-brand">
+    <div role="alert" className="flex items-start gap-3 rounded-xl border border-brand-tint-strong bg-brand-tint p-4">
+      <span className="mt-0.5 shrink-0 text-brand-text">
         <Icon name="check_circle" />
       </span>
       <div className="min-w-0">
         <p className="font-semibold text-ink">{title}</p>
-        <p className="mt-1 text-sm leading-relaxed text-[#374151]">{body}</p>
+        <p className="mt-1 text-sm leading-relaxed text-text2">{body}</p>
       </div>
     </div>
   );
@@ -283,7 +283,7 @@ function BookCover({ book, url, size = "md" }: { book: BookRecord; url?: string 
   return (
     <span
       aria-hidden="true"
-      className={`flex ${box} shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-brand-tint to-[#D6E49A] font-bold text-brand shadow-[inset_-4px_0_0_rgba(61,89,1,0.18),0_2px_6px_rgba(17,24,39,0.12)]`}
+      className={`flex ${box} shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-brand-tint to-brand-tint-deep font-bold text-brand-text shadow-[inset_-4px_0_0_rgba(61,89,1,0.18),0_2px_6px_rgba(17,24,39,0.12)]`}
     >
       {url ? (
         // eslint-disable-next-line @next/next/no-img-element -- short-lived signed storage URL.
@@ -328,12 +328,12 @@ function BookView({ book, onClose, onEdit }: { book: BookRecord; onClose: () => 
               <b className="tabular-nums">{formatMoney(book.priceCents, book.currency)}</b>
               <Badge label={book.status === "active" ? "Active" : "Archived"} tone={book.status === "active" ? "green" : "gray"} />
             </div>
-            <p className="mt-1 text-sm text-[#374151]">{plural(book.stockQuantity, "copy", "copies")} in stock</p>
+            <p className="mt-1 text-sm text-text2">{plural(book.stockQuantity, "copy", "copies")} in stock</p>
             {onOrder > 0 && <p className="mt-0.5 text-xs text-muted">{plural(onOrder, "order is", "orders are")} waiting to be received.</p>}
           </div>
         </div>
       </DialogBody>
-      <div className="flex flex-wrap justify-end gap-3 border-t border-border bg-[#FAFBFC] px-6 py-4">
+      <div className="flex flex-wrap justify-end gap-3 border-t border-border bg-subtle-soft px-6 py-4">
         <button type="button" onClick={onClose} className="h-11 rounded-lg border border-border-strong bg-surface px-[18px] font-medium text-ink hover:bg-app">
           Close
         </button>
@@ -393,7 +393,7 @@ function SellBookForm({ initialBookId, onCancel, onDone }: { initialBookId?: str
       {book ? (
         <SellForm key={book.id} book={book} studentOptions={studentOptions} branchOptions={data.branches} onCancel={onCancel} onDone={onDone} />
       ) : (
-        <div className="flex flex-wrap justify-end gap-3 border-t border-border bg-[#FAFBFC] px-6 py-4">
+        <div className="flex flex-wrap justify-end gap-3 border-t border-border bg-subtle-soft px-6 py-4">
           <button type="button" onClick={onCancel} className="h-11 rounded-lg border border-border-strong bg-surface px-[18px] font-medium text-ink hover:bg-app">
             Cancel
           </button>
@@ -432,7 +432,7 @@ function BuyerTypeChoice({ onChoose }: { onChoose: (type: BuyerType) => void }) 
             onClick={() => onChoose(c.type)}
             className="flex min-h-[88px] items-start gap-3 rounded-xl border border-border-strong bg-surface p-4 text-left transition-colors duration-150 hover:border-brand hover:bg-brand-tint focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand"
           >
-            <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-brand">
+            <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-brand-tint text-brand-text">
               <Icon name={c.icon} width={20} height={20} />
             </span>
             <span className="min-w-0">
@@ -546,7 +546,7 @@ function BookOrderForm({ initialStudentId, onCancel, onSaved }: { initialStudent
         <DialogBody>
           <BuyerTypeChoice onChoose={setBuyerType} />
         </DialogBody>
-        <div className="flex flex-wrap justify-end gap-3 border-t border-border bg-[#FAFBFC] px-6 py-4">
+        <div className="flex flex-wrap justify-end gap-3 border-t border-border bg-subtle-soft px-6 py-4">
           <button type="button" onClick={onCancel} className="h-11 rounded-lg border border-border-strong bg-surface px-[18px] font-medium text-ink hover:bg-app">
             Cancel
           </button>
@@ -634,7 +634,7 @@ function BookOrderForm({ initialStudentId, onCancel, onSaved }: { initialStudent
                 Buyer: <b>{buyerType === "student" ? "Student" : "Other buyer"}</b>
               </span>
               {!initialStudentId && (
-                <button type="button" onClick={() => setBuyerType(null)} className="min-h-11 rounded-lg px-2 text-sm font-semibold text-brand hover:bg-brand-tint">
+                <button type="button" onClick={() => setBuyerType(null)} className="min-h-11 rounded-lg px-2 text-sm font-semibold text-brand-text hover:bg-brand-tint">
                   Change
                 </button>
               )}
@@ -718,7 +718,7 @@ function BookOrderForm({ initialStudentId, onCancel, onSaved }: { initialStudent
                         <span
                           className={`font-semibold ${
                             line.book.stockQuantity === 0
-                              ? "text-[#B91C1C]"
+                              ? "text-danger"
                               : line.quantityN !== null && line.quantityN > line.book.stockQuantity
                                 ? "text-warning"
                                 : "text-success"
@@ -736,7 +736,7 @@ function BookOrderForm({ initialStudentId, onCancel, onSaved }: { initialStudent
                   <div className="flex items-end justify-between gap-3 sm:flex-col sm:items-end">
                     <span className="text-sm font-semibold tabular-nums">{line.lineCents !== null ? m(line.lineCents) : "—"}</span>
                     {lines.length > 1 && (
-                      <button type="button" onClick={() => setLines((current) => current.filter((l) => l.key !== line.key))} className="min-h-11 text-xs font-semibold text-[#B91C1C] hover:underline">
+                      <button type="button" onClick={() => setLines((current) => current.filter((l) => l.key !== line.key))} className="min-h-11 text-xs font-semibold text-danger hover:underline">
                         Remove
                       </button>
                     )}
@@ -852,7 +852,7 @@ function MethodChips<T extends string>({ value, onChange, options, label = "Paym
           role="radio"
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
-          className={`min-h-11 rounded-lg border px-3.5 text-sm font-semibold transition-colors duration-150 ${value === o.value ? "border-brand bg-brand-tint text-brand" : "border-border-strong bg-surface text-ink hover:bg-app"}`}
+          className={`min-h-11 rounded-lg border px-3.5 text-sm font-semibold transition-colors duration-150 ${value === o.value ? "border-brand bg-brand-tint text-brand-text" : "border-border-strong bg-surface text-ink hover:bg-app"}`}
         >
           {o.label}
         </button>
@@ -1061,7 +1061,7 @@ function IssueBooksForm({ orderId, onCancel, onSaved }: { orderId: string; onCan
           ]}
         />
         {!fullyPaid ? (
-          <p role="alert" className="mt-4 rounded-xl border border-[#DCE8A8] bg-brand-tint px-4 py-3 text-sm text-ink">
+          <p role="alert" className="mt-4 rounded-xl border border-brand-tint-strong bg-brand-tint px-4 py-3 text-sm text-ink">
             Books can be given only when the order is fully paid. Record the remaining payment first.
           </p>
         ) : (
@@ -1173,7 +1173,7 @@ function OrderDiscountForm({ orderId, onCancel, onSaved }: { orderId: string; on
             </DField>
           )}
         </FieldGrid>
-        {discountType === "none" && error && <p role="alert" className="mt-2 text-xs font-medium text-[#B91C1C]">{error}</p>}
+        {discountType === "none" && error && <p role="alert" className="mt-2 text-xs font-medium text-danger">{error}</p>}
         <div className="mt-4">
           <FormSummary
             items={[
@@ -1212,7 +1212,7 @@ export function ActionButton({
   const styles = {
     primary: "bg-brand text-white hover:bg-brand-hover border-0",
     secondary: "border border-border-strong bg-surface text-ink hover:bg-app",
-    gold: "border-0 bg-[#A9BF03] text-ink font-bold shadow-[0_2px_8px_rgba(0,0,0,0.2)] hover:bg-[#BCD21A]",
+    gold: "border-0 bg-[#A9BF03] text-night font-bold shadow-[0_2px_8px_rgba(0,0,0,0.2)] hover:bg-[#BCD21A]",
     "ghost-light": "border border-white/55 bg-white/[0.08] text-white hover:bg-white/[0.18]",
   }[variant];
   return (

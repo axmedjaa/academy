@@ -164,7 +164,7 @@ type Tab = "overview" | "fees" | "payments";
 
 const TAB_CLASS = (on: boolean) =>
   `inline-flex min-h-11 items-center rounded-full px-4 text-[15px] font-semibold transition-colors duration-150 ${
-    on ? "bg-brand-tint text-brand" : "text-[#374151] hover:bg-app"
+    on ? "bg-brand-tint text-brand-text" : "text-text2 hover:bg-app"
   }`;
 const SUBTAB_CLASS = (on: boolean) =>
   `inline-flex min-h-10 items-center whitespace-nowrap rounded-full border px-3.5 text-sm font-semibold transition-colors duration-150 ${
@@ -583,7 +583,7 @@ function EnrollmentPaymentPanel({
               <button type="button" className={PAGER_BUTTON} onClick={() => setPeriodPage(currentPeriodPage - 1)} disabled={currentPeriodPage <= 1}>
                 Previous
               </button>
-              <span className="text-[13px] text-[#374151]">
+              <span className="text-[13px] text-text2">
                 Page {currentPeriodPage} of {periodPages}
               </span>
               <button type="button" className={PAGER_BUTTON} onClick={() => setPeriodPage(currentPeriodPage + 1)} disabled={currentPeriodPage >= periodPages}>
@@ -735,12 +735,12 @@ function PayAllRemainingDialog({
           </DField>
           <div className="col-span-full">
             <div className="mb-1.5 text-[13px] font-semibold text-ink">How it is applied</div>
-            <ul className="divide-y divide-border rounded-lg border border-border bg-[#FAFBFC] text-sm">
+            <ul className="divide-y divide-border rounded-lg border border-border bg-subtle-soft text-sm">
               {preview.allocations.map((allocation) => {
                 const period = byId.get(allocation.periodId)!;
                 return (
                   <li key={allocation.periodId} className="flex items-center justify-between gap-3 px-3 py-2">
-                    <span className="min-w-0 text-[#374151]">
+                    <span className="min-w-0 text-text2">
                       #{numberOf.get(allocation.periodId)} · due {formatDate(period.dueDate)}
                     </span>
                     <span className="font-semibold tabular-nums text-ink">{formatMoney(allocation.amountCents, currency)}</span>

@@ -1,6 +1,6 @@
 import { forwardRef, type AnchorHTMLAttributes, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
-import { color, radius, shadow, spacing } from "@/lib/ui/theme";
+import { cssColor as color, radius, shadow, spacing } from "@/lib/ui/theme";
 import { CountUpValue } from "./count-up-value";
 import { AlertDialog, AlertDialogCancel, AlertDialogContent, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { cn } from "@/lib/utils";
@@ -59,7 +59,7 @@ export function Card({
  * overdue/expiring/pending-approval count) — never applied decoratively,
  * matching DESIGN.md §1's "one meaning each" status discipline. */
 const STAT_ICON_TONES = {
-  brand: { bg: color.primaryBlueTint, fg: color.primaryBlue },
+  brand: { bg: color.primaryBlueTint, fg: color.brandText },
   success: { bg: color.statusGreenBg, fg: color.statusGreen },
   warning: { bg: color.statusAmberBg, fg: color.statusAmber },
   danger: { bg: color.statusRedBg, fg: color.statusRed },
@@ -306,7 +306,7 @@ export function ErrorMessage({ message }: { message: string }) {
       style={{
         color: color.statusRed,
         backgroundColor: color.statusRedBg,
-        border: `1px solid ${color.statusRed}33`,
+        border: `1px solid ${color.statusRedLine}`,
         borderRadius: radius.control,
         padding: `${spacing.xs} ${spacing.sm}`,
         fontSize: "0.85rem",
@@ -458,7 +458,7 @@ export function BackLink({ href, label }: { href: string; label: string }) {
   return (
     <Link
       href={href}
-      className="group mb-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold !text-brand no-underline hover:no-underline"
+      className="group mb-3 inline-flex min-h-11 items-center gap-1.5 text-sm font-semibold !text-brand-text no-underline hover:no-underline"
     >
       <svg
         aria-hidden="true"
@@ -600,7 +600,9 @@ const BUTTON_VARIANTS = {
    * the outlined `danger` variant (used by reversible actions like
    * Archive/Remove access) so a Delete button is never visually
    * confusable with one. */
-  dangerSolid: `${BUTTON_BASE} bg-danger text-white hover:bg-danger/90`,
+  // Fixed red (the light-mode danger colour) in both themes: dark mode's
+  // lighter danger red is for text and would not carry white text.
+  dangerSolid: `${BUTTON_BASE} bg-[#b91c1c] text-white hover:bg-[#b91c1c]/90`,
   /** `danger`'s positive mirror — same outlined-tint construction, green
    * instead of red. For Restore (Students/Courses/Batches/Programs/Exams/
    * Branches): previously styled as plain `secondary` (zero color), which
@@ -851,7 +853,7 @@ export function FormDialog({
           <AlertDialogTitle className="min-w-0 flex-1 text-lg font-bold leading-snug text-ink">{title}</AlertDialogTitle>
           <AlertDialogCancel
             aria-label="Close"
-            className="-mr-2.5 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border-0 bg-transparent text-[#374151] transition-colors duration-150 hover:bg-app"
+            className="-mr-2.5 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border-0 bg-transparent text-text2 transition-colors duration-150 hover:bg-app"
           >
             <Icon name="close" />
           </AlertDialogCancel>

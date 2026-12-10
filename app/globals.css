@@ -55,6 +55,33 @@
   --color-slate: #475569;
   --color-slate-bg: #f1f5f9;
 
+  /* Shades the screens use often, named so dark mode can swap them. Each
+     light value is the exact hex it replaced. */
+  --color-text2: #374151;
+  --color-text3: #4b5563;
+  --color-faint: #9ca3af;
+  --color-subtle: #eef0f3;
+  --color-subtle-soft: #fafbfc;
+  --color-subtle-mid: #f1f2f5;
+  /* Brand green as text, icon or line colour: in dark mode the fill green
+     (--color-brand) is too dark to read on dark surfaces. */
+  --color-brand-text: #3d5901;
+  --color-brand-tint-soft: #f7fae6;
+  --color-brand-tint-strong: #dce8a8;
+  --color-brand-tint-deep: #d6e49a;
+  --color-brand-line: #cbd6a6;
+  --color-danger-strong: #991b1b;
+  --color-danger-line: #fecaca;
+  --color-success-strong: #166534;
+  --color-success-line: #bbf7d0;
+  --color-warning-strong: #92400e;
+  --color-warning-line: #fde68a;
+  --color-info-strong: #1e40af;
+  --color-info-line: #bfdbfe;
+  /* Always-dark surfaces (landing footer, chart tooltips, skip link): the
+     same near-black in both themes, never overridden. */
+  --color-night: #111827;
+
   --radius-control: 8px;
   --radius-card: 12px;
 
@@ -206,16 +233,121 @@
 }
 
 /*
- * This product uses one fixed light palette everywhere (no dark-mode
- * variant has been designed) — every shared component hardcodes light
- * surface/text colors. create-next-app's default `prefers-color-scheme:
- * dark` flip (previously here) inverted only `body`'s background/foreground
- * while every component stayed light-on-light, which is exactly the
- * "almost completely white / low contrast" symptom on a system in dark
- * mode. Pinning color-scheme to light avoids that mismatch.
+ * Themes. The inline script in app/layout.tsx sets <html data-theme> to
+ * "light" or "dark" before the first paint, from the user's saved choice
+ * (lib/ui/theme-preference.ts). Light is the @theme palette above; dark
+ * overrides the same tokens with the Hirgal design's dark palette, so every
+ * token utility (bg-surface, text-ink, border-border, ...) follows.
+ *
+ * `.theme-light` re-applies the light palette to a subtree that must stay
+ * paper-white in dark mode (printable sheets, logo plates), and printing
+ * always uses the light palette.
  */
 :root {
   color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-app: #0f130b;
+  --color-surface: #171c12;
+  --color-border: #2c3424;
+  --color-border-strong: #3a4430;
+  --color-muted: #9aa290;
+  --color-ink: #e8ecdf;
+  --color-navy: #557a02;
+  --color-brand: #557a02;
+  --color-brand-hover: #6e8c02;
+  --color-brand-tint: #263212;
+  --color-success: #6ee7b7;
+  --color-success-bg: #0e2a20;
+  --color-warning: #fbbf24;
+  --color-warning-bg: #33280c;
+  --color-danger: #f87171;
+  --color-danger-bg: #3b1717;
+  --color-info: #93c5fd;
+  --color-info-bg: #14203a;
+  --color-slate: #c3c9b8;
+  --color-slate-bg: #20261a;
+  --color-text2: #c3c9b8;
+  --color-text3: #aeb5a3;
+  --color-faint: #7d8673;
+  --color-subtle: #20261a;
+  --color-subtle-soft: #1b2016;
+  --color-subtle-mid: #20261a;
+  --color-brand-text: #b8cf2e;
+  --color-brand-tint-soft: #1c240f;
+  --color-brand-tint-strong: #34451a;
+  --color-brand-tint-deep: #3d5020;
+  --color-brand-line: #3d5020;
+  --color-danger-strong: #fca5a5;
+  --color-danger-line: #5b2626;
+  --color-success-strong: #86efac;
+  --color-success-line: #1f5132;
+  --color-warning-strong: #fcd34d;
+  --color-warning-line: #5a4810;
+  --color-info-strong: #bfdbfe;
+  --color-info-line: #1e3a6b;
+  --shadow-card: 0 1px 3px 0 rgba(0, 0, 0, 0.4);
+  --shadow-card-hover: 0 4px 16px 0 rgba(0, 0, 0, 0.45);
+}
+/* Logos: colour version in light mode, white version in dark mode. */
+.theme-img-dark {
+  display: none;
+}
+:root[data-theme="dark"] .theme-img-light {
+  display: none;
+}
+:root[data-theme="dark"] .theme-img-dark {
+  display: block;
+}
+
+:root[data-theme="dark"] .theme-light,
+:root[data-theme="dark"] .theme-light * {
+  color-scheme: light;
+}
+:root[data-theme="dark"] .theme-light {
+  --color-app: #f7f8fa;
+  --color-surface: #ffffff;
+  --color-border: #e2e5ea;
+  --color-border-strong: #cbd5e1;
+  --color-muted: #6b7280;
+  --color-ink: #111827;
+  --color-navy: #3d5901;
+  --color-brand: #3d5901;
+  --color-brand-hover: #2c4100;
+  --color-brand-tint: #ecf2c1;
+  --color-success: #047857;
+  --color-success-bg: #ecfdf5;
+  --color-warning: #b45309;
+  --color-warning-bg: #fffbeb;
+  --color-danger: #b91c1c;
+  --color-danger-bg: #fef2f2;
+  --color-info: #1d4ed8;
+  --color-info-bg: #eff6ff;
+  --color-slate: #475569;
+  --color-slate-bg: #f1f5f9;
+  --color-text2: #374151;
+  --color-text3: #4b5563;
+  --color-faint: #9ca3af;
+  --color-subtle: #eef0f3;
+  --color-subtle-soft: #fafbfc;
+  --color-subtle-mid: #f1f2f5;
+  --color-brand-text: #3d5901;
+  --color-brand-tint-soft: #f7fae6;
+  --color-brand-tint-strong: #dce8a8;
+  --color-brand-tint-deep: #d6e49a;
+  --color-brand-line: #cbd6a6;
+  --color-danger-strong: #991b1b;
+  --color-danger-line: #fecaca;
+  --color-success-strong: #166534;
+  --color-success-line: #bbf7d0;
+  --color-warning-strong: #92400e;
+  --color-warning-line: #fde68a;
+  --color-info-strong: #1e40af;
+  --color-info-line: #bfdbfe;
+  --shadow-card: 0 1px 3px 0 rgba(15, 23, 42, 0.06);
+  --shadow-card-hover: 0 4px 16px 0 rgba(15, 23, 42, 0.1);
+  color: var(--color-ink);
 }
 
 html {
@@ -341,7 +473,7 @@ html {
     border-color 0.18s ease;
 }
 .dd-lift:hover {
-  border-color: #cbd6a6;
+  border-color: var(--color-brand-line);
   box-shadow: 0 6px 18px rgba(17, 24, 39, 0.08);
 }
 .dd-chart {
@@ -514,7 +646,7 @@ html {
   margin-top: -2px;
   padding: 6px 12px;
   border-radius: 8px;
-  background: var(--color-ink);
+  background: var(--color-night);
   color: #fff;
   font-size: 13px;
   font-weight: 500;
@@ -573,7 +705,7 @@ html {
   .rt-600 .rt tr {
     padding: 6px 18px 10px;
     background: var(--color-surface);
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--color-border);
     border-radius: 16px;
     box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 8px 20px -14px rgba(17, 24, 39, 0.2);
   }
@@ -583,7 +715,7 @@ html {
     gap: 12px;
     padding: 11px 0;
     border: 0;
-    border-top: 1px solid #f0f1f4;
+    border-top: 1px solid var(--color-subtle-mid);
   }
   .rt-600 .rt td:first-child { border-top: 0; padding: 10px 0 12px; }
   .rt-600 .rt td[data-label]:not(:first-child)::before {
@@ -605,7 +737,7 @@ html {
   .rt-760 .rt tr {
     padding: 6px 18px 10px;
     background: var(--color-surface);
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--color-border);
     border-radius: 16px;
     box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 8px 20px -14px rgba(17, 24, 39, 0.2);
   }
@@ -615,7 +747,7 @@ html {
     gap: 12px;
     padding: 11px 0;
     border: 0;
-    border-top: 1px solid #f0f1f4;
+    border-top: 1px solid var(--color-subtle-mid);
   }
   .rt-760 .rt td:first-child { border-top: 0; padding: 10px 0 12px; }
   .rt-760 .rt td[data-label]:not(:first-child)::before {
@@ -637,7 +769,7 @@ html {
   .rt-900 .rt tr {
     padding: 6px 18px 10px;
     background: var(--color-surface);
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--color-border);
     border-radius: 16px;
     box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 8px 20px -14px rgba(17, 24, 39, 0.2);
   }
@@ -647,7 +779,7 @@ html {
     gap: 12px;
     padding: 11px 0;
     border: 0;
-    border-top: 1px solid #f0f1f4;
+    border-top: 1px solid var(--color-subtle-mid);
   }
   .rt-900 .rt td:first-child { border-top: 0; padding: 10px 0 12px; }
   .rt-900 .rt td[data-label]:not(:first-child)::before {
@@ -669,7 +801,7 @@ html {
   .rt-1040 .rt tr {
     padding: 6px 18px 10px;
     background: var(--color-surface);
-    border: 1px solid #e5e7eb;
+    border: 1px solid var(--color-border);
     border-radius: 16px;
     box-shadow: 0 1px 2px rgba(17, 24, 39, 0.04), 0 8px 20px -14px rgba(17, 24, 39, 0.2);
   }
@@ -679,7 +811,7 @@ html {
     gap: 12px;
     padding: 11px 0;
     border: 0;
-    border-top: 1px solid #f0f1f4;
+    border-top: 1px solid var(--color-subtle-mid);
   }
   .rt-1040 .rt td:first-child { border-top: 0; padding: 10px 0 12px; }
   .rt-1040 .rt td[data-label]:not(:first-child)::before {

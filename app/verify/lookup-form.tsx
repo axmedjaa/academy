@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { PrimaryButton } from "@/lib/ui/auth-components";
-import { color, radius, spacing } from "@/lib/ui/theme";
+import { cssColor as color, radius, spacing } from "@/lib/ui/theme";
 
 /**
  * Stitch's `verify_certificate/code.html` frames this route as a "Registry

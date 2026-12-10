@@ -89,7 +89,7 @@ export function BooksNavFrame({ section, right }: { section: BooksSection; right
                 aria-current={on ? "page" : undefined}
                 className={`flex h-[52px] items-center gap-2 border-b-[3px] px-[18px] text-base font-semibold !no-underline transition-colors duration-150 hover:!no-underline ${
                   end ? "ml-auto" : ""
-                } ${on ? "border-brand !text-brand" : "border-transparent !text-[#4B5563] hover:!text-ink"}`}
+                } ${on ? "border-brand !text-brand-text" : "border-transparent !text-text3 hover:!text-ink"}`}
               >
                 {end && <Icon name="bar_chart" width={18} height={18} />}
                 {t.label}
@@ -161,7 +161,7 @@ export function HeroActions({ can }: { can: NavPermissions }) {
           onClick={a.run}
           className={`flex min-h-[74px] min-w-0 items-center gap-3.5 rounded-[14px] px-4 py-3.5 text-left transition-colors duration-150 ${
             a.gold
-              ? "border-0 bg-[#A9BF03] text-ink shadow-[0_2px_10px_rgba(0,0,0,0.18)] hover:bg-[#BCD21A]"
+              ? "border-0 bg-[#A9BF03] text-night shadow-[0_2px_10px_rgba(0,0,0,0.18)] hover:bg-[#BCD21A]"
               : "border border-white/25 bg-white/[0.08] text-white hover:bg-white/[0.16]"
           }`}
         >

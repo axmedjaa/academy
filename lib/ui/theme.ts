@@ -53,6 +53,43 @@ export const color = {
   statusSlateBg: "#F1F5F9",
 } as const;
 
+/**
+ * The same palette as CSS variables, for on-screen inline styles: these
+ * follow the light/dark theme (app/globals.css). Use `color` (plain hex)
+ * only where a CSS variable can't work: the certificate PDF, emails, or a
+ * hex string with an alpha suffix appended.
+ */
+export const cssColor = {
+  primaryNavy: "var(--color-brand)",
+  primaryBlue: "var(--color-brand)",
+  primaryBlueHover: "var(--color-brand-hover)",
+  primaryBlueTint: "var(--color-brand-tint)",
+  /** Brand green for text, links and icons (readable in both themes). */
+  brandText: "var(--color-brand-text)",
+  accentGold: "var(--color-accent-gold)",
+  bg: "var(--color-app)",
+  card: "var(--color-surface)",
+  border: "var(--color-border)",
+  borderStrong: "var(--color-border-strong)",
+  textMuted: "var(--color-muted)",
+  text: "var(--color-ink)",
+  statusGray: "var(--color-muted)",
+  statusGrayBg: "var(--color-slate-bg)",
+  statusAmber: "var(--color-warning)",
+  statusAmberBg: "var(--color-warning-bg)",
+  statusAmberLine: "var(--color-warning-line)",
+  statusGreen: "var(--color-success)",
+  statusGreenBg: "var(--color-success-bg)",
+  statusGreenLine: "var(--color-success-line)",
+  statusRed: "var(--color-danger)",
+  statusRedBg: "var(--color-danger-bg)",
+  statusRedLine: "var(--color-danger-line)",
+  statusBlue: "var(--color-info)",
+  statusBlueBg: "var(--color-info-bg)",
+  statusSlate: "var(--color-slate)",
+  statusSlateBg: "var(--color-slate-bg)",
+} as const;
+
 export const spacing = {
   xxs: "0.25rem",
   xs: "0.5rem",

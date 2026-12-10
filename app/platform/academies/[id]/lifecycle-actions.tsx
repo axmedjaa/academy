@@ -99,11 +99,11 @@ export function LifecycleActions({
   const [acting, setActing] = useState<Kind | null>(null);
 
   if (academyClosed) {
-    return <p className="text-sm text-[#374151]">This academy is permanently closed. No lifecycle actions are available.</p>;
+    return <p className="text-sm text-text2">This academy is permanently closed. No lifecycle actions are available.</p>;
   }
 
   if (subscriptionStatus === null) {
-    return <p className="text-sm text-[#374151]">This academy has no subscription yet. Lifecycle actions become available once one is created.</p>;
+    return <p className="text-sm text-text2">This academy has no subscription yet. Lifecycle actions become available once one is created.</p>;
   }
 
   const canActivate = ACTIVATE_SOURCES.has(subscriptionStatus);
@@ -142,9 +142,9 @@ export function LifecycleActions({
               onSuccess={() => router.refresh()}
             />
             {checklistSatisfied ? (
-              <span className="text-xs text-[#374151]">Every onboarding item is done.</span>
+              <span className="text-xs text-text2">Every onboarding item is done.</span>
             ) : (
-              <span className="text-xs text-[#374151]">Not yet: {checklistUnmetReasons.join(" ")}</span>
+              <span className="text-xs text-text2">Not yet: {checklistUnmetReasons.join(" ")}</span>
             )}
           </li>
         )}
@@ -153,7 +153,7 @@ export function LifecycleActions({
             <button type="button" className={COPY[kind].danger && kind !== "cancel" ? ROW_BTN_DANGER : ROW_BTN} onClick={() => setActing(kind)}>
               {COPY[kind].label}
             </button>
-            <span className="text-xs text-[#374151]">{COPY[kind].hint}</span>
+            <span className="text-xs text-text2">{COPY[kind].hint}</span>
           </li>
         ))}
       </ul>

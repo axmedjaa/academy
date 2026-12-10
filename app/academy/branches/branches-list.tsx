@@ -94,7 +94,7 @@ export function BranchesList({ branches, canManage, canManageStructure, allBranc
                   <span className="inline-flex flex-wrap items-center gap-2">
                     <Link
                       href={`/academy/branches/${branch.id}`}
-                      className="inline-flex min-h-11 items-center !text-brand no-underline hover:underline"
+                      className="inline-flex min-h-11 items-center !text-brand-text no-underline hover:underline"
                     >
                       {branch.name}
                     </Link>
@@ -141,7 +141,7 @@ export function BranchesList({ branches, canManage, canManageStructure, allBranc
               {comparison.map((row) => (
                 <tr key={row.branchId} className={trHover}>
                   <td className={`${rtTd} font-semibold`} data-label="Branch">
-                    <Link href={`/academy/branches/${row.branchId}`} className="!text-brand no-underline hover:underline">
+                    <Link href={`/academy/branches/${row.branchId}`} className="!text-brand-text no-underline hover:underline">
                       {row.name}
                     </Link>
                     {row.isMain && <span className="ml-2 text-xs font-normal text-muted">Main Branch</span>}

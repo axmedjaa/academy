@@ -8,7 +8,7 @@ import {
   type AcceptInvitationState,
 } from "@/lib/academies/staff-invitation-actions";
 import { ErrorBanner, PrimaryButton, fieldInputStyle, fieldLabelStyle, formColumnStyle } from "@/lib/ui/auth-components";
-import { color } from "@/lib/ui/theme";
+import { cssColor as color } from "@/lib/ui/theme";
 
 const initialState: AcceptInvitationState = { ok: false };
 

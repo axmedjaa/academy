@@ -287,11 +287,11 @@ export function ProgramEnrollmentCard({
     <Section className="mb-6">
       <div className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div className="min-w-0">
-          <div className="text-xs font-bold uppercase tracking-[0.08em] text-brand">Complete program</div>
+          <div className="text-xs font-bold uppercase tracking-[0.08em] text-brand-text">Complete program</div>
           <h2 className="text-lg font-semibold text-ink">{enrollment.programName}</h2>
           <p className="text-[13px] text-muted">
             Batch{" "}
-            <Link href={`/academy/batches/${enrollment.batchId}`} className="font-semibold !text-brand no-underline hover:underline">
+            <Link href={`/academy/batches/${enrollment.batchId}`} className="font-semibold !text-brand-text no-underline hover:underline">
               {enrollment.batchName}
             </Link>{" "}
             ({enrollment.batchCode}) · enrolled {formatDate(enrollment.enrolledAt)}
@@ -440,7 +440,7 @@ export function ProgramEnrollmentCard({
                     </td>
                     <td className={rtTd} data-label="Receipt">
                       {payment.receiptId ? (
-                        <Link href={`/academy/receipts/${payment.receiptId}`} target="_blank" className="font-semibold !text-brand no-underline hover:underline">
+                        <Link href={`/academy/receipts/${payment.receiptId}`} target="_blank" className="font-semibold !text-brand-text no-underline hover:underline">
                           {payment.receiptNumber}
                         </Link>
                       ) : (
