@@ -83,7 +83,7 @@ export function SocialLinks({ contact, tone = "light" }: { contact: PublicContac
   if (contact.socials.length === 0) return null;
   const style =
     tone === "dark"
-      ? "border-text2 !text-border hover:border-accent-gold hover:!text-white"
+      ? "border-[#374151] !text-[#E5E7EB] hover:border-accent-gold hover:!text-white"
       : "border-border bg-surface !text-brand-text hover:border-brand hover:bg-brand-tint";
   return (
     <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
@@ -378,7 +378,7 @@ export function ContactSection({ contact, preview = false }: { contact: PublicCo
 /** The footer's contact column: configured details and social links. */
 export function FooterContact({ contact }: { contact: PublicContactSettings }) {
   const lines: ReactNode[] = [];
-  const footLink = "!text-border no-underline hover:!text-white hover:!underline [overflow-wrap:anywhere]";
+  const footLink = "!text-[#E5E7EB] no-underline hover:!text-white hover:!underline [overflow-wrap:anywhere]";
   if (contact.supportEmail)
     lines.push(
       <a key="email" href={`mailto:${contact.supportEmail}`} className={footLink}>
@@ -399,7 +399,7 @@ export function FooterContact({ contact }: { contact: PublicContactSettings }) {
     );
   if (contact.officeAddress)
     lines.push(
-      <address key="address" className="whitespace-pre-line text-faint not-italic">
+      <address key="address" className="whitespace-pre-line text-[#9CA3AF] not-italic">
         {contact.officeAddress}
       </address>,
     );

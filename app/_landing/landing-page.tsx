@@ -7,6 +7,7 @@ import { Dialog as DialogPrimitive } from "radix-ui";
 import type { LandingPlan } from "@/lib/marketing/landing";
 import { PLAN_FEATURES, PLAN_LIMITS, formatLimit } from "@/lib/subscriptions/plan-catalog";
 import type { PublicContactSettings } from "@/lib/marketing/website-settings-schema";
+import { ThemeToggleButton } from "@/components/ui/theme-toggle-button";
 import { formatMoneyHeadline } from "@/lib/ui/money";
 import { ContactForm, ContactSection, FooterContact } from "./contact-section";
 import styles from "./landing.module.css";
@@ -316,6 +317,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
             ))}
           </nav>
           <div className="hidden items-center gap-3 min-[900px]:flex">
+            <ThemeToggleButton />
             <Link
               href={signIn.href}
               className="inline-flex h-[42px] items-center rounded-full border border-brand px-5 text-sm font-semibold !text-brand-text no-underline transition-colors duration-200 hover:bg-brand-tint"
@@ -368,6 +370,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
                 {link.label}
               </a>
             ))}
+            <ThemeToggleButton variant="row" className="border-b border-subtle-mid" />
             <Link href={signIn.href} className="px-1 py-3.5 text-base font-semibold !text-brand-text no-underline">
               {signIn.label}
             </Link>
@@ -831,7 +834,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
               <div className="inline-block rounded-[10px] bg-white px-3.5 py-2.5">
                 <Image src="/hirgal-logo.png" alt="Hirgal" width={82} height={30} className="h-[30px] w-auto" />
               </div>
-              <p className="mt-[18px] mb-[22px] text-[15px] leading-[1.65] text-faint">
+              <p className="mt-[18px] mb-[22px] text-[15px] leading-[1.65] text-[#9CA3AF]">
                 Academy management for training academies: students, courses, batches, fee records, staff, and certificates in
                 one organized system.
               </p>
@@ -847,7 +850,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
               <div className="mb-4 text-xs font-semibold tracking-[0.1em] text-accent-gold uppercase">Explore</div>
               <div className="grid gap-3 text-[15px]">
                 {nav.slice(1).map((link) => (
-                  <a key={link.href} href={link.href} className="!text-border no-underline hover:!text-white hover:!underline">
+                  <a key={link.href} href={link.href} className="!text-[#E5E7EB] no-underline hover:!text-white hover:!underline">
                     {link.label}
                   </a>
                 ))}
@@ -856,11 +859,11 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
             <nav aria-label="Account">
               <div className="mb-4 text-xs font-semibold tracking-[0.1em] text-accent-gold uppercase">Account</div>
               <div className="grid gap-3 text-[15px]">
-                <Link href={signIn.href} className="!text-border no-underline hover:!text-white hover:!underline">
+                <Link href={signIn.href} className="!text-[#E5E7EB] no-underline hover:!text-white hover:!underline">
                   {signIn.label}
                 </Link>
                 {showContact && (
-                  <a href="#contact" className="!text-border no-underline hover:!text-white hover:!underline">
+                  <a href="#contact" className="!text-[#E5E7EB] no-underline hover:!text-white hover:!underline">
                     Contact us
                   </a>
                 )}
@@ -868,7 +871,7 @@ export function LandingPage({ consoleHref, contact, showContact, plans, year }: 
             </nav>
             <FooterContact contact={contact} />
           </div>
-          <div className="mt-12 flex flex-wrap justify-between gap-x-6 gap-y-3 border-t border-text2 pt-5 text-[13px] text-faint">
+          <div className="mt-12 flex flex-wrap justify-between gap-x-6 gap-y-3 border-t border-[#374151] pt-5 text-[13px] text-[#9CA3AF]">
             <span>© {year} Hirgal</span>
             <span>Academies are reviewed before activation.</span>
           </div>
