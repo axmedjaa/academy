@@ -15,7 +15,7 @@ import {
   FEE_INTERVAL_MONTHS_OPTIONS,
   feePeriods,
   paymentAllocations,
-  SCHOLARSHIP_KINDS,
+  SELECTABLE_SCHOLARSHIP_KINDS,
   staffProfiles,
   students,
   type ScholarshipKind,
@@ -644,8 +644,8 @@ export const enrollStudentSchema = z
       .optional()
       .transform((ids) => [...new Set(ids ?? [])]),
     /** Migration 0057. "full" = free: no fee plan at all (paymentPlan is
-     * ignored). "partial" = the plan's discount is a scholarship. */
-    scholarship: z.enum(SCHOLARSHIP_KINDS).optional(),
+     * ignored). Partial scholarships are no longer offered: use a discount. */
+    scholarship: z.enum(SELECTABLE_SCHOLARSHIP_KINDS).optional(),
     /** Applied to each course: the total fee per course and its
      * installments. Required unless the scholarship is "full". */
     paymentPlan: paymentPlanSchema.optional(),
@@ -654,8 +654,6 @@ export const enrollStudentSchema = z
     if (data.scholarship === "full") return;
     if (!data.paymentPlan) {
       ctx.addIssue({ code: "custom", path: ["paymentPlan"], message: "Enter the course fee and payment plan." });
-    } else if (data.scholarship === "partial" && !(data.paymentPlan.discountCents && data.paymentPlan.discountCents > 0)) {
-      ctx.addIssue({ code: "custom", path: ["paymentPlan", "discountCents"], message: "Enter the scholarship amount taken off the fee." });
     }
   });
 

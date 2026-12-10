@@ -910,13 +910,38 @@ describe("scholarships, Change fee and the registration note (migration 0057)", 
     expect(listed.rows[0]).toMatchObject({ kind: "program", scholarship: "full", status: "paid", schedule: null });
   });
 
-  it("a partial scholarship needs an amount off the fee and is recorded", async () => {
+  it("partial scholarships are no longer accepted; part of the fee off is a discount", async () => {
     const studentId = await newStudent(f);
-    expect((await enroll(f, studentId, { scholarship: "partial", discountCents: 0 })).ok).toBe(false);
-    const enrolled = await enroll(f, studentId, { scholarship: "partial", discountCents: 12_000 });
+    // "partial" is outside the input type now; the cast checks the server refuses it.
+    expect((await enroll(f, studentId, { scholarship: "partial" as never, discountCents: 12_000 })).ok).toBe(false);
+    const course = await enrollStudentInBatch(f.owner, {
+      batchId: f.courseBatchId,
+      studentId,
+      courseIds: [f.courseBatchCourseId],
+      scholarship: "partial" as never,
+      paymentPlan: { intervalMonths: 1, amountCents: 12_000, discountCents: 3_000, anchorDate: "2026-10-01" },
+    });
+    expect(course.ok).toBe(false);
+    const enrolled = await enroll(f, studentId, { discountCents: 12_000 });
     if (!enrolled.ok) throw new Error(enrolled.error.message);
-    expect(enrolled.enrollment.scholarship).toBe("partial");
+    expect(enrolled.enrollment.scholarship).toBeNull();
     expect(enrolled.finalFeeCents).toBe(36_000);
+  });
+
+  it("Change fee turns an older partial scholarship into a plain discount", async () => {
+    const studentId = await newStudent(f);
+    const enrolled = await enroll(f, studentId, { discountCents: 12_000, installments: 1 });
+    if (!enrolled.ok) throw new Error(enrolled.error.message);
+    // Saved as partial before partial scholarships were removed.
+    await db.update(programEnrollments).set({ scholarship: "partial" }).where(eq(programEnrollments.id, enrolled.enrollment.id));
+    const target = { kind: "program" as const, programEnrollmentId: enrolled.enrollment.id };
+    const base = { target, feeCents: 48_000, discountCents: 12_000, installments: 1 };
+    expect((await changeFeePlan(f.owner, { ...base, scholarship: "partial" as never })).ok).toBe(false);
+    const changed = await changeFeePlan(f.owner, { ...base, scholarship: "none" });
+    if (!changed.ok) throw new Error(changed.error.message);
+    const [row] = await db.select().from(programEnrollments).where(eq(programEnrollments.id, enrolled.enrollment.id));
+    expect(row.scholarship).toBeNull();
+    expect(await billingOf(f, studentId)).toMatchObject({ finalFeeCents: 36_000 });
   });
 
   it("a full-scholarship course enrollment has no fee plan", async () => {
@@ -992,7 +1017,7 @@ describe("scholarships, Change fee and the registration note (migration 0057)", 
     });
     if (!enrolled.ok) throw new Error(enrolled.error.message);
     const target = { kind: "course" as const, enrollmentId: enrolled.enrollment.id };
-    const changed = await changeFeePlan(f.owner, { target, scholarship: "partial", feeCents: 12_000, discountCents: 3_000, installments: 3 });
+    const changed = await changeFeePlan(f.owner, { target, scholarship: "none", feeCents: 12_000, discountCents: 3_000, installments: 3 });
     if (!changed.ok) throw new Error(changed.error.message);
 
     const listed = await listFeePeriodsForEnrollment(f.owner, enrolled.enrollment.id);
@@ -1005,7 +1030,7 @@ describe("scholarships, Change fee and the registration note (migration 0057)", 
     const [schedule] = await db.select().from(enrollmentFeeSchedules).where(eq(enrollmentFeeSchedules.enrollmentId, enrolled.enrollment.id));
     expect(schedule).toMatchObject({ amountCents: 9_000, discountCents: 3_000, intervalMonths: 3, anchorDate: "2026-10-01" });
     const [row] = await db.select().from(batchEnrollments).where(eq(batchEnrollments.id, enrolled.enrollment.id));
-    expect(row.scholarship).toBe("partial");
+    expect(row.scholarship).toBeNull();
   });
 
   it("Change fee refuses a program's own course (the fee is on the program)", async () => {

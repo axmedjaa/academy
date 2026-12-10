@@ -85,9 +85,9 @@ const method = z.enum(["cash", "mobile_money", "bank_transfer"]);
 /** One money line (a course or the program): fee, discount, plan, and what
  * was paid now. Final fee = fee − discount; outstanding = final − paid. */
 const moneyLine = {
-  /** Migration 0057: "full" = free (no fee plan), "partial" = the discount
-   * is a scholarship. */
-  scholarship: z.enum(["none", "partial", "full"]).default("none"),
+  /** Migration 0057: "full" = free (no fee plan). Partial scholarships are
+   * no longer offered: part of the fee off is a discount. */
+  scholarship: z.enum(["none", "full"]).default("none"),
   feeCents: z.number().int().nonnegative("Enter the fee."),
   discountCents: cents("Discount"),
   installments,
@@ -95,7 +95,7 @@ const moneyLine = {
   method: method.optional(),
 };
 function checkMoney(
-  line: { scholarship: "none" | "partial" | "full"; feeCents: number; discountCents: number; paidCents: number; method?: string },
+  line: { scholarship: "none" | "full"; feeCents: number; discountCents: number; paidCents: number; method?: string },
   ctx: z.RefinementCtx,
   what: string,
 ) {
@@ -105,8 +105,6 @@ function checkMoney(
   }
   if (line.feeCents <= 0) {
     ctx.addIssue({ code: "custom", message: `${what}: enter the fee.` });
-  } else if (line.scholarship === "partial" && line.discountCents <= 0) {
-    ctx.addIssue({ code: "custom", message: `${what}: enter the scholarship amount taken off the fee.` });
   } else if (line.discountCents >= line.feeCents) {
     ctx.addIssue({ code: "custom", message: `${what}: the discount must be less than the fee.` });
   } else if (line.paidCents > line.feeCents - line.discountCents) {

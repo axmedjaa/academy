@@ -69,7 +69,9 @@ const targetSchema = z.discriminatedUnion("kind", [
 export const changeFeePlanSchema = z
   .object({
     target: targetSchema,
-    scholarship: z.enum(["none", "partial", "full"]),
+    // Partial scholarships are no longer offered (a discount instead); an
+    // enrollment saved as partial before becomes "none" when its fee changes.
+    scholarship: z.enum(["none", "full"]),
     /** The fee before discount (ignored for a full scholarship). */
     feeCents: z.number().int("Enter the fee in whole cents.").nonnegative("The fee can't be negative.").default(0),
     discountCents: z.number().int("Enter the discount in whole cents.").nonnegative("The discount can't be negative.").default(0),
@@ -83,10 +85,8 @@ export const changeFeePlanSchema = z
       ctx.addIssue({
         code: "custom",
         path: ["discountCents"],
-        message: data.scholarship === "partial" ? "The scholarship must be less than the fee. Choose Full scholarship for free." : "The discount must be less than the fee.",
+        message: "The discount must be less than the fee.",
       });
-    } else if (data.scholarship === "partial" && data.discountCents <= 0) {
-      ctx.addIssue({ code: "custom", path: ["discountCents"], message: "Enter the scholarship amount taken off the fee." });
     }
   });
 
