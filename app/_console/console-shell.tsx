@@ -5,6 +5,7 @@ import Link from "next/link";
 import { MonitorIcon, MoonIcon, SunIcon } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { BrandMark, Icon } from "@/app/academy/_shell/icons";
+import { ThemeToggleButton } from "@/components/ui/theme-toggle-button";
 import { signOut } from "@/lib/auth/actions";
 import { markNotificationReadAction, markNotificationsReadAction } from "@/lib/notifications/list-notifications-actions";
 import { NETWORK_ERROR_MESSAGE } from "@/lib/ui/guard-action";
@@ -463,6 +464,11 @@ export function ConsoleShell({
             </button>
           )}
           {!data.search && <div className="flex-1 sm:hidden" />}
+
+          {/* Same one-click switch as the public website. Hidden on phones,
+              where the header has no room: Theme in the account menu covers
+              it there (and also offers System). */}
+          <ThemeToggleButton className="!h-10 !w-10 max-sm:!hidden" />
 
           <NotificationBell
             open={bellOpen}
