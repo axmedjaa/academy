@@ -389,49 +389,32 @@ export function Icon({ name, ...props }: { name: string } & IconProps) {
   return <Render {...props} />;
 }
 
-/** The real Dardar "D" mark (`public/dardar-mark.png`, supplied source
- * asset — burgundy/gold on transparent, not redrawn or approximated),
- * shared by both shells' sidebar header and collapsed rail. The source PNG
- * is a fixed-color raster (~1.93:1 wide, speed-lines extending left of the
- * "D"), so unlike the old inline-SVG placeholder it can no longer be
- * recolored per shell via a `fill` prop — `onDark` instead adds a small
- * white backdrop plate (mirroring the reference brand image's own white
- * badge-circle treatment) ONLY where the mark sits directly on the
- * Platform shell's burgundy sidebar (`color.primaryNavy`), where the
- * unmodified burgundy mark was verified too low-contrast to read on its
- * own. On a light surface (the console shell's light sidebar) the mark is used as-is,
- * no plate. `alt` defaults to "" (decorative) because every current call
- * site already sits inside an aria-labeled button or next to visible
- * "Dardar" text — pass a real `alt` only for a future standalone usage
- * with no adjacent accessible name. */
+/** Hirgal brand images, trimmed from the supplied artwork (transparent
+ * background, fixed colours, for light surfaces):
+ * - "wordmark": `public/hirgal-logo.png`, the full "Hirgal" logo (716×262).
+ * - "mark": `public/hirgal-mark.png`, the "Hi" monogram (234×201), for the
+ *   collapsed sidebar rail and small identity tiles.
+ * `size` is the rendered height in px. `alt` defaults to "" (decorative)
+ * because every call site sits inside a labelled link or button. */
+const BRAND_IMAGES = {
+  wordmark: { src: "/hirgal-logo.png", ratio: 716 / 262 },
+  mark: { src: "/hirgal-mark.png", ratio: 234 / 201 },
+} as const;
+
 export function BrandMark({
   size = 36,
-  onDark = false,
+  variant = "mark",
   alt = "",
+  className,
 }: {
   size?: number;
-  onDark?: boolean;
+  variant?: keyof typeof BRAND_IMAGES;
   alt?: string;
+  className?: string;
 }) {
-  const MARK_ASPECT_RATIO = 1046 / 542;
-  const width = Math.round(size * MARK_ASPECT_RATIO);
-  const img = (
-    // eslint-disable-next-line @next/next/no-img-element -- this codebase renders every image via a plain <img> (see student-avatar.tsx), no next/image usage anywhere
-    <img src="/dardar-mark.png" alt={alt} width={width} height={size} style={{ display: "block" }} />
-  );
-  if (!onDark) return img;
+  const { src, ratio } = BRAND_IMAGES[variant];
   return (
-    <span
-      style={{
-        display: "inline-flex",
-        alignItems: "center",
-        justifyContent: "center",
-        backgroundColor: "#FFFFFF",
-        borderRadius: 8,
-        padding: Math.round(size * 0.14),
-      }}
-    >
-      {img}
-    </span>
+    // eslint-disable-next-line @next/next/no-img-element -- this codebase renders every image via a plain <img> (see student-avatar.tsx), no next/image usage anywhere
+    <img src={src} alt={alt} width={Math.round(size * ratio)} height={size} className={`block shrink-0 ${className ?? ""}`} />
   );
 }

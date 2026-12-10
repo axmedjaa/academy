@@ -16,8 +16,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: "Dardar School System",
-  description: "Dardar School System — multi-tenant academy management platform.",
+  title: "Hirgal",
+  description: "Hirgal — multi-tenant academy management platform.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

@@ -13,7 +13,7 @@ import { DesignDialog, DialogBody } from "@/app/academy/_shell/design-form";
 
 /** Cover tints, repeated in card order (design `CV`). */
 const COVERS = [
-  { cover: "bg-[#F9E8EC]", ink: "bg-[#850019]" },
+  { cover: "bg-[#ECF2C1]", ink: "bg-[#3D5901]" },
   { cover: "bg-[#FEF3C7]", ink: "bg-[#C2760A]" },
   { cover: "bg-[#E6F0FD]", ink: "bg-[#1D4ED8]" },
   { cover: "bg-[#E7F6EC]", ink: "bg-[#15803D]" },
@@ -76,7 +76,7 @@ export function ResourceGrid({ resources, canManage }: { resources: ResourceReco
               <a
                 href={downloadHref(resource.id)}
                 aria-label={`Download ${resource.name}`}
-                className="inline-flex h-11 items-center rounded-full bg-[linear-gradient(135deg,#F5B638,#F08A24)] px-3.5 text-[13px] font-bold !text-ink shadow-[0_4px_10px_rgba(240,138,36,0.35)] transition-[filter] duration-150 hover:no-underline hover:brightness-105"
+                className="inline-flex h-11 items-center rounded-full bg-[linear-gradient(135deg,#A9BF03,#D6E49A)] px-3.5 text-[13px] font-bold !text-ink shadow-[0_4px_10px_rgba(110,140,2,0.35)] transition-[filter] duration-150 hover:no-underline hover:brightness-105"
               >
                 Download
               </a>

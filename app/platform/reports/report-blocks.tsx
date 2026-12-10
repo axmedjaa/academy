@@ -21,15 +21,15 @@ export const CARD_TITLE = "text-base font-semibold tracking-[-0.005em] text-[#11
 export const CARD_SUB = "mt-0.5 text-[13px] text-[#4B5563]";
 
 /** Burgundy-to-gold rule used on the header and every section heading. */
-export const BRAND_RULE = "linear-gradient(90deg,#850019 0 72%,#F5B638 72% 100%)";
+export const BRAND_RULE = "linear-gradient(90deg,#3D5901 0 72%,#A9BF03 72% 100%)";
 
 export const PCT_PILL =
   "min-w-[44px] rounded-md border border-[#E2E5EA] bg-[#F7F8FA] px-1.5 py-px text-center text-xs tabular-nums";
 
 export const SECONDARY_BTN =
-  "inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border border-[#CBD5E1] bg-white px-4 text-sm font-semibold text-[#111827] transition-colors duration-150 hover:border-[#850019] hover:bg-[#FCF5F6] hover:text-[#850019] disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border border-[#CBD5E1] bg-white px-4 text-sm font-semibold text-[#111827] transition-colors duration-150 hover:border-[#3D5901] hover:bg-[#FCF5F6] hover:text-[#3D5901] disabled:cursor-not-allowed disabled:opacity-50";
 
-export const HATCH = "repeating-linear-gradient(135deg,#F9E8EC 0 3px,#fff 3px 6px)";
+export const HATCH = "repeating-linear-gradient(135deg,#ECF2C1 0 3px,#fff 3px 6px)";
 
 /* ------------------------------------------------------------------ */
 /* Formatting                                                          */
@@ -158,7 +158,7 @@ export function PillGroup<T extends string>({
             onClick={() => !on && onChange(option.value)}
             className={`min-w-0 whitespace-nowrap px-2.5 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed ${
               asTabs ? "min-h-10 rounded-[9px]" : "h-9 flex-auto rounded-lg tracking-[0.01em] tabular-nums"
-            } ${on ? "bg-[#850019] text-white shadow-[0_1px_3px_rgba(133,0,25,.35)]" : "text-[#374151] hover:bg-[#E5E7EB]"}`}
+            } ${on ? "bg-[#3D5901] text-white shadow-[0_1px_3px_rgba(61,89,1,.35)]" : "text-[#374151] hover:bg-[#E5E7EB]"}`}
           >
             {option.label}
           </button>
@@ -225,7 +225,7 @@ export function BarRow({
         {label}
       </span>
       <span className="block h-2 rounded bg-[#F1F3F6]">
-        <span className="block h-2 rounded bg-[#850019]" style={{ width }} />
+        <span className="block h-2 rounded bg-[#3D5901]" style={{ width }} />
       </span>
       <span className="text-right font-semibold tabular-nums text-[#111827]">{n.toLocaleString("en-US")}</span>
       <span className={PCT_PILL}>{pct(n, total)}</span>
@@ -339,12 +339,12 @@ export function TrendChart({
       <svg viewBox={`0 0 ${W} ${H}`} width="100%" role="img" aria-label={ariaLabel} className="block h-auto max-w-full">
         <defs>
           <linearGradient id={barId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#A3203A" />
-            <stop offset="1" stopColor="#850019" />
+            <stop offset="0" stopColor="#6E8C02" />
+            <stop offset="1" stopColor="#3D5901" />
           </linearGradient>
           <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#850019" stopOpacity=".3" />
-            <stop offset="1" stopColor="#850019" stopOpacity="0" />
+            <stop offset="0" stopColor="#3D5901" stopOpacity=".3" />
+            <stop offset="1" stopColor="#3D5901" stopOpacity="0" />
           </linearGradient>
         </defs>
         {grid.map((g) => (
@@ -356,29 +356,29 @@ export function TrendChart({
           <>
             <path d={area} fill={`url(#${gradId})`} />
             {pts2 && (
-              <path d={smooth(pts2)} fill="none" stroke="#850019" strokeWidth={2} strokeDasharray="6 5" strokeLinecap="round" opacity={0.6} />
+              <path d={smooth(pts2)} fill="none" stroke="#3D5901" strokeWidth={2} strokeDasharray="6 5" strokeLinecap="round" opacity={0.6} />
             )}
-            <path d={line} fill="none" stroke="#850019" strokeWidth={small ? 2.5 : 3.5} strokeLinejoin="round" strokeLinecap="round" />
+            <path d={line} fill="none" stroke="#3D5901" strokeWidth={small ? 2.5 : 3.5} strokeLinejoin="round" strokeLinecap="round" />
           </>
         )}
         {hover != null && !pts2 && (
-          <rect x={pos(hover) - hw / 2 + 2} y={pT} width={Math.max(0, hw - 4)} height={ph} rx={6} fill="#850019" opacity={0.07} pointerEvents="none" />
+          <rect x={pos(hover) - hw / 2 + 2} y={pT} width={Math.max(0, hw - 4)} height={ph} rx={6} fill="#3D5901" opacity={0.07} pointerEvents="none" />
         )}
         {kind === "line" && last && !small && (
           <>
-            <circle cx={last[0]} cy={last[1]} r={8} fill="#F5B638" opacity={0.4} />
-            <circle cx={last[0]} cy={last[1]} r={4.5} fill="#850019" stroke="#fff" strokeWidth={2} />
+            <circle cx={last[0]} cy={last[1]} r={8} fill="#A9BF03" opacity={0.4} />
+            <circle cx={last[0]} cy={last[1]} r={4.5} fill="#3D5901" stroke="#fff" strokeWidth={2} />
           </>
         )}
-        {kind === "line" && last && small && <circle cx={last[0]} cy={last[1]} r={5} fill="#850019" stroke="#fff" strokeWidth={2} />}
+        {kind === "line" && last && small && <circle cx={last[0]} cy={last[1]} r={5} fill="#3D5901" stroke="#fff" strokeWidth={2} />}
         {hover != null && pts2 && (
           <>
-            <line x1={pos(hover)} x2={pos(hover)} y1={pT} y2={pT + ph} stroke="#850019" strokeWidth={1} strokeDasharray="3 3" opacity={0.5} pointerEvents="none" />
-            <circle cx={pts2[hover][0]} cy={pts2[hover][1]} r={4.5} fill="#fff" stroke="#850019" strokeWidth={2} opacity={0.7} pointerEvents="none" />
+            <line x1={pos(hover)} x2={pos(hover)} y1={pT} y2={pT + ph} stroke="#3D5901" strokeWidth={1} strokeDasharray="3 3" opacity={0.5} pointerEvents="none" />
+            <circle cx={pts2[hover][0]} cy={pts2[hover][1]} r={4.5} fill="#fff" stroke="#3D5901" strokeWidth={2} opacity={0.7} pointerEvents="none" />
           </>
         )}
         {hover != null && kind === "line" && pts[hover] && (
-          <circle cx={pts[hover][0]} cy={pts[hover][1]} r={5} fill="#fff" stroke="#850019" strokeWidth={2.5} pointerEvents="none" />
+          <circle cx={pts[hover][0]} cy={pts[hover][1]} r={5} fill="#fff" stroke="#3D5901" strokeWidth={2.5} pointerEvents="none" />
         )}
         {labels.map((_, i) => (
           <rect
@@ -424,7 +424,7 @@ export function TrendChart({
           className="pointer-events-none absolute z-[3] min-w-[150px] rounded-lg bg-[#111827] px-3.5 py-2.5 text-[13px] text-white shadow-[0_8px_24px_rgba(17,24,39,.25)]"
           style={{ left: tipBox.lx, top: tipBox.ly, transform: tipBox.tf }}
         >
-          <div className="mb-1.5 text-xs font-semibold text-[#F5B638]">{titles[hover]}</div>
+          <div className="mb-1.5 text-xs font-semibold text-[#A9BF03]">{titles[hover]}</div>
           {tip(hover).map((r) => (
             <div key={r.l} className="flex justify-between gap-4 leading-[1.6]">
               <span className="text-[#D1D5DB]">{r.l}</span>
@@ -572,11 +572,11 @@ export function SortTable<T>({
                   <button
                     type="button"
                     onClick={() => onSort(c.key)}
-                    className="min-h-11 w-full whitespace-normal bg-transparent px-2.5 py-1.5 text-[11px] font-semibold uppercase leading-[1.2] tracking-[0.03em] text-[#374151] hover:text-[#850019]"
+                    className="min-h-11 w-full whitespace-normal bg-transparent px-2.5 py-1.5 text-[11px] font-semibold uppercase leading-[1.2] tracking-[0.03em] text-[#374151] hover:text-[#3D5901]"
                     style={{ textAlign: c.align }}
                   >
                     {c.label}{" "}
-                    <span aria-hidden="true" style={{ color: on ? "#850019" : "#9CA3AF" }}>
+                    <span aria-hidden="true" style={{ color: on ? "#3D5901" : "#9CA3AF" }}>
                       {on ? (sort.dir === "asc" ? "▲" : "▼") : "↕"}
                     </span>
                   </button>
@@ -595,7 +595,7 @@ export function SortTable<T>({
                   style={{
                     textAlign: c.align,
                     fontWeight: i === 0 ? 600 : c.strong ? 600 : 400,
-                    color: c.brand ? "#850019" : "#111827",
+                    color: c.brand ? "#3D5901" : "#111827",
                   }}
                 >
                   {c.render(row)}
@@ -610,7 +610,7 @@ export function SortTable<T>({
               {footer.map((cell, i) => (
                 <td
                   key={i}
-                  className="border-t-2 border-[#850019] px-2.5 py-3.5 font-bold text-[#111827]"
+                  className="border-t-2 border-[#3D5901] px-2.5 py-3.5 font-bold text-[#111827]"
                   style={{ textAlign: columns[i]?.align ?? "right" }}
                 >
                   {cell}
@@ -628,11 +628,11 @@ export function SortTable<T>({
 export function RowCard({ title, amount, children, total }: { title: string; amount: string; children: ReactNode; total?: boolean }) {
   return (
     <div
-      className={`rounded-xl px-4 py-3.5 ${total ? "border border-[#E9C3CC] bg-[#F9E8EC]" : "border border-[#E2E5EA] bg-white"}`}
+      className={`rounded-xl px-4 py-3.5 ${total ? "border border-[#D6E49A] bg-[#ECF2C1]" : "border border-[#E2E5EA] bg-white"}`}
     >
       <div className="flex items-baseline justify-between gap-3">
         <span className={`text-[15px] [overflow-wrap:anywhere] ${total ? "font-bold" : "font-semibold"}`}>{title}</span>
-        <span className="text-xl font-bold tabular-nums text-[#850019]">{amount}</span>
+        <span className="text-xl font-bold tabular-nums text-[#3D5901]">{amount}</span>
       </div>
       {children}
     </div>
@@ -643,7 +643,7 @@ export function CardFacts({ children, total }: { children: ReactNode; total?: bo
   return (
     <div
       className={`mt-2 flex flex-wrap justify-between gap-x-3 gap-y-1 border-t pt-2 text-[13px] text-[#4B5563] ${
-        total ? "border-[rgba(133,0,25,.2)]" : "border-[#EEF0F3]"
+        total ? "border-[rgba(61,89,1,.2)]" : "border-[#EEF0F3]"
       }`}
     >
       {children}

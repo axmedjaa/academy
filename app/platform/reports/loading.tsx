@@ -13,7 +13,7 @@ export default function PlatformReportsLoading() {
       className="mx-auto w-full max-w-[1400px] px-4 pb-10 pt-4 sm:px-6 sm:pt-6 min-[1025px]:px-8 min-[1025px]:pb-14 min-[1025px]:pt-8"
     >
       <div className="mb-8 overflow-hidden rounded-xl border border-[#E2E5EA] bg-white">
-        <div className="h-[3px] bg-[linear-gradient(90deg,#850019_0_72%,#F5B638_72%_100%)]" />
+        <div className="h-[3px] bg-[linear-gradient(90deg,#3D5901_0_72%,#A9BF03_72%_100%)]" />
         <div className="flex flex-wrap items-end justify-between gap-5 p-6">
           <div className="grid gap-2">
             <div className="h-3 w-20 rounded-md bg-[#EEF0F3]" />

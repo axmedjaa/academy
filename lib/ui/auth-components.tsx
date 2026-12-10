@@ -39,26 +39,21 @@ export function AuthShell({ children, maxWidth = 420 }: { children: ReactNode; m
   );
 }
 
-/** The real Dardar School System logo (`public/dardar-logo.png`, supplied
- * source asset — not redrawn or approximated), used on every spacious
- * pre-auth/account screen (`AuthCard`'s full card layout). Confirmed via
- * direct pixel inspection to have genuine alpha transparency and clean
- * edges on a light/white surface — every usage of this component sits on
- * `color.bg` (near-white), so no backdrop plate is needed here the way
- * `app/academy/_shell/icons.tsx`'s `BrandMark` needs one on the Platform
- * shell's dark sidebar. `alt` carries the full brand name since nothing
- * else on these screens announces it (unlike the shell headers, which sit
- * next to a visible "Dardar" text label). */
+/** The Hirgal wordmark (`public/hirgal-logo.png`, trimmed from the supplied
+ * artwork, transparent background), used on every spacious pre-auth/account
+ * screen (`AuthCard`'s full card layout). Every usage sits on a near-white
+ * surface. `alt` carries the brand name since nothing else on these
+ * screens announces it. */
 export function AuthLogo() {
-  const LOGO_ASPECT_RATIO = 1150 / 848;
-  const width = 200;
+  const LOGO_ASPECT_RATIO = 716 / 262;
+  const width = 168;
   const height = Math.round(width / LOGO_ASPECT_RATIO);
   return (
     <div style={{ display: "flex", justifyContent: "center", marginBottom: spacing.lg }}>
       {/* The logo returns to the public website (/). */}
-      <Link href="/" aria-label="Dardar School System home" style={{ display: "block", borderRadius: radius.control }}>
+      <Link href="/" aria-label="Hirgal home" style={{ display: "block", borderRadius: radius.control }}>
         {/* eslint-disable-next-line @next/next/no-img-element -- this codebase renders every image via a plain <img> (see student-avatar.tsx), no next/image usage anywhere */}
-        <img src="/dardar-logo.png" alt="Dardar School System" width={width} height={height} style={{ display: "block" }} />
+        <img src="/hirgal-logo.png" alt="Hirgal" width={width} height={height} style={{ display: "block" }} />
       </Link>
     </div>
   );

@@ -126,7 +126,7 @@ export function PlatformDashboardView({ data }: { data: PlatformDashboardData })
 
       <div className="@container">
         <div className="dd-grid mb-6 grid grid-cols-1 items-stretch gap-6 @[720px]:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-          <div className="relative flex min-h-[220px] flex-col justify-between gap-6 overflow-hidden rounded-card border border-border bg-[linear-gradient(135deg,#F9E8EC_0%,#E9C3CC_100%)] p-7 text-ink shadow-card">
+          <div className="relative flex min-h-[220px] flex-col justify-between gap-6 overflow-hidden rounded-card border border-border bg-[linear-gradient(135deg,#ECF2C1_0%,#D6E49A_100%)] p-7 text-ink shadow-card">
             <span aria-hidden="true" className="absolute left-0 top-7 h-10 w-1 rounded-r bg-accent-gold" />
             <div className="flex items-start justify-between gap-3">
               <span className="text-sm font-medium text-[#374151]">Total academies</span>

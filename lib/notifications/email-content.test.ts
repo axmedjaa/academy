@@ -20,7 +20,7 @@ describe("notificationEmailContent", () => {
 
   it("falls back to 'your academy', capitalized at the start of a sentence", () => {
     const content = notificationEmailContent("academy.activation", { academyName: null, appUrl: null });
-    expect(content.text).toBe("Your academy is now active on Dardar School System.");
+    expect(content.text).toBe("Your academy is now active on Hirgal.");
   });
 
   it("omits the link when APP_URL is not configured", () => {

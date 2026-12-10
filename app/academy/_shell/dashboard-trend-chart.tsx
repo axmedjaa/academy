@@ -116,8 +116,8 @@ export function DashboardTrendChart({
           >
             <defs>
               <linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#850019" stopOpacity=".14" />
-                <stop offset="100%" stopColor="#850019" stopOpacity="0" />
+                <stop offset="0%" stopColor="#3D5901" stopOpacity=".14" />
+                <stop offset="100%" stopColor="#3D5901" stopOpacity="0" />
               </linearGradient>
             </defs>
             {grid.map((g, i) => (
@@ -136,7 +136,7 @@ export function DashboardTrendChart({
             <path
               d={line}
               fill="none"
-              stroke="#850019"
+              stroke="#3D5901"
               strokeWidth="2.5"
               strokeLinecap="round"
               strokeLinejoin="round"
@@ -158,7 +158,7 @@ export function DashboardTrendChart({
                 aria-hidden="true"
                 className={`pointer-events-none absolute z-[1] box-border rounded-full ${
                   on
-                    ? "-ml-[7px] -mt-[7px] h-3.5 w-3.5 border-[3px] border-white bg-brand shadow-[0_0_0_4px_rgba(133,0,25,0.15)]"
+                    ? "-ml-[7px] -mt-[7px] h-3.5 w-3.5 border-[3px] border-white bg-brand shadow-[0_0_0_4px_rgba(61,89,1,0.15)]"
                     : "-ml-1 -mt-1 h-2 w-2 border-2 border-brand bg-white"
                 }`}
                 style={{ left: `${c.x}%`, top: `${c.y}%` }}

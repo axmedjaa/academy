@@ -1,6 +1,6 @@
 import { color } from "@/lib/ui/theme";
 
-const APP_NAME = "Dardar School System";
+const APP_NAME = "Hirgal";
 
 const BRAND_BLUE = color.primaryBlue;
 const TEXT_COLOR = "#111827";

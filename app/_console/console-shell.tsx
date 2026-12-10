@@ -62,6 +62,13 @@ function initials(name: string): string {
   return ((parts[0]?.[0] ?? "") + (parts.length > 1 ? (parts[parts.length - 1]?.[0] ?? "") : "")).toUpperCase() || "?";
 }
 
+/** Academy initials from the first two words ("Waaberi Skills Academy" ->
+ * "WS"): the last word of an academy name is usually "Academy" or similar. */
+function academyInitials(name: string): string {
+  const parts = name.trim().split(/s+/).filter(Boolean);
+  return parts.slice(0, 2).map((part) => part[0]).join("").toUpperCase() || "?";
+}
+
 function matches(pathname: string, href: string) {
   return pathname === href || pathname.startsWith(`${href}/`);
 }
@@ -254,19 +261,14 @@ export function ConsoleShell({
         }}
       >
         <div className="cs-brand relative -mx-3 flex h-14 shrink-0 items-center gap-3 border-b border-border px-5">
-          <Link href={data.console === "academy" ? "/academy/dashboard" : "/platform/dashboard"} className="cs-brand-link flex min-w-0 flex-1 items-center gap-3 !text-ink no-underline hover:no-underline">
-            {data.brand.logoUrl ? (
-              // eslint-disable-next-line @next/next/no-img-element -- signed storage URL; this codebase renders images with plain <img>
-              <img src={data.brand.logoUrl} alt="" className="h-7 w-7 shrink-0 rounded-md object-contain" />
-            ) : (
-              <span className="flex h-7 max-w-11 shrink-0 items-center">
-                <BrandMark size={22} />
-              </span>
-            )}
-            <span className="cs-label min-w-0 leading-tight">
-              <span className="block truncate font-semibold">{data.brand.title}</span>
-              <span className="block truncate text-xs text-muted">{data.brand.subtitle}</span>
-            </span>
+          {/* Platform logo: the Hirgal wordmark, or the "Hi" mark on the rail. */}
+          <Link
+            href={data.console === "academy" ? "/academy/dashboard" : "/platform/dashboard"}
+            aria-label="Hirgal, go to dashboard"
+            className="cs-brand-link flex min-w-0 flex-1 items-center no-underline hover:no-underline"
+          >
+            <BrandMark variant="wordmark" size={32} className="cs-label" />
+            <BrandMark variant="mark" size={26} className="cs-rail-only" />
           </Link>
           {/* Panel-icon collapse control (design option D). One element in
               every state, so keyboard focus survives the peek re-layout.
@@ -294,6 +296,25 @@ export function ConsoleShell({
           >
             <Icon name="close" />
           </button>
+        </div>
+
+        {/* Identity card: whose console this is. The academy's own logo (or
+            its initials), or the Hirgal mark for the Platform Console. */}
+        <div className="cs-identity mt-3 flex shrink-0 items-center gap-3 rounded-xl border border-border bg-app px-3 py-2.5" title={data.brand.title}>
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-[10px] bg-brand-tint text-sm font-bold text-brand shadow-[inset_0_0_0_1px_rgba(61,89,1,0.12)]">
+            {data.brand.logoUrl ? (
+              // eslint-disable-next-line @next/next/no-img-element -- signed storage URL; this codebase renders images with plain <img>
+              <img src={data.brand.logoUrl} alt={`${data.brand.title} logo`} className="h-full w-full bg-white object-contain p-0.5" />
+            ) : data.console === "platform" ? (
+              <BrandMark variant="mark" size={22} />
+            ) : (
+              <span aria-hidden="true">{academyInitials(data.brand.title)}</span>
+            )}
+          </span>
+          <span className="cs-label min-w-0 flex-1 leading-tight">
+            <span className="line-clamp-2 block text-sm font-semibold break-words text-ink">{data.brand.title}</span>
+            <span className="mt-0.5 block truncate text-xs text-[#4B5563]">{data.brand.subtitle}</span>
+          </span>
         </div>
 
         <nav aria-label="Primary" className="cs-nav min-h-0 flex-1 overflow-y-auto pt-4">
@@ -339,7 +360,7 @@ export function ConsoleShell({
                         closed ? "hidden" : "flex"
                       } ${
                         isCurrent
-                          ? "bg-brand-tint font-semibold !text-brand shadow-[inset_3px_0_0_#F5B638]"
+                          ? "bg-brand-tint font-semibold !text-brand shadow-[inset_3px_0_0_#A9BF03]"
                           : "font-medium !text-ink hover:bg-app"
                       }`}
                     >

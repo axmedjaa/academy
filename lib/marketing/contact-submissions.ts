@@ -143,8 +143,8 @@ export async function submitContactMessage(
     const sent = await sendEmail({
       to: settings.supportEmail,
       subject: `Website message: ${subject}`,
-      text: `${fullName} <${email}>, phone ${phone}, wrote through the Dardar website:\n\n${message}`,
-      html: `<p><strong>${escapeHtml(fullName)}</strong> &lt;${escapeHtml(email)}&gt;, phone ${escapeHtml(phone)}, wrote through the Dardar website:</p><p style="white-space:pre-wrap">${escapeHtml(message)}</p>`,
+      text: `${fullName} <${email}>, phone ${phone}, wrote through the Hirgal website:\n\n${message}`,
+      html: `<p><strong>${escapeHtml(fullName)}</strong> &lt;${escapeHtml(email)}&gt;, phone ${escapeHtml(phone)}, wrote through the Hirgal website:</p><p style="white-space:pre-wrap">${escapeHtml(message)}</p>`,
     });
     if (sent.ok) {
       await db.update(contactSubmissions).set({ notifiedAt: new Date() }).where(eq(contactSubmissions.id, stored.id));

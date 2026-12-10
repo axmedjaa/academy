@@ -390,7 +390,7 @@ export function AddBookForm({ onCancel, onSaved, suggestions }: { onCancel: () =
           <DField label="Cover image (optional)" name="coverKey" error={coverError ?? undefined} full>
             <input type="hidden" name="coverKey" value={coverKey ?? ""} />
             <span className="flex items-center gap-3.5">
-              <span className="flex h-[88px] w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-brand-tint to-[#E9C3CC] text-xs font-semibold text-brand">
+              <span className="flex h-[88px] w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-brand-tint to-[#D6E49A] text-xs font-semibold text-brand">
                 {coverPreview ? (
                   // eslint-disable-next-line @next/next/no-img-element -- local object URL preview of the chosen file.
                   <img src={coverPreview} alt="Cover preview" className="h-full w-full object-cover" />
@@ -603,7 +603,7 @@ export function EditBookForm({
           <SubjectClassFields suggestions={suggestions} subject={book.subject} classLevel={book.classLevel} />
           <DField label="Cover image" name="cover" group full>
             <span className="flex items-center gap-3.5">
-              <span className="flex h-[88px] w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-brand-tint to-[#E9C3CC] text-sm font-bold text-brand">
+              <span className="flex h-[88px] w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-brand-tint to-[#D6E49A] text-sm font-bold text-brand">
                 {preview ? (
                   // eslint-disable-next-line @next/next/no-img-element -- signed storage URL or local preview.
                   <img src={preview} alt="" className="h-full w-full object-cover" />

@@ -64,7 +64,7 @@ export default function LoginPage() {
   }
 
   return (
-    <AuthCard title="Sign in" subtitle="Sign in to your Dardar School System account">
+    <AuthCard title="Sign in" subtitle="Sign in to your Hirgal account">
       <form action={formAction} onSubmit={handleSubmit} style={formColumnStyle}>
         <Suspense fallback={null}>
           <InvitationNotice />

@@ -190,7 +190,7 @@ async function provisionFromInvitation(tx: DbClient, invitation: InvitationRow, 
 
   const allowance = await checkAllowance(academyId, "staff", tx);
   if (!allowance.ok || !allowance.result.allowed) {
-    throw new InvitationRefused({ code: "allowance_exceeded", message: "This academy has reached its staff limit. Ask the academy to contact Dardar." });
+    throw new InvitationRefused({ code: "allowance_exceeded", message: "This academy has reached its staff limit. Ask the academy to contact Hirgal." });
   }
 
   // The branches must still exist and be active in this academy.
