@@ -433,7 +433,7 @@ export function EnrolledStudentsTable({
                   )}
                   {showFees && (
                     <td className={`${rtTd} tabular-nums`} data-label="Overdue">
-                      {first.overdue ? <span className="font-semibold text-[#B91C1C]">{first.overdue}</span> : <span className="text-muted">None</span>}
+                      {first.overdue ? <span className="font-semibold text-danger">{first.overdue}</span> : <span className="text-muted">None</span>}
                     </td>
                   )}
                   <td className={`${rtTd} tabular-nums`} data-label="Enrolled">
@@ -449,7 +449,7 @@ export function EnrolledStudentsTable({
                         anyActive && (
                           <Link
                             href={`/academy/students/${studentId}`}
-                            className="inline-flex min-h-11 items-center whitespace-nowrap text-[13px] font-semibold !text-brand hover:underline"
+                            className="inline-flex min-h-11 items-center whitespace-nowrap text-[13px] font-semibold !text-brand-text hover:underline"
                           >
                             Manage on student page
                           </Link>
@@ -475,7 +475,7 @@ export function EnrolledStudentsTable({
                                     }
                                     onClick={() => setDeleteId(row.id)}
                                     aria-label={single ? undefined : `Delete ${row.courseName} enrollment`}
-                                    className={`${ROW_BTN} !text-[#B91C1C] disabled:cursor-not-allowed`}
+                                    className={`${ROW_BTN} !text-danger disabled:cursor-not-allowed`}
                                   >
                                     Delete
                                   </button>

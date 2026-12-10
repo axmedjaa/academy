@@ -15,21 +15,21 @@ import { useState, useSyncExternalStore, type ReactNode } from "react";
 /* ------------------------------------------------------------------ */
 
 export const CARD =
-  "min-w-0 rounded-xl border border-[#E2E5EA] bg-white p-6 shadow-[0_1px_3px_rgba(17,24,39,.07),0_1px_2px_rgba(17,24,39,.04)]";
+  "min-w-0 rounded-xl border border-border bg-surface p-6 shadow-[0_1px_3px_rgba(17,24,39,.07),0_1px_2px_rgba(17,24,39,.04)]";
 
-export const CARD_TITLE = "text-base font-semibold tracking-[-0.005em] text-[#111827]";
-export const CARD_SUB = "mt-0.5 text-[13px] text-[#4B5563]";
+export const CARD_TITLE = "text-base font-semibold tracking-[-0.005em] text-ink";
+export const CARD_SUB = "mt-0.5 text-[13px] text-text3";
 
 /** Burgundy-to-gold rule used on the header and every section heading. */
 export const BRAND_RULE = "linear-gradient(90deg,#3D5901 0 72%,#A9BF03 72% 100%)";
 
 export const PCT_PILL =
-  "min-w-[44px] rounded-md border border-[#E2E5EA] bg-[#F7F8FA] px-1.5 py-px text-center text-xs tabular-nums";
+  "min-w-[44px] rounded-md border border-border bg-app px-1.5 py-px text-center text-xs tabular-nums";
 
 export const SECONDARY_BTN =
-  "inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border border-[#CBD5E1] bg-white px-4 text-sm font-semibold text-[#111827] transition-colors duration-150 hover:border-[#3D5901] hover:bg-[#FCF5F6] hover:text-[#3D5901] disabled:cursor-not-allowed disabled:opacity-50";
+  "inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-[10px] border border-border-strong bg-surface px-4 text-sm font-semibold text-ink transition-colors duration-150 hover:border-brand-text hover:bg-brand-tint-soft hover:text-brand-text disabled:cursor-not-allowed disabled:opacity-50";
 
-export const HATCH = "repeating-linear-gradient(135deg,#ECF2C1 0 3px,#fff 3px 6px)";
+export const HATCH = "repeating-linear-gradient(135deg,var(--color-brand-tint) 0 3px,var(--color-surface) 3px 6px)";
 
 /* ------------------------------------------------------------------ */
 /* Formatting                                                          */
@@ -90,12 +90,12 @@ export function useIsMobile(): boolean {
 
 export function SectionHeading({ id, title, children }: { id: string; title: string; children: ReactNode }) {
   return (
-    <div className="relative mb-6 border-t border-[#E2E5EA] pt-[22px]">
+    <div className="relative mb-6 border-t border-border pt-[22px]">
       <span aria-hidden="true" className="absolute -top-0.5 left-0 h-[3px] w-14" style={{ background: BRAND_RULE }} />
-      <h2 id={id} className="m-0 text-2xl font-bold leading-[1.2] tracking-[-0.01em] text-[#111827]">
+      <h2 id={id} className="m-0 text-2xl font-bold leading-[1.2] tracking-[-0.01em] text-ink">
         {title}
       </h2>
-      <div className="mt-1.5 max-w-[720px] text-sm leading-[1.55] text-[#4B5563]">{children}</div>
+      <div className="mt-1.5 max-w-[720px] text-sm leading-[1.55] text-text3">{children}</div>
     </div>
   );
 }
@@ -103,13 +103,13 @@ export function SectionHeading({ id, title, children }: { id: string; title: str
 /** Grey "i" card the design shows to platform admins in owner-only sections. */
 export function Restricted({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <div role="status" className={`${CARD} flex items-center gap-3 !bg-[#F7F8FA]`}>
-      <span aria-hidden="true" className="flex h-9 w-9 flex-none items-center justify-center rounded-[10px] bg-[#EEF0F3] font-bold text-[#374151]">
+    <div role="status" className={`${CARD} flex items-center gap-3 !bg-app`}>
+      <span aria-hidden="true" className="flex h-9 w-9 flex-none items-center justify-center rounded-[10px] bg-subtle font-bold text-text2">
         i
       </span>
       <div>
-        <div className="font-semibold text-[#111827]">{title}</div>
-        <div className="text-[13px] text-[#6B7280]">{children}</div>
+        <div className="font-semibold text-ink">{title}</div>
+        <div className="text-[13px] text-muted">{children}</div>
       </div>
     </div>
   );
@@ -141,8 +141,8 @@ export function PillGroup<T extends string>({
       aria-label={label}
       className={
         asTabs
-          ? "grid grid-cols-[repeat(auto-fit,minmax(104px,1fr))] gap-1 rounded-xl border border-[#E2E5EA] bg-[#F1F3F6] p-1"
-          : "flex flex-[1_1_280px] gap-1 rounded-xl border border-[#E2E5EA] bg-[#F1F3F6] p-1"
+          ? "grid grid-cols-[repeat(auto-fit,minmax(104px,1fr))] gap-1 rounded-xl border border-border bg-subtle-mid p-1"
+          : "flex flex-[1_1_280px] gap-1 rounded-xl border border-border bg-subtle-mid p-1"
       }
     >
       {options.map((option) => {
@@ -158,7 +158,7 @@ export function PillGroup<T extends string>({
             onClick={() => !on && onChange(option.value)}
             className={`min-w-0 whitespace-nowrap px-2.5 text-sm font-semibold transition-colors duration-150 disabled:cursor-not-allowed ${
               asTabs ? "min-h-10 rounded-[9px]" : "h-9 flex-auto rounded-lg tracking-[0.01em] tabular-nums"
-            } ${on ? "bg-[#3D5901] text-white shadow-[0_1px_3px_rgba(61,89,1,.35)]" : "text-[#374151] hover:bg-[#E5E7EB]"}`}
+            } ${on ? "bg-brand text-white shadow-[0_1px_3px_rgba(61,89,1,.35)]" : "text-text2 hover:bg-border"}`}
           >
             {option.label}
           </button>
@@ -169,7 +169,7 @@ export function PillGroup<T extends string>({
 }
 
 const PAGER_BTN =
-  "h-10 rounded-lg border border-[#CBD5E1] bg-white px-3 text-[13px] font-medium text-[#111827] disabled:cursor-not-allowed disabled:opacity-40";
+  "h-10 rounded-lg border border-border-strong bg-surface px-3 text-[13px] font-medium text-ink disabled:cursor-not-allowed disabled:opacity-40";
 
 export function Pager({
   page,
@@ -181,11 +181,11 @@ export function Pager({
   onPage: (page: number) => void;
 }) {
   return (
-    <div className="mt-3 flex items-center justify-between gap-2 border-t border-[#E2E5EA] pt-3">
+    <div className="mt-3 flex items-center justify-between gap-2 border-t border-border pt-3">
       <button type="button" className={PAGER_BTN} disabled={page <= 0} onClick={() => onPage(page - 1)} aria-label="Previous page">
         Previous
       </button>
-      <div className="text-center text-[13px] text-[#374151]">
+      <div className="text-center text-[13px] text-text2">
         Page {page + 1} of {pages}
       </div>
       <button type="button" className={PAGER_BTN} disabled={page >= pages - 1} onClick={() => onPage(page + 1)} aria-label="Next page">
@@ -224,10 +224,10 @@ export function BarRow({
       <span className="justify-self-start whitespace-nowrap rounded-full px-2.5 py-[3px] text-xs font-semibold" style={{ background: bg, color: fg }}>
         {label}
       </span>
-      <span className="block h-2 rounded bg-[#F1F3F6]">
-        <span className="block h-2 rounded bg-[#3D5901]" style={{ width }} />
+      <span className="block h-2 rounded bg-subtle-mid">
+        <span className="block h-2 rounded bg-brand" style={{ width }} />
       </span>
-      <span className="text-right font-semibold tabular-nums text-[#111827]">{n.toLocaleString("en-US")}</span>
+      <span className="text-right font-semibold tabular-nums text-ink">{n.toLocaleString("en-US")}</span>
       <span className={PCT_PILL}>{pct(n, total)}</span>
     </div>
   );
@@ -340,15 +340,15 @@ export function TrendChart({
         <defs>
           <linearGradient id={barId} x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#6E8C02" />
-            <stop offset="1" stopColor="#3D5901" />
+            <stop className="[stop-color:var(--color-brand-text)]" offset="1" />
           </linearGradient>
           <linearGradient id={gradId} x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#3D5901" stopOpacity=".3" />
-            <stop offset="1" stopColor="#3D5901" stopOpacity="0" />
+            <stop className="[stop-color:var(--color-brand-text)]" offset="0" stopOpacity=".3" />
+            <stop className="[stop-color:var(--color-brand-text)]" offset="1" stopOpacity="0" />
           </linearGradient>
         </defs>
         {grid.map((g) => (
-          <line key={g.y} x1={pL} x2={W - pR} y1={g.y} y2={g.y} stroke="#EEF0F3" />
+          <line className="stroke-subtle" key={g.y} x1={pL} x2={W - pR} y1={g.y} y2={g.y} />
         ))}
         {kind === "bar" &&
           bars.map((b, i) => <rect key={i} x={b.x} y={b.y} width={b.w} height={b.h} rx={3} fill={`url(#${barId})`} />)}
@@ -356,29 +356,29 @@ export function TrendChart({
           <>
             <path d={area} fill={`url(#${gradId})`} />
             {pts2 && (
-              <path d={smooth(pts2)} fill="none" stroke="#3D5901" strokeWidth={2} strokeDasharray="6 5" strokeLinecap="round" opacity={0.6} />
+              <path className="stroke-brand-text" d={smooth(pts2)} fill="none" strokeWidth={2} strokeDasharray="6 5" strokeLinecap="round" opacity={0.6} />
             )}
-            <path d={line} fill="none" stroke="#3D5901" strokeWidth={small ? 2.5 : 3.5} strokeLinejoin="round" strokeLinecap="round" />
+            <path className="stroke-brand-text" d={line} fill="none" strokeWidth={small ? 2.5 : 3.5} strokeLinejoin="round" strokeLinecap="round" />
           </>
         )}
         {hover != null && !pts2 && (
-          <rect x={pos(hover) - hw / 2 + 2} y={pT} width={Math.max(0, hw - 4)} height={ph} rx={6} fill="#3D5901" opacity={0.07} pointerEvents="none" />
+          <rect className="fill-brand-text" x={pos(hover) - hw / 2 + 2} y={pT} width={Math.max(0, hw - 4)} height={ph} rx={6} opacity={0.07} pointerEvents="none" />
         )}
         {kind === "line" && last && !small && (
           <>
             <circle cx={last[0]} cy={last[1]} r={8} fill="#A9BF03" opacity={0.4} />
-            <circle cx={last[0]} cy={last[1]} r={4.5} fill="#3D5901" stroke="#fff" strokeWidth={2} />
+            <circle className="fill-brand-text stroke-surface" cx={last[0]} cy={last[1]} r={4.5} strokeWidth={2} />
           </>
         )}
-        {kind === "line" && last && small && <circle cx={last[0]} cy={last[1]} r={5} fill="#3D5901" stroke="#fff" strokeWidth={2} />}
+        {kind === "line" && last && small && <circle className="fill-brand-text stroke-surface" cx={last[0]} cy={last[1]} r={5} strokeWidth={2} />}
         {hover != null && pts2 && (
           <>
-            <line x1={pos(hover)} x2={pos(hover)} y1={pT} y2={pT + ph} stroke="#3D5901" strokeWidth={1} strokeDasharray="3 3" opacity={0.5} pointerEvents="none" />
-            <circle cx={pts2[hover][0]} cy={pts2[hover][1]} r={4.5} fill="#fff" stroke="#3D5901" strokeWidth={2} opacity={0.7} pointerEvents="none" />
+            <line className="stroke-brand-text" x1={pos(hover)} x2={pos(hover)} y1={pT} y2={pT + ph} strokeWidth={1} strokeDasharray="3 3" opacity={0.5} pointerEvents="none" />
+            <circle className="fill-surface stroke-brand-text" cx={pts2[hover][0]} cy={pts2[hover][1]} r={4.5} strokeWidth={2} opacity={0.7} pointerEvents="none" />
           </>
         )}
         {hover != null && kind === "line" && pts[hover] && (
-          <circle cx={pts[hover][0]} cy={pts[hover][1]} r={5} fill="#fff" stroke="#3D5901" strokeWidth={2.5} pointerEvents="none" />
+          <circle className="fill-surface stroke-brand-text" cx={pts[hover][0]} cy={pts[hover][1]} r={5} strokeWidth={2.5} pointerEvents="none" />
         )}
         {labels.map((_, i) => (
           <rect
@@ -404,7 +404,7 @@ export function TrendChart({
       {grid.map((g) => (
         <span
           key={g.y}
-          className="pointer-events-none absolute left-0 -translate-y-1/2 text-right text-[13px] font-medium leading-none tabular-nums text-[#374151]"
+          className="pointer-events-none absolute left-0 -translate-y-1/2 text-right text-[13px] font-medium leading-none tabular-nums text-text2"
           style={{ top: g.ly, width: labelWidth }}
         >
           {g.t}
@@ -413,7 +413,7 @@ export function TrendChart({
       {xl.map((g) => (
         <span
           key={g.i}
-          className="pointer-events-none absolute bottom-1.5 whitespace-nowrap text-[13px] font-medium leading-none text-[#374151]"
+          className="pointer-events-none absolute bottom-1.5 whitespace-nowrap text-[13px] font-medium leading-none text-text2"
           style={{ left: g.lx, transform: g.tf }}
         >
           {g.t}
@@ -421,7 +421,7 @@ export function TrendChart({
       ))}
       {tipBox && hover != null && (
         <div
-          className="pointer-events-none absolute z-[3] min-w-[150px] rounded-lg bg-[#111827] px-3.5 py-2.5 text-[13px] text-white shadow-[0_8px_24px_rgba(17,24,39,.25)]"
+          className="pointer-events-none absolute z-[3] min-w-[150px] rounded-lg bg-night px-3.5 py-2.5 text-[13px] text-white shadow-[0_8px_24px_rgba(17,24,39,.25)]"
           style={{ left: tipBox.lx, top: tipBox.ly, transform: tipBox.tf }}
         >
           <div className="mb-1.5 text-xs font-semibold text-[#A9BF03]">{titles[hover]}</div>
@@ -463,7 +463,7 @@ export function Donut({
       role="img"
       aria-label={`Academies by plan: ${segments.map((s) => `${s.label} ${s.n}`).join(", ")}`}
     >
-      <circle cx={80} cy={80} r={60} fill="none" stroke="#F7F8FA" strokeWidth={22} />
+      <circle className="stroke-subtle" cx={80} cy={80} r={60} fill="none" strokeWidth={22} />
       {segments.map((s, i) => {
         const dash = Math.max(lengths[i] - gap, 0.5);
         const off = -starts[i];
@@ -492,10 +492,10 @@ export function Donut({
           />
         );
       })}
-      <text x={80} y={80} textAnchor="middle" fontSize={30} fontWeight={700} fill="#111827">
+      <text className="fill-ink" x={80} y={80} textAnchor="middle" fontSize={30} fontWeight={700}>
         {sel ? sel.n : total}
       </text>
-      <text x={80} y={100} textAnchor="middle" fontSize={13} fill="#6B7280">
+      <text className="fill-muted" x={80} y={100} textAnchor="middle" fontSize={13}>
         {sel ? sel.label : "academies"}
       </text>
     </svg>
@@ -555,7 +555,7 @@ export function SortTable<T>({
   label: string;
 }) {
   return (
-    <div className="overflow-hidden rounded-lg border border-[#E2E5EA]">
+    <div className="overflow-hidden rounded-lg border border-border">
       <table aria-label={label} className="w-full table-auto border-collapse text-sm tabular-nums">
         <thead>
           <tr>
@@ -566,17 +566,17 @@ export function SortTable<T>({
                   key={c.key}
                   scope="col"
                   aria-sort={on ? (sort.dir === "asc" ? "ascending" : "descending") : "none"}
-                  className="border-b border-[#E2E5EA] bg-[#F7F8FA] p-0"
+                  className="border-b border-border bg-app p-0"
                   style={{ textAlign: c.align }}
                 >
                   <button
                     type="button"
                     onClick={() => onSort(c.key)}
-                    className="min-h-11 w-full whitespace-normal bg-transparent px-2.5 py-1.5 text-[11px] font-semibold uppercase leading-[1.2] tracking-[0.03em] text-[#374151] hover:text-[#3D5901]"
+                    className="min-h-11 w-full whitespace-normal bg-transparent px-2.5 py-1.5 text-[11px] font-semibold uppercase leading-[1.2] tracking-[0.03em] text-text2 hover:text-brand-text"
                     style={{ textAlign: c.align }}
                   >
                     {c.label}{" "}
-                    <span aria-hidden="true" style={{ color: on ? "#3D5901" : "#9CA3AF" }}>
+                    <span aria-hidden="true" style={{ color: on ? "var(--color-brand-text)" : "var(--color-faint)" }}>
                       {on ? (sort.dir === "asc" ? "▲" : "▼") : "↕"}
                     </span>
                   </button>
@@ -587,15 +587,15 @@ export function SortTable<T>({
         </thead>
         <tbody>
           {rows.map((row) => (
-            <tr key={rowKey(row)} className="transition-colors duration-150 hover:bg-[#FCF5F6]">
+            <tr key={rowKey(row)} className="transition-colors duration-150 hover:bg-brand-tint-soft">
               {columns.map((c, i) => (
                 <td
                   key={c.key}
-                  className="border-t border-[#E2E5EA] px-2.5 py-3.5 [overflow-wrap:anywhere]"
+                  className="border-t border-border px-2.5 py-3.5 [overflow-wrap:anywhere]"
                   style={{
                     textAlign: c.align,
                     fontWeight: i === 0 ? 600 : c.strong ? 600 : 400,
-                    color: c.brand ? "#3D5901" : "#111827",
+                    color: c.brand ? "var(--color-brand-text)" : "var(--color-ink)",
                   }}
                 >
                   {c.render(row)}
@@ -606,11 +606,11 @@ export function SortTable<T>({
         </tbody>
         {footer && (
           <tfoot>
-            <tr className="bg-[#F7F8FA]">
+            <tr className="bg-app">
               {footer.map((cell, i) => (
                 <td
                   key={i}
-                  className="border-t-2 border-[#3D5901] px-2.5 py-3.5 font-bold text-[#111827]"
+                  className="border-t-2 border-brand-text px-2.5 py-3.5 font-bold text-ink"
                   style={{ textAlign: columns[i]?.align ?? "right" }}
                 >
                   {cell}
@@ -628,11 +628,11 @@ export function SortTable<T>({
 export function RowCard({ title, amount, children, total }: { title: string; amount: string; children: ReactNode; total?: boolean }) {
   return (
     <div
-      className={`rounded-xl px-4 py-3.5 ${total ? "border border-[#D6E49A] bg-[#ECF2C1]" : "border border-[#E2E5EA] bg-white"}`}
+      className={`rounded-xl px-4 py-3.5 ${total ? "border border-brand-tint-deep bg-brand-tint" : "border border-border bg-surface"}`}
     >
       <div className="flex items-baseline justify-between gap-3">
         <span className={`text-[15px] [overflow-wrap:anywhere] ${total ? "font-bold" : "font-semibold"}`}>{title}</span>
-        <span className="text-xl font-bold tabular-nums text-[#3D5901]">{amount}</span>
+        <span className="text-xl font-bold tabular-nums text-brand-text">{amount}</span>
       </div>
       {children}
     </div>
@@ -642,8 +642,8 @@ export function RowCard({ title, amount, children, total }: { title: string; amo
 export function CardFacts({ children, total }: { children: ReactNode; total?: boolean }) {
   return (
     <div
-      className={`mt-2 flex flex-wrap justify-between gap-x-3 gap-y-1 border-t pt-2 text-[13px] text-[#4B5563] ${
-        total ? "border-[rgba(61,89,1,.2)]" : "border-[#EEF0F3]"
+      className={`mt-2 flex flex-wrap justify-between gap-x-3 gap-y-1 border-t pt-2 text-[13px] text-text3 ${
+        total ? "border-[rgba(61,89,1,.2)]" : "border-subtle"
       }`}
     >
       {children}
@@ -654,7 +654,7 @@ export function CardFacts({ children, total }: { children: ReactNode; total?: bo
 export function Fact({ label, value }: { label: string; value: string }) {
   return (
     <span>
-      {label} <strong className="text-[#111827]">{value}</strong>
+      {label} <strong className="text-ink">{value}</strong>
     </span>
   );
 }

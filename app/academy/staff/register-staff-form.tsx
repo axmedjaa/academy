@@ -212,8 +212,8 @@ function CreatedPanel({ account, onDone }: { account: CreatedAccount; onDone: ()
   return (
     <>
       <DialogBody>
-        <div role="status" className="flex items-start gap-3 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] p-4">
-          <CircleCheck size={22} aria-hidden className="mt-0.5 shrink-0 text-[#15803D]" />
+        <div role="status" className="flex items-start gap-3 rounded-xl border border-success-line bg-success-bg p-4">
+          <CircleCheck size={22} aria-hidden className="mt-0.5 shrink-0 text-success-strong" />
           <div className="min-w-0">
             <p className="font-semibold text-ink">{account.fullName}&apos;s account is active</p>
             <p className="mt-0.5 text-sm text-muted">
@@ -239,7 +239,7 @@ function CreatedPanel({ account, onDone }: { account: CreatedAccount; onDone: ()
           you close this window.
         </p>
       </DialogBody>
-      <div className="flex justify-end border-t border-border bg-[#FAFBFC] px-6 py-4">
+      <div className="flex justify-end border-t border-border bg-subtle-soft px-6 py-4">
         <button
           type="button"
           onClick={onDone}

@@ -47,7 +47,7 @@ export function PillChips({ param, label, options }: { param: string; label: str
             aria-pressed={on}
             onClick={() => write({ [param]: o.value || null })}
             className={`inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border px-3.5 font-semibold transition-colors duration-150 ${
-              on ? "border-brand bg-brand-tint text-brand" : "border-border-strong bg-surface text-[#374151] hover:bg-app"
+              on ? "border-brand bg-brand-tint text-brand-text" : "border-border-strong bg-surface text-text2 hover:bg-app"
             }`}
           >
             <span>{o.label}</span>
@@ -82,7 +82,7 @@ export function BookCard({ book }: { book: BookRecord }) {
   const noSell = archived || book.stockQuantity <= 0;
   const sellWhy = archived ? "Archived book." : book.stockQuantity <= 0 ? "Out of stock. Take a pre-order instead." : undefined;
   const stockText = book.stockQuantity === 0 ? "Out of stock" : book.stockQuantity <= 5 ? `Low stock: ${book.stockQuantity} left` : `${book.stockQuantity} in stock`;
-  const stockColor = book.stockQuantity === 0 ? "text-[#B91C1C]" : book.stockQuantity <= 5 ? "text-[#92400E]" : "text-[#166534]";
+  const stockColor = book.stockQuantity === 0 ? "text-danger" : book.stockQuantity <= 5 ? "text-warning-strong" : "text-success-strong";
   const tile = tileOf(book.subject, book.name);
   const cover = data.coverUrls[book.id];
 
@@ -139,20 +139,20 @@ export function BookCard({ book }: { book: BookRecord }) {
             disabled={noSell}
             title={sellWhy}
             onClick={() => open({ kind: "sell", bookId: book.id })}
-            className="mr-auto min-h-11 shrink-0 rounded-lg bg-brand px-3.5 font-semibold text-white transition-colors duration-150 hover:bg-brand-hover disabled:cursor-not-allowed disabled:bg-[#9CA3AF]"
+            className="mr-auto min-h-11 shrink-0 rounded-lg bg-brand px-3.5 font-semibold text-white transition-colors duration-150 hover:bg-brand-hover disabled:cursor-not-allowed disabled:bg-faint"
           >
             Sell Book
           </button>
         )}
-        <button type="button" onClick={() => open({ kind: "viewBook", bookId: book.id })} className={`${textButton} text-[#374151]`}>
+        <button type="button" onClick={() => open({ kind: "viewBook", bookId: book.id })} className={`${textButton} text-text2`}>
           View
         </button>
         {data.canManageBooks && (
           <>
-            <button type="button" onClick={() => open({ kind: "editBook", bookId: book.id })} className={`${textButton} text-[#374151]`}>
+            <button type="button" onClick={() => open({ kind: "editBook", bookId: book.id })} className={`${textButton} text-text2`}>
               Edit
             </button>
-            <button type="button" disabled={toggling} onClick={toggleArchive} className={`${textButton} text-brand hover:bg-brand-tint`}>
+            <button type="button" disabled={toggling} onClick={toggleArchive} className={`${textButton} text-brand-text hover:bg-brand-tint`}>
               {toggling ? "Saving…" : archived ? "Restore" : "Archive"}
             </button>
           </>
@@ -200,7 +200,7 @@ export function CancelOrderButton({ orderId, summary }: { orderId: string; summa
           },
         })
       }
-      className="inline-flex min-h-11 items-center rounded-lg border border-border-strong bg-surface px-4 font-semibold text-[#B91C1C] hover:bg-app"
+      className="inline-flex min-h-11 items-center rounded-lg border border-border-strong bg-surface px-4 font-semibold text-danger hover:bg-app"
     >
       Cancel order
     </button>

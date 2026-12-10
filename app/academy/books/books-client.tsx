@@ -176,7 +176,7 @@ export function StockAdjustButton({
         type="button"
         className={
           segment
-            ? `${STOCK_SEGMENT} ${adding ? "text-brand hover:bg-brand-tint" : "text-ink hover:bg-app"}`
+            ? `${STOCK_SEGMENT} ${adding ? "text-brand-text hover:bg-brand-tint" : "text-ink hover:bg-app"}`
             : adding
               ? ROW_BTN_PRIMARY
               : ROW_BTN
@@ -390,7 +390,7 @@ export function AddBookForm({ onCancel, onSaved, suggestions }: { onCancel: () =
           <DField label="Cover image (optional)" name="coverKey" error={coverError ?? undefined} full>
             <input type="hidden" name="coverKey" value={coverKey ?? ""} />
             <span className="flex items-center gap-3.5">
-              <span className="flex h-[88px] w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-brand-tint to-[#D6E49A] text-xs font-semibold text-brand">
+              <span className="flex h-[88px] w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-brand-tint to-brand-tint-deep text-xs font-semibold text-brand-text">
                 {coverPreview ? (
                   // eslint-disable-next-line @next/next/no-img-element -- local object URL preview of the chosen file.
                   <img src={coverPreview} alt="Cover preview" className="h-full w-full object-cover" />
@@ -399,7 +399,7 @@ export function AddBookForm({ onCancel, onSaved, suggestions }: { onCancel: () =
                 )}
               </span>
               <span className="flex min-w-0 flex-col gap-1.5">
-                <span className="relative inline-flex h-11 w-fit cursor-pointer items-center gap-2 rounded-lg border border-dashed border-brand px-3.5 text-sm font-semibold text-brand hover:bg-brand-tint">
+                <span className="relative inline-flex h-11 w-fit cursor-pointer items-center gap-2 rounded-lg border border-dashed border-brand px-3.5 text-sm font-semibold text-brand-text hover:bg-brand-tint">
                   <Icon name="upload" width={16} height={16} />
                   {coverUploading ? "Uploading…" : coverKey ? "Change image" : "Choose image"}
                   <input
@@ -603,7 +603,7 @@ export function EditBookForm({
           <SubjectClassFields suggestions={suggestions} subject={book.subject} classLevel={book.classLevel} />
           <DField label="Cover image" name="cover" group full>
             <span className="flex items-center gap-3.5">
-              <span className="flex h-[88px] w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-brand-tint to-[#D6E49A] text-sm font-bold text-brand">
+              <span className="flex h-[88px] w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-gradient-to-br from-brand-tint to-brand-tint-deep text-sm font-bold text-brand-text">
                 {preview ? (
                   // eslint-disable-next-line @next/next/no-img-element -- signed storage URL or local preview.
                   <img src={preview} alt="" className="h-full w-full object-cover" />
@@ -612,7 +612,7 @@ export function EditBookForm({
                 )}
               </span>
               <span className="flex min-w-0 flex-col gap-1.5">
-                <span className="relative inline-flex h-11 w-fit cursor-pointer items-center gap-2 rounded-lg border border-dashed border-brand px-3.5 text-sm font-semibold text-brand hover:bg-brand-tint">
+                <span className="relative inline-flex h-11 w-fit cursor-pointer items-center gap-2 rounded-lg border border-dashed border-brand px-3.5 text-sm font-semibold text-brand-text hover:bg-brand-tint">
                   <Icon name="upload" width={16} height={16} />
                   {uploading ? "Uploading…" : preview ? "Change cover" : "Upload cover"}
                   <input
@@ -747,7 +747,7 @@ export function SellForm({
     return (
       <>
         <DialogBody>
-          <div className="flex items-start gap-3 rounded-xl border border-[#BBF7D0] bg-[#F0FDF4] p-4 text-sm text-[#166534]">
+          <div className="flex items-start gap-3 rounded-xl border border-success-line bg-success-bg p-4 text-sm text-success-strong">
             <Icon name="check_circle" className="mt-0.5 shrink-0" />
             <div>
               <p className="font-semibold">Sale recorded.</p>
@@ -755,7 +755,7 @@ export function SellForm({
             </div>
           </div>
         </DialogBody>
-        <div className="flex flex-wrap justify-end gap-3 border-t border-border bg-[#FAFBFC] px-6 py-4">
+        <div className="flex flex-wrap justify-end gap-3 border-t border-border bg-subtle-soft px-6 py-4">
           <Link href={`/academy/books/sales/${saleId}/receipt`} target="_blank" className={`${ROW_BTN} h-11`}>
             <Icon name="receipt_long" width={16} height={16} />
             View receipt
@@ -1065,7 +1065,7 @@ export function SaleActions({ sale, canManage }: { sale: BookSaleListRow; canMan
         <DialogBody>
           <p className="text-sm text-ink">This payment has its own receipt, separate from the sale&apos;s overall receipt.</p>
         </DialogBody>
-        <div className="flex flex-wrap justify-end gap-3 border-t border-border bg-[#FAFBFC] px-6 py-4">
+        <div className="flex flex-wrap justify-end gap-3 border-t border-border bg-subtle-soft px-6 py-4">
           {paymentId && (
             <Link href={`/academy/books/sales/${sale.id}/payments/${paymentId}/receipt`} target="_blank" className={`${ROW_BTN} h-11`}>
               <Icon name="receipt_long" width={16} height={16} />

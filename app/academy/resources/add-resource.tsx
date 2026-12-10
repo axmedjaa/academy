@@ -181,7 +181,7 @@ function AddResourceForm({
   const dropZoneTone = dragging
     ? "border-brand bg-brand-tint"
     : errors.file
-      ? "border-[#B91C1C] bg-app"
+      ? "border-danger bg-app"
       : "border-border-strong bg-app hover:border-brand";
 
   return (
@@ -215,7 +215,7 @@ function AddResourceForm({
                 <>
                   <span
                     aria-hidden="true"
-                    className="flex h-11 w-9 items-end justify-center rounded-[5px] border border-[#F5C6C6] bg-[#FDECEC] pb-1 text-[10px] font-bold text-[#B91C1C]"
+                    className="flex h-11 w-9 items-end justify-center rounded-[5px] border border-danger-line bg-danger-bg pb-1 text-[10px] font-bold text-danger"
                   >
                     PDF
                   </span>
@@ -224,7 +224,7 @@ function AddResourceForm({
                 </>
               ) : (
                 <>
-                  <span className="text-sm font-semibold text-brand">Choose a PDF</span>
+                  <span className="text-sm font-semibold text-brand-text">Choose a PDF</span>
                   <span className="text-xs font-normal text-muted">or drop it here. PDF only, up to 20 MB.</span>
                 </>
               )}
@@ -282,11 +282,11 @@ function AddResourceForm({
                   />
                   <span
                     aria-hidden="true"
-                    className="mt-0.5 h-[18px] w-[18px] shrink-0 rounded-full border-2 border-brand bg-white shadow-[inset_0_0_0_3px_#fff] peer-checked:bg-brand"
+                    className="mt-0.5 h-[18px] w-[18px] shrink-0 rounded-full border-2 border-brand bg-surface shadow-[inset_0_0_0_3px_var(--color-surface)] peer-checked:bg-brand"
                   />
                   <span className="flex flex-col">
                     <span className="text-sm font-bold">{choice.label}</span>
-                    <span className="text-[13px] font-normal text-[#4B5563]">{choice.description}</span>
+                    <span className="text-[13px] font-normal text-text3">{choice.description}</span>
                   </span>
                 </label>
               ))}

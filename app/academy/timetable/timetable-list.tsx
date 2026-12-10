@@ -208,7 +208,7 @@ export function TimetableList({ academyName, entries, branches, batches, courses
                       <Icon name="layers" width={16} height={16} />
                     )}
                     <span className="truncate">{card.name}</span>
-                    {on && <Icon name="check_circle" width={16} height={16} className="ml-auto shrink-0 text-brand" />}
+                    {on && <Icon name="check_circle" width={16} height={16} className="ml-auto shrink-0 text-brand-text" />}
                   </span>
                   <span className="truncate text-xs text-muted">
                     {card.id ? `${card.course} · ` : ""}
@@ -261,7 +261,7 @@ export function TimetableList({ academyName, entries, branches, batches, courses
             ))}
           </select>
           {hasActiveFilters && (
-            <button type="button" onClick={() => setFilters(EMPTY_FILTERS)} className="h-10 px-2 text-[13px] font-semibold text-brand hover:underline">
+            <button type="button" onClick={() => setFilters(EMPTY_FILTERS)} className="h-10 px-2 text-[13px] font-semibold text-brand-text hover:underline">
               Clear filters
             </button>
           )}
@@ -271,14 +271,14 @@ export function TimetableList({ academyName, entries, branches, batches, courses
       <div className="mb-8 overflow-hidden rounded-card border border-border bg-surface shadow-card">
         <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2 border-b-[3px] border-brand px-6 py-5">
           <div className="min-w-0 flex-[1_1_280px]">
-            <div className="text-xs font-bold uppercase tracking-[0.12em] text-brand">{academyName}</div>
+            <div className="text-xs font-bold uppercase tracking-[0.12em] text-brand-text">{academyName}</div>
             <div className="text-[22px] font-bold leading-tight text-ink">Weekly timetable</div>
           </div>
-          <div className="text-right text-[13px] text-[#374151]">{scopeText}</div>
+          <div className="text-right text-[13px] text-text2">{scopeText}</div>
         </div>
         <WeeklyGrid slots={gridSlots} toneFor={toneFor} batchCodeById={batchCodeById} />
         {usedBranchIds.length > 0 && (
-          <div className="flex flex-wrap items-center gap-4 px-6 py-3 text-xs text-[#374151]">
+          <div className="flex flex-wrap items-center gap-4 px-6 py-3 text-xs text-text2">
             <span className="font-semibold">Branches</span>
             {usedBranchIds.map((branchId) => {
               const tone = toneFor(branchId);
@@ -610,7 +610,7 @@ function AddClassForm({
 
           <div className="flex min-w-0 flex-col gap-1.5 text-[13px] font-semibold text-ink">
             <span id="tt-days-label">
-              Days (pick one or more)<span aria-hidden="true" className="text-[#B91C1C]"> *</span>
+              Days (pick one or more)<span aria-hidden="true" className="text-danger"> *</span>
             </span>
             <div role="group" aria-labelledby="tt-days-label" className="grid grid-cols-2 gap-2">
               {DAYS_OF_WEEK.map((day) => {
@@ -635,7 +635,7 @@ function AddClassForm({
               })}
             </div>
             {errors.daysOfWeek && (
-              <span id="fe-daysOfWeek" role="alert" className="text-xs font-medium text-[#B91C1C]">
+              <span id="fe-daysOfWeek" role="alert" className="text-xs font-medium text-danger">
                 {errors.daysOfWeek}
               </span>
             )}
@@ -695,7 +695,7 @@ function AddClassForm({
                 </div>
               ))}
               {errors.endTime && (
-                <span id="fe-endTime" role="alert" className="text-xs font-medium text-[#B91C1C]">
+                <span id="fe-endTime" role="alert" className="text-xs font-medium text-danger">
                   {errors.endTime}
                 </span>
               )}

@@ -26,7 +26,7 @@ export function AccountTabs({ current, notificationsHref }: { current: AccountTa
             href={tab.href}
             aria-current={on ? "page" : undefined}
             className={`inline-flex min-h-11 shrink-0 items-center whitespace-nowrap px-3 text-[14px] sm:px-4 sm:text-[15px] no-underline hover:no-underline ${
-              on ? "font-semibold !text-brand shadow-[inset_0_-2px_0_var(--color-brand)]" : "font-medium !text-[#374151] hover:!text-ink"
+              on ? "font-semibold !text-brand-text shadow-[inset_0_-2px_0_var(--color-brand)]" : "font-medium !text-text2 hover:!text-ink"
             }`}
           >
             {tab.label}

@@ -13,10 +13,10 @@ import { DesignDialog, DialogBody } from "@/app/academy/_shell/design-form";
 
 /** Cover tints, repeated in card order (design `CV`). */
 const COVERS = [
-  { cover: "bg-[#ECF2C1]", ink: "bg-[#3D5901]" },
-  { cover: "bg-[#FEF3C7]", ink: "bg-[#C2760A]" },
-  { cover: "bg-[#E6F0FD]", ink: "bg-[#1D4ED8]" },
-  { cover: "bg-[#E7F6EC]", ink: "bg-[#15803D]" },
+  { cover: "bg-brand-tint", ink: "bg-brand" },
+  { cover: "bg-warning-bg", ink: "bg-[#C2760A]" },
+  { cover: "bg-info-bg", ink: "bg-[#1D4ED8]" },
+  { cover: "bg-success-bg", ink: "bg-[#15803D]" },
 ];
 
 const FOOTER_BTN =
@@ -50,8 +50,8 @@ export function ResourceGrid({ resources, canManage }: { resources: ResourceReco
                 {resource.programName ?? "General"} · {formatDate(resource.createdAt)} · {resource.createdByName}
               </p>
             </div>
-            <div className="flex flex-wrap items-center border-t border-[#EEF0F3] px-1.5 pb-1 pt-2.5">
-              <span className="flex flex-1 flex-col whitespace-nowrap text-xs leading-snug text-[#4B5563]">
+            <div className="flex flex-wrap items-center border-t border-subtle px-1.5 pb-1 pt-2.5">
+              <span className="flex flex-1 flex-col whitespace-nowrap text-xs leading-snug text-text3">
                 <span>{formatFileSize(resource.fileSizeBytes)}</span>
                 {resource.pageCount && <span>{formatPageCount(resource.pageCount)}</span>}
               </span>
@@ -69,14 +69,14 @@ export function ResourceGrid({ resources, canManage }: { resources: ResourceReco
                 type="button"
                 onClick={() => setViewing(resource)}
                 aria-label={`View ${resource.name}`}
-                className="mr-1 h-11 whitespace-nowrap rounded-lg px-1.5 text-[13px] font-semibold text-brand hover:text-brand-hover"
+                className="mr-1 h-11 whitespace-nowrap rounded-lg px-1.5 text-[13px] font-semibold text-brand-text hover:text-brand-hover"
               >
                 View <span aria-hidden="true">→</span>
               </button>
               <a
                 href={downloadHref(resource.id)}
                 aria-label={`Download ${resource.name}`}
-                className="inline-flex h-11 items-center rounded-full bg-[linear-gradient(135deg,#A9BF03,#D6E49A)] px-3.5 text-[13px] font-bold !text-ink shadow-[0_4px_10px_rgba(110,140,2,0.35)] transition-[filter] duration-150 hover:no-underline hover:brightness-105"
+                className="inline-flex h-11 items-center rounded-full bg-[linear-gradient(135deg,#A9BF03,#D6E49A)] px-3.5 text-[13px] font-bold !text-night shadow-[0_4px_10px_rgba(110,140,2,0.35)] transition-[filter] duration-150 hover:no-underline hover:brightness-105"
               >
                 Download
               </a>
@@ -116,17 +116,17 @@ function Cover({ index, label }: { index: number; label: string }) {
   const { cover, ink } = COVERS[index % COVERS.length];
   return (
     <div className={`relative flex h-[132px] items-center justify-center overflow-hidden rounded-xl ${cover}`}>
-      <span aria-hidden="true" className="absolute h-24 w-[74px] translate-x-[26px] rotate-[9deg] rounded-md bg-white opacity-60" />
+      <span aria-hidden="true" className="absolute h-24 w-[74px] translate-x-[26px] rotate-[9deg] rounded-md bg-surface opacity-60" />
       <span
         aria-hidden="true"
-        className="relative flex h-[100px] w-[78px] -rotate-[5deg] flex-col gap-[5px] rounded-md bg-white px-[9px] py-2.5 shadow-[0_8px_18px_rgba(17,24,39,0.18)]"
+        className="relative flex h-[100px] w-[78px] -rotate-[5deg] flex-col gap-[5px] rounded-md bg-surface px-[9px] py-2.5 shadow-[0_8px_18px_rgba(17,24,39,0.18)]"
       >
         <span className={`self-start rounded-[3px] px-[5px] py-px text-[9px] font-bold text-white ${ink}`}>PDF</span>
         {["w-full", "w-full", "w-[70%]", "w-full"].map((width, line) => (
           <span key={line} className={`h-[5px] rounded-[3px] opacity-35 ${width} ${ink}`} />
         ))}
       </span>
-      <span className="absolute left-2.5 top-2.5 rounded-full bg-white px-2.5 py-[3px] text-xs font-semibold text-ink">{label}</span>
+      <span className="absolute left-2.5 top-2.5 rounded-full bg-surface px-2.5 py-[3px] text-xs font-semibold text-ink">{label}</span>
     </div>
   );
 }
@@ -158,11 +158,11 @@ function ResourceViewer({ resource, onClose }: { resource: ResourceRecord; onClo
   return (
     <>
       <DialogBody>
-        <div className="hidden h-[60dvh] items-center justify-center overflow-hidden rounded-xl bg-[#E5E7EB] sm:flex">
+        <div className="hidden h-[60dvh] items-center justify-center overflow-hidden rounded-xl bg-border sm:flex">
           {preview.url ? (
             <iframe src={preview.url} title={resource.name} className="h-full w-full border-0" />
           ) : (
-            <p role={preview.error ? "alert" : "status"} className="px-6 text-center text-sm text-[#4B5563]">
+            <p role={preview.error ? "alert" : "status"} className="px-6 text-center text-sm text-text3">
               {preview.error ?? "Opening document…"}
             </p>
           )}
@@ -171,14 +171,14 @@ function ResourceViewer({ resource, onClose }: { resource: ResourceRecord; onClo
           href={fileHref(resource.id)}
           target="_blank"
           rel="noopener"
-          className="flex min-h-11 items-center justify-center text-sm font-semibold !text-brand sm:mt-2 sm:text-[13px]"
+          className="flex min-h-11 items-center justify-center text-sm font-semibold !text-brand-text sm:mt-2 sm:text-[13px]"
         >
           Open in a new tab
         </a>
       </DialogBody>
       <div className="flex flex-wrap justify-end gap-2 border-t border-border px-5 py-3">
         {resource.visibility === "public" && (
-          <button type="button" onClick={copyLink} className={`${FOOTER_BTN} mr-auto text-brand hover:bg-brand-tint`}>
+          <button type="button" onClick={copyLink} className={`${FOOTER_BTN} mr-auto text-brand-text hover:bg-brand-tint`}>
             Copy link
           </button>
         )}

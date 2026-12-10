@@ -230,7 +230,7 @@ export default async function AcademyCertificatesPage({
                   <td className={rtTd} data-label="Student">
                     <Link
                       href={`/academy/students/${certificate.studentId}`}
-                      className="font-semibold text-ink no-underline hover:text-brand hover:underline"
+                      className="font-semibold text-ink no-underline hover:text-brand-text hover:underline"
                     >
                       {student?.fullName ?? "Student"}
                     </Link>
@@ -267,7 +267,7 @@ export default async function AcademyCertificatesPage({
                     {issued ? (
                       <Link
                         href={`/academy/certificates/${certificate.id}/print`}
-                        className="font-semibold !text-brand no-underline hover:underline"
+                        className="font-semibold !text-brand-text no-underline hover:underline"
                       >
                         View
                       </Link>

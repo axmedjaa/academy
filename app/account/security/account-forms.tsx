@@ -186,7 +186,7 @@ export function ChangePasswordButton() {
 export function PendingEmailNotice({ pendingEmail }: { pendingEmail: string }) {
   const [sending, startSending] = useTransition();
   return (
-    <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#BFDBFE] bg-[#EFF6FF] px-3 py-2.5 text-[13px] text-[#1E40AF]">
+    <div className="mt-3 flex flex-wrap items-center justify-between gap-3 rounded-lg border border-info-line bg-info-bg px-3 py-2.5 text-[13px] text-info-strong">
       <span>
         Confirmation pending for <span className="font-semibold">{pendingEmail}</span>. Your email stays the same until you open the
         link.
@@ -205,7 +205,7 @@ export function PendingEmailNotice({ pendingEmail }: { pendingEmail: string }) {
             }
           })
         }
-        className="min-h-10 font-semibold text-[#1E40AF] hover:underline disabled:opacity-50"
+        className="min-h-10 font-semibold text-info-strong hover:underline disabled:opacity-50"
       >
         {sending ? "Sending…" : "Resend link"}
       </button>

@@ -52,7 +52,7 @@ export default async function BookPaymentsPage({ searchParams }: { searchParams:
         href={key === "history" ? "/academy/books/payments?view=history" : "/academy/books/payments"}
         role="tab"
         aria-selected={on}
-        className={`inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-lg px-3.5 text-[13px] font-semibold !no-underline hover:!no-underline ${on ? "bg-surface !text-brand shadow-card" : "!text-[#374151]"}`}
+        className={`inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-lg px-3.5 text-[13px] font-semibold !no-underline hover:!no-underline ${on ? "bg-surface !text-brand-text shadow-card" : "!text-text2"}`}
       >
         {label} <span className="rounded-full bg-surface/70 px-1.5 text-xs tabular-nums">{count}</span>
       </Link>
@@ -71,7 +71,7 @@ export default async function BookPaymentsPage({ searchParams }: { searchParams:
           { label: "Balance to collect", value: sumByCurrency(owing.map((o) => ({ cents: o.outstandingCents, currency: o.currency }))), sub: `${owing.length} open orders` },
         ]}
       />
-      <div role="tablist" aria-label="Payment views" className="mb-4 flex w-fit max-w-full gap-1 overflow-x-auto rounded-xl bg-[#EEF0F3] p-1">
+      <div role="tablist" aria-label="Payment views" className="mb-4 flex w-fit max-w-full gap-1 overflow-x-auto rounded-xl bg-subtle p-1">
         {tabLink("balances", "Balance", owing.length)}
         {tabLink("history", "History", payments.length)}
       </div>

@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { getAuthContext } from "@/lib/auth/auth-context";
 import { AuthCard } from "@/lib/ui/auth-components";
-import { color } from "@/lib/ui/theme";
+import { cssColor as color } from "@/lib/ui/theme";
 import { RegenerateRecoveryCodesForm } from "./regenerate-recovery-codes-form";
 
 // PLAN.md Item 15 ("regenerateRecoveryCodes + display-once UI") lives, per

@@ -46,7 +46,7 @@ export function SubscriptionsManager({ subscriptions, now }: { subscriptions: Pl
             <div className="col-span-full min-w-0 @[760px]:col-span-1">
               <Link
                 href={`/platform/academies/${subscription.academyId}`}
-                className="font-semibold !text-ink no-underline [overflow-wrap:anywhere] hover:!text-brand hover:underline"
+                className="font-semibold !text-ink no-underline [overflow-wrap:anywhere] hover:!text-brand-text hover:underline"
               >
                 {subscription.academyName}
               </Link>

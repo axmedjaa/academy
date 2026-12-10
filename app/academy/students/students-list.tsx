@@ -243,13 +243,13 @@ export function StudentsList({
                         fullName={student.fullName}
                         photoUrl={photoUrlByStudentId.get(student.id) ?? null}
                         onPreview={() => setPreviewRowId(student.id)}
-                        sizeClassName="h-10 w-10 ring-2 ring-white shadow-[0_0_0_1px_#E2E5EA]"
+                        sizeClassName="h-10 w-10 ring-2 ring-white shadow-[0_0_0_1px_var(--color-border)]"
                       />
                       <Link
                         href={`/academy/students/${student.id}`}
                         className="flex min-h-11 min-w-0 flex-col justify-center no-underline hover:no-underline"
                       >
-                        <span className="font-semibold leading-snug !text-brand [overflow-wrap:anywhere] hover:underline">
+                        <span className="font-semibold leading-snug !text-brand-text [overflow-wrap:anywhere] hover:underline">
                           {student.fullName}
                         </span>
                         <span className="text-xs text-muted">
@@ -518,7 +518,7 @@ export function StudentsList({
             </p>
             <Link
               href={`/academy/students/${editingStudent.id}`}
-              className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold !text-brand no-underline hover:underline"
+              className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold !text-brand-text no-underline hover:underline"
             >
               Enroll in more courses or withdraw on the student&apos;s page
             </Link>

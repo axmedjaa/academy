@@ -60,7 +60,7 @@ function ChatButton({
   children: React.ReactNode;
   text: string;
 }) {
-  const base = `inline-flex shrink-0 items-center bg-surface !text-[#374151] transition-colors duration-150 ${SHAPE[variant]}`;
+  const base = `inline-flex shrink-0 items-center bg-surface !text-text2 transition-colors duration-150 ${SHAPE[variant]}`;
   if (!href) {
     return (
       <span role="link" aria-disabled="true" aria-label={label} title={title} className={`${base} cursor-not-allowed opacity-45`}>
@@ -76,7 +76,7 @@ function ChatButton({
       rel="noopener noreferrer"
       aria-label={label}
       title={title}
-      className={`${base} hover:border-[#9CA3AF] hover:bg-app focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40`}
+      className={`${base} hover:border-faint hover:bg-app focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40`}
     >
       {children}
       {variant === "pill" && text}

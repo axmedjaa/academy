@@ -84,14 +84,14 @@ export function UsageManager({ rows }: { rows: AcademyUsageOverviewRow[] }) {
             <li
               key={row.academyId}
               className={`flex flex-col rounded-card border bg-surface px-5 py-4 shadow-card ${
-                overLimit ? "border-[#FCA5A5] ring-1 ring-[#FCA5A5]" : "border-border"
+                overLimit ? "border-danger-line ring-1 ring-danger-line" : "border-border"
               }`}
             >
               <div className="mb-3 flex items-start justify-between gap-3">
                 <div className="min-w-0">
                   <Link
                     href={`/platform/academies/${row.academyId}`}
-                    className="font-semibold !text-ink no-underline [overflow-wrap:anywhere] hover:!text-brand hover:underline"
+                    className="font-semibold !text-ink no-underline [overflow-wrap:anywhere] hover:!text-brand-text hover:underline"
                   >
                     {row.academyName}
                   </Link>

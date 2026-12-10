@@ -1,6 +1,6 @@
 import { Bone, SkeletonHeader, SkeletonPage } from "@/app/academy/_shell/skeletons";
 
-const PANEL = "rounded-[20px] border border-[#E5E7EB] bg-surface p-6";
+const PANEL = "rounded-[20px] border border-border bg-surface p-6";
 
 /** Dashboard: the real title, then the KPI bento, the payments strip, the
  * two activity panels and the two chart panels, in neutral placeholders. */
@@ -11,7 +11,7 @@ export default function DashboardLoading() {
 
       <div className="@container" aria-hidden="true">
         <div className="mb-8 grid grid-cols-1 gap-6 @[480px]:grid-cols-2 @[860px]:grid-cols-3">
-          <div className="flex min-h-[200px] flex-col justify-between rounded-[20px] border border-[#E5E7EB] bg-surface p-7 @[480px]:col-span-2 @[860px]:col-span-1 @[860px]:row-span-2">
+          <div className="flex min-h-[200px] flex-col justify-between rounded-[20px] border border-border bg-surface p-7 @[480px]:col-span-2 @[860px]:col-span-1 @[860px]:row-span-2">
             <span className="flex items-center gap-3">
               <Bone className="h-12 w-12 rounded-[14px]" />
               <Bone className="h-4 w-28" />
@@ -22,7 +22,7 @@ export default function DashboardLoading() {
             </span>
           </div>
           {Array.from({ length: 4 }).map((_, index) => (
-            <div key={index} className="flex min-h-[196px] flex-col justify-between rounded-[20px] border border-[#E5E7EB] bg-surface p-[22px]">
+            <div key={index} className="flex min-h-[196px] flex-col justify-between rounded-[20px] border border-border bg-surface p-[22px]">
               <Bone className="h-[46px] w-[46px] rounded-[14px]" />
               <span className="flex flex-col gap-2">
                 <Bone className="h-9 w-20" />
@@ -31,7 +31,7 @@ export default function DashboardLoading() {
               </span>
             </div>
           ))}
-          <div className="flex min-h-[140px] items-center gap-4 rounded-2xl border border-[#E5E7EB] bg-surface px-6 @[480px]:col-span-2 @[480px]:min-h-[96px] @[860px]:col-span-3">
+          <div className="flex min-h-[140px] items-center gap-4 rounded-2xl border border-border bg-surface px-6 @[480px]:col-span-2 @[480px]:min-h-[96px] @[860px]:col-span-3">
             <Bone className="h-12 w-12 rounded-xl" />
             <span className="flex flex-1 flex-col gap-2">
               <Bone className="h-4 w-40" />

@@ -476,18 +476,18 @@ export function StudentOverview({
         Enrolled courses <span className="font-normal text-muted">({active.length})</span>
       </BlockTitle>
       {active.length === 0 ? (
-        <div className="mb-8 flex flex-wrap items-center gap-4 rounded-card border border-[#DCE8A8] bg-brand-tint px-5 py-4">
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-surface text-brand" aria-hidden="true">
+        <div className="mb-8 flex flex-wrap items-center gap-4 rounded-card border border-brand-tint-strong bg-brand-tint px-5 py-4">
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-surface text-brand-text" aria-hidden="true">
             <Icon name="user_plus" width={20} height={20} />
           </span>
           <div className="min-w-0 flex-1">
             <div className="font-semibold text-ink">{student.status === "archived" ? "Archived, not enrolled" : "Not enrolled in a course yet"}</div>
             {student.enrollmentNote ? (
-              <p className="mt-0.5 text-[13px] text-[#374151] [overflow-wrap:anywhere]">
+              <p className="mt-0.5 text-[13px] text-text2 [overflow-wrap:anywhere]">
                 <span className="font-semibold">Note:</span> {student.enrollmentNote}
               </p>
             ) : (
-              <p className="mt-0.5 text-[13px] text-[#374151]">
+              <p className="mt-0.5 text-[13px] text-text2">
                 Enrolling picks a batch and the courses the student takes in it. Each course gets its own fee plan.
               </p>
             )}
@@ -528,7 +528,7 @@ export function StudentOverview({
                   <td className={`${rtTd} font-semibold`} data-label="Course">
                     <Link
                       href={`/academy/courses/${enrollment.courseId}`}
-                      className="inline-flex min-h-11 items-center !text-brand no-underline hover:underline"
+                      className="inline-flex min-h-11 items-center !text-brand-text no-underline hover:underline"
                     >
                       {enrollment.courseName}
                     </Link>
@@ -850,7 +850,7 @@ function WithdrawDialog({
             <dl className="grid grid-cols-1 divide-y divide-border rounded-lg border border-border bg-surface text-sm">
               {financial.map(([label, value]) => (
                 <div key={label} className="flex items-baseline justify-between gap-3 px-3 py-2">
-                  <dt className="text-[#374151]">{label}</dt>
+                  <dt className="text-text2">{label}</dt>
                   <dd className="text-right font-semibold tabular-nums text-ink">{value}</dd>
                 </div>
               ))}
@@ -877,17 +877,17 @@ function WithdrawDialog({
                   value="keep"
                   checked={choice === "keep"}
                   onChange={() => setChoice("keep")}
-                  className="mt-1 accent-[#3D5901]"
+                  className="mt-1 accent-brand-text"
                 />
                 <span>
-                  <span className={`block font-semibold ${choice === "keep" ? "text-brand" : "text-ink"}`}>Withdraw without refund</span>
-                  <span className="block text-[13px] text-[#374151]">Every payment stays on record; nothing is returned.</span>
+                  <span className={`block font-semibold ${choice === "keep" ? "text-brand-text" : "text-ink"}`}>Withdraw without refund</span>
+                  <span className="block text-[13px] text-text2">Every payment stays on record; nothing is returned.</span>
                 </span>
               </label>
               <label
                 className={`flex min-h-11 items-start gap-3 rounded-lg border px-3.5 py-2.5 text-sm ${
                   refundUnavailable
-                    ? "cursor-not-allowed border-border bg-[#FAFBFC] opacity-80"
+                    ? "cursor-not-allowed border-border bg-subtle-soft opacity-80"
                     : choice === "refund"
                       ? "cursor-pointer border-brand bg-brand-tint"
                       : "cursor-pointer border-border-strong bg-surface"
@@ -901,13 +901,13 @@ function WithdrawDialog({
                   disabled={Boolean(refundUnavailable)}
                   onChange={() => setChoice("refund")}
                   aria-describedby="wd-refund-why"
-                  className="mt-1 accent-[#3D5901]"
+                  className="mt-1 accent-brand-text"
                 />
                 <span>
-                  <span className={`block font-semibold ${refundUnavailable ? "text-[#6B7280]" : refunding ? "text-brand" : "text-ink"}`}>
+                  <span className={`block font-semibold ${refundUnavailable ? "text-muted" : refunding ? "text-brand-text" : "text-ink"}`}>
                     Withdraw and record refund
                   </span>
-                  <span id="wd-refund-why" className={`block text-[13px] ${refundUnavailable ? "text-[#6B7280]" : "text-[#374151]"}`}>
+                  <span id="wd-refund-why" className={`block text-[13px] ${refundUnavailable ? "text-muted" : "text-text2"}`}>
                     {refundUnavailable ?? `Record money the academy has already returned, up to ${money(maxRefundable)}.`}
                   </span>
                 </span>
@@ -970,7 +970,7 @@ function WithdrawDialog({
                   {REFUND_METHODS.map((option) => (
                     <label
                       key={option.value}
-                      className="inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-app has-[:checked]:border-brand has-[:checked]:bg-brand-tint has-[:checked]:text-brand has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/30"
+                      className="inline-flex min-h-11 cursor-pointer items-center rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-app has-[:checked]:border-brand has-[:checked]:bg-brand-tint has-[:checked]:text-brand-text has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/30"
                     >
                       <input
                         type="radio"
@@ -1000,8 +1000,8 @@ function WithdrawDialog({
                 />
               </DField>
               <DField label="Confirmation" name="refundConfirmed" group full error={errors.refundConfirmed}>
-                <label className="flex items-start gap-2.5 text-[13px] font-normal text-[#374151]">
-                  <input type="checkbox" name="refundConfirmed" value="yes" className="mt-0.5 h-4 w-4 accent-[#3D5901]" />
+                <label className="flex items-start gap-2.5 text-[13px] font-normal text-text2">
+                  <input type="checkbox" name="refundConfirmed" value="yes" className="mt-0.5 h-4 w-4 accent-brand-text" />
                   <span>
                     I confirm {refundLabel} has already been returned to {studentName}. The system only records it; it
                     doesn&apos;t send money.
@@ -1011,7 +1011,7 @@ function WithdrawDialog({
             </section>
           )}
 
-          <section className="col-span-full rounded-lg border border-border bg-[#FAFBFC] p-3 text-[13px] text-[#374151]" aria-labelledby="wd-what">
+          <section className="col-span-full rounded-lg border border-border bg-subtle-soft p-3 text-[13px] text-text2" aria-labelledby="wd-what">
             <h3 id="wd-what" className="mb-1.5 font-semibold text-ink">
               What happens
             </h3>
@@ -1051,8 +1051,8 @@ export function StatCards({ items }: { items: { label: string; value: string; hi
       {items.map((card) => (
         <div key={card.label} className="rounded-card border border-border bg-surface p-5 shadow-card">
           <div className="flex items-center justify-between">
-            <span className="text-[13px] text-[#374151]">{card.label}</span>
-            <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-brand-tint text-brand">
+            <span className="text-[13px] text-text2">{card.label}</span>
+            <span className="flex h-9 w-9 items-center justify-center rounded-[10px] bg-brand-tint text-brand-text">
               <Icon name={card.icon} width={18} height={18} />
             </span>
           </div>
@@ -1086,8 +1086,8 @@ export function ManageStudentSection({
   const active = student.status === "active";
 
   return (
-    <section className="mb-8 overflow-hidden rounded-card border border-[#DCE8A8] bg-surface shadow-card" aria-labelledby="manage-student">
-      <h2 id="manage-student" className="border-b border-[#DCE8A8] bg-[#FBF5F6] px-5 py-3 text-[15px] font-semibold text-ink">
+    <section className="mb-8 overflow-hidden rounded-card border border-brand-tint-strong bg-surface shadow-card" aria-labelledby="manage-student">
+      <h2 id="manage-student" className="border-b border-brand-tint-strong bg-brand-tint-soft px-5 py-3 text-[15px] font-semibold text-ink">
         Manage this student
       </h2>
       {canArchive && (

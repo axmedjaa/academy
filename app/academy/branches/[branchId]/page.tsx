@@ -159,7 +159,7 @@ export default async function BranchDetailPage({
         <>
           <BlockTitle
             actions={
-              <Link href={studentsHref} className="text-sm font-semibold !text-brand no-underline hover:underline">
+              <Link href={studentsHref} className="text-sm font-semibold !text-brand-text no-underline hover:underline">
                 Open all students at this branch
               </Link>
             }
@@ -184,7 +184,7 @@ export default async function BranchDetailPage({
                 {studentsResult.data.rows.map((student) => (
                   <tr key={student.id} className={trHover}>
                     <td className={`${rtTd} font-semibold`} data-label="Student">
-                      <Link href={`/academy/students/${student.id}`} className="!text-brand no-underline hover:underline">
+                      <Link href={`/academy/students/${student.id}`} className="!text-brand-text no-underline hover:underline">
                         {student.fullName}
                       </Link>
                     </td>
@@ -354,7 +354,7 @@ export default async function BranchDetailPage({
                 <td className={rtTd} data-label="Roster">
                   <Link
                     href={`/academy/batches/${batch.id}`}
-                    className="inline-flex min-h-11 items-center font-semibold !text-brand no-underline hover:underline"
+                    className="inline-flex min-h-11 items-center font-semibold !text-brand-text no-underline hover:underline"
                   >
                     Open
                   </Link>
@@ -369,7 +369,7 @@ export default async function BranchDetailPage({
         <>
           <BlockTitle
             actions={
-              <Link href="/academy/timetable" className="text-sm font-semibold !text-brand no-underline hover:underline">
+              <Link href="/academy/timetable" className="text-sm font-semibold !text-brand-text no-underline hover:underline">
                 Open timetable
               </Link>
             }

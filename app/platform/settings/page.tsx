@@ -62,7 +62,7 @@ export default async function PlatformSettingsPage() {
     <div className={PAGE_WRAP}>
       <PageHeader title="Settings" description="Platform-wide switches." />
 
-      <div role="note" className="mb-4 flex items-start gap-3 rounded-card border border-[#FDE68A] bg-[#FFFBEB] px-4 py-3.5 text-sm text-[#92400E]">
+      <div role="note" className="mb-4 flex items-start gap-3 rounded-card border border-warning-line bg-warning-bg px-4 py-3.5 text-sm text-warning-strong">
         <Icon name="warning" width={20} height={20} className="mt-px shrink-0" />
         <div>
           <p className="font-semibold">Read-only</p>
@@ -76,7 +76,7 @@ export default async function PlatformSettingsPage() {
             <li key={row.label} className="flex items-center justify-between gap-4 border-b border-border py-4 last:border-b-0">
               <div className="min-w-0">
                 <p className="text-sm font-semibold text-ink">{row.label}</p>
-                <p className="text-[13px] text-[#374151]">{row.hint}</p>
+                <p className="text-[13px] text-text2">{row.hint}</p>
               </div>
               <span className="shrink-0">
                 <Badge label={row.on ? "On" : "Off"} tone={row.on ? (row.warnWhenOn ? "amber" : "green") : "gray"} />

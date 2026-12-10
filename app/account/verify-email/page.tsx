@@ -1,6 +1,6 @@
 import { applyEmailChangeToken } from "@/lib/auth/email-change";
 import { AuthCard, AuthLink } from "@/lib/ui/auth-components";
-import { color } from "@/lib/ui/theme";
+import { cssColor as color } from "@/lib/ui/theme";
 
 /**
  * `/account/verify-email?token=...` — the link sent by

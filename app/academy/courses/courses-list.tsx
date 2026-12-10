@@ -107,13 +107,13 @@ export function CoursesList({ courses, programs, instructors, canManage }: Props
                         type="button"
                         onClick={() => setPreviewImageId(course.id)}
                         aria-label={`View ${course.name}'s image`}
-                        className="h-10 w-10 shrink-0 overflow-hidden rounded-full border-2 border-white shadow-[0_0_0_1px_#E2E5EA] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
+                        className="h-10 w-10 shrink-0 overflow-hidden rounded-full border-2 border-white shadow-[0_0_0_1px_var(--color-border)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/40"
                       >
                         {/* eslint-disable-next-line @next/next/no-img-element -- signed storage URL; this codebase renders images with plain <img> */}
                         <img src={course.imageUrl} alt="" className="h-full w-full object-cover" />
                       </button>
                     ) : (
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-tint text-[13px] font-bold text-brand">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-brand-tint text-[13px] font-bold text-brand-text">
                         {courseInitials(course.name)}
                       </span>
                     )}
@@ -121,7 +121,7 @@ export function CoursesList({ courses, programs, instructors, canManage }: Props
                       href={`/academy/courses/${course.id}`}
                       className="flex min-h-11 min-w-0 flex-col justify-center no-underline hover:no-underline"
                     >
-                      <span className="font-semibold leading-snug !text-brand [overflow-wrap:anywhere] hover:underline">
+                      <span className="font-semibold leading-snug !text-brand-text [overflow-wrap:anywhere] hover:underline">
                         {course.name}
                       </span>
                       {course.code && <span className="text-xs text-muted">{course.code}</span>}

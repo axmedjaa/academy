@@ -82,7 +82,7 @@ export function ChangePlanButton({
   }
 
   if (choices.length === 0) {
-    return <p className="mt-3 text-xs text-[#4B5563]">No other active, priced plan to move to.</p>;
+    return <p className="mt-3 text-xs text-text3">No other active, priced plan to move to.</p>;
   }
 
   return (
@@ -99,7 +99,7 @@ export function ChangePlanButton({
         {overLimit ? (
           <div className="flex min-h-0 flex-1 flex-col">
             <DialogBody>
-              <div role="status" className="rounded-lg border border-[#FDE68A] bg-warning-bg p-4 text-sm text-ink">
+              <div role="status" className="rounded-lg border border-warning-line bg-warning-bg p-4 text-sm text-ink">
                 <p className="font-semibold text-warning">The plan was changed. The academy is above these limits:</p>
                 <ul className="mt-2 grid gap-1">
                   {overLimit.map((row) => {
@@ -111,7 +111,7 @@ export function ChangePlanButton({
                     );
                   })}
                 </ul>
-                <p className="mt-2 text-[#374151]">
+                <p className="mt-2 text-text2">
                   Nothing was deleted and the academy stays active. It can&apos;t add more of these until it&apos;s under the limit.
                 </p>
               </div>
@@ -150,13 +150,13 @@ export function ChangePlanButton({
                 <dl className="mt-4 grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-x-6 gap-y-2 rounded-lg border border-border bg-app p-4 text-sm">
                   {PLAN_LIMITS.map((limit) => (
                     <div key={limit.key} className="flex justify-between gap-3">
-                      <dt className="text-[#374151]">{limit.label}</dt>
+                      <dt className="text-text2">{limit.label}</dt>
                       <dd className="font-semibold tabular-nums text-ink">{formatLimit(limit.unit, selected.limits[limit.key])}</dd>
                     </div>
                   ))}
                   {PLAN_FEATURES.map((feature) => (
                     <div key={feature.key} className="flex justify-between gap-3">
-                      <dt className="text-[#374151]">{feature.label}</dt>
+                      <dt className="text-text2">{feature.label}</dt>
                       <dd className="font-semibold text-ink">{selected.features[feature.column] ? "Included" : "Not included"}</dd>
                     </div>
                   ))}

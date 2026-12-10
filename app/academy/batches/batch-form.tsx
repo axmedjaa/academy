@@ -41,7 +41,7 @@ function StatusField({ initial }: { initial: "planned" | "active" | "completed" 
             key={option.value}
             className={`rounded-lg border px-3 py-2 text-[13px] ${value === option.value ? "border-brand bg-brand-tint" : "border-border bg-surface"}`}
           >
-            <b className="font-semibold text-ink">{option.label}</b> <span className="text-[#4B5563]">{option.description}</span>
+            <b className="font-semibold text-ink">{option.label}</b> <span className="text-text3">{option.description}</span>
           </span>
         ))}
       </span>
@@ -153,7 +153,7 @@ function CourseDatesRow({
   const panelId = `course-dates-${course.id}`;
 
   return (
-    <div className={`rounded-xl border bg-surface ${invalid ? "border-[#B91C1C]" : "border-border"}`}>
+    <div className={`rounded-xl border bg-surface ${invalid ? "border-danger" : "border-border"}`}>
       <button
         type="button"
         aria-expanded={expanded}
@@ -165,7 +165,7 @@ function CourseDatesRow({
           <span className="block text-sm font-medium text-ink [overflow-wrap:anywhere]">{course.name}</span>
           <span className={`block text-xs tabular-nums ${start || end ? "text-ink" : "text-muted"}`}>{summary}</span>
         </span>
-        <span className="shrink-0 text-xs font-semibold text-brand">{expanded ? "Done" : start || end ? "Edit dates" : "Set dates"}</span>
+        <span className="shrink-0 text-xs font-semibold text-brand-text">{expanded ? "Done" : start || end ? "Edit dates" : "Set dates"}</span>
       </button>
       <div id={panelId} hidden={!expanded} className="grid grid-cols-1 gap-2 border-t border-border px-3 pb-3 pt-2 sm:grid-cols-2">
         <label className="flex min-w-0 flex-col gap-1 text-xs font-medium text-muted">
@@ -193,7 +193,7 @@ function CourseDatesRow({
           />
         </label>
         {invalid && (
-          <span role="alert" className="col-span-full text-xs font-medium text-[#B91C1C]">
+          <span role="alert" className="col-span-full text-xs font-medium text-danger">
             The end date can&apos;t be before the start date.
           </span>
         )}
@@ -391,9 +391,9 @@ function BatchFields({
               </DField>
               {programId && (
                 <span aria-live="polite" className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[13px] font-medium text-brand">Included courses:</span>
+                  <span className="text-[13px] font-medium text-brand-text">Included courses:</span>
                   {selected.map((course) => (
-                    <span key={course.id} className="inline-flex min-h-8 items-center rounded-full bg-brand-tint px-2.5 text-xs font-semibold text-brand">
+                    <span key={course.id} className="inline-flex min-h-8 items-center rounded-full bg-brand-tint px-2.5 text-xs font-semibold text-brand-text">
                       {course.name}
                     </span>
                   ))}
@@ -405,7 +405,7 @@ function BatchFields({
             <div className="flex min-w-0 flex-col gap-1.5">
               <span className="text-[13px] font-semibold text-ink" id="batch-course-label">
                 Courses
-                <span aria-hidden="true" className="text-[#B91C1C]">
+                <span aria-hidden="true" className="text-danger">
                   {" "}
                   *
                 </span>
@@ -415,14 +415,14 @@ function BatchFields({
                   <span className="text-[13px] font-medium text-muted">Pick one or more courses.</span>
                 ) : (
                   <>
-                    <span className="text-[13px] font-medium text-brand">{selected.length} selected:</span>
+                    <span className="text-[13px] font-medium text-brand-text">{selected.length} selected:</span>
                     {selected.map((course) => (
                       <button
                         key={course.id}
                         type="button"
                         onClick={() => toggleCourse(course.id)}
                         aria-label={`Remove ${course.name}`}
-                        className="inline-flex min-h-8 max-w-full items-center gap-1 rounded-full bg-brand-tint px-2.5 text-left text-xs font-semibold text-brand hover:bg-[#DCE8A8]"
+                        className="inline-flex min-h-8 max-w-full items-center gap-1 rounded-full bg-brand-tint px-2.5 text-left text-xs font-semibold text-brand-text hover:bg-brand-tint-strong"
                       >
                         {course.name}
                         <span aria-hidden="true">×</span>
@@ -456,7 +456,7 @@ function BatchFields({
                       aria-invalid={errors.courseIds && pickedCourseIds.length === 0 ? true : undefined}
                       onClick={() => toggleCourse(course.id)}
                       className={`flex min-h-[64px] shrink-0 items-start justify-between gap-3 rounded-xl border-[1.5px] px-3.5 py-3 text-left transition-colors duration-150 ${
-                        on ? "border-brand bg-brand-tint" : errors.courseIds ? "border-[#B91C1C] bg-surface" : "border-border bg-surface hover:border-[#9CA3AF]"
+                        on ? "border-brand bg-brand-tint" : errors.courseIds ? "border-danger bg-surface" : "border-border bg-surface hover:border-faint"
                       }`}
                     >
                       <span className="min-w-0">
@@ -487,7 +487,7 @@ function BatchFields({
                 )}
               </div>
               {errors.courseIds && (
-                <span id="fe-courseIds" role="alert" className="flex items-start gap-1.5 text-xs font-medium leading-snug text-[#B91C1C]">
+                <span id="fe-courseIds" role="alert" className="flex items-start gap-1.5 text-xs font-medium leading-snug text-danger">
                   <span
                     aria-hidden="true"
                     className="mt-px inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#B91C1C] text-[11px] font-bold text-white"
@@ -527,7 +527,7 @@ function BatchFields({
 
           {batch && batch.status !== "archived" && <StatusField initial={batch.status} />}
           {batch && batch.status === "archived" && (
-            <div role="note" className="col-span-full flex items-start gap-3 rounded-lg bg-app px-4 py-3 text-sm text-[#374151]">
+            <div role="note" className="col-span-full flex items-start gap-3 rounded-lg bg-app px-4 py-3 text-sm text-text2">
               <span aria-hidden="true" className="mt-0.5 shrink-0 text-muted">
                 <Icon name="archive" width={18} height={18} />
               </span>
@@ -559,7 +559,7 @@ function BatchFields({
                 ))}
               </div>
               {errors.courseDates && (
-                <span id="fe-courseDates" role="alert" className="text-xs font-medium text-[#B91C1C]">
+                <span id="fe-courseDates" role="alert" className="text-xs font-medium text-danger">
                   {errors.courseDates}
                 </span>
               )}

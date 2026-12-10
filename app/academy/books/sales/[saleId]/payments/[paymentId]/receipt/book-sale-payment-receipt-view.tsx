@@ -61,7 +61,7 @@ export function BookSalePaymentReceiptView({ data, payment, autoPrint }: Props) 
         </Button>
       </div>
 
-      <div className={sheetStyles.sheet}>
+      <div className={`${sheetStyles.sheet} theme-light`}>
         <div className={sheetStyles.header}>
           <div>
             {academy.logoUrl && (

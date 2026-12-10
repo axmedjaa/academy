@@ -15,13 +15,13 @@ export function OnboardingChecklist({ status }: { status: OnboardingChecklistSta
             </span>
             <span className="min-w-0 text-sm">
               <span className="block text-ink">{item.label}</span>
-              {!item.satisfied && <span className="block text-xs text-[#4B5563]">{item.detail}</span>}
+              {!item.satisfied && <span className="block text-xs text-text3">{item.detail}</span>}
             </span>
           </li>
         ))}
       </ul>
       {!status.allSatisfied && (
-        <p className="mt-3 text-xs text-[#92400E]">Every item must be done before the academy can be activated.</p>
+        <p className="mt-3 text-xs text-warning-strong">Every item must be done before the academy can be activated.</p>
       )}
     </section>
   );

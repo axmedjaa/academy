@@ -60,7 +60,7 @@ export function VerifyCertificateCard() {
   return (
     <section className="mb-8 rounded-card border border-border bg-surface p-5 shadow-card sm:p-6" aria-labelledby="verify-title">
       <div className="flex items-start gap-3">
-        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-tint text-brand">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-tint text-brand-text">
           <Icon name="workspace_premium" />
         </span>
         <div className="min-w-0">
@@ -113,7 +113,7 @@ export function VerifyCertificateCard() {
 
       <div aria-live="polite">
         {state.kind === "error" && (
-          <p id="verify-error" role="alert" className="mt-3 text-[13px] font-medium text-[#B91C1C]">
+          <p id="verify-error" role="alert" className="mt-3 text-[13px] font-medium text-danger">
             {state.message}
           </p>
         )}
@@ -126,10 +126,10 @@ export function VerifyCertificateCard() {
         {(state.kind === "valid" || state.kind === "cancelled") && (
           <div
             className={`mt-4 rounded-xl border px-4 py-3 ${
-              state.kind === "valid" ? "border-[#BBF7D0] bg-[#F0FDF4]" : "border-[#FECACA] bg-[#FEF2F2]"
+              state.kind === "valid" ? "border-success-line bg-success-bg" : "border-danger-line bg-danger-bg"
             }`}
           >
-            <p className={`flex items-center gap-2 font-semibold ${state.kind === "valid" ? "text-[#166534]" : "text-[#991B1B]"}`}>
+            <p className={`flex items-center gap-2 font-semibold ${state.kind === "valid" ? "text-success-strong" : "text-danger-strong"}`}>
               <Icon name={state.kind === "valid" ? "check_circle" : "cancel"} width={18} height={18} />
               {state.kind === "valid" ? "Valid certificate" : "This certificate was cancelled"}
             </p>
@@ -151,7 +151,7 @@ export function VerifyCertificateCard() {
                 <dd className="font-semibold text-ink">{formatDate(state.issuedAt)}</dd>
               </div>
             </dl>
-            <Link href={`/verify/${encodeURIComponent(state.code)}`} target="_blank" className="mt-3 inline-flex text-[13px] font-semibold !text-brand">
+            <Link href={`/verify/${encodeURIComponent(state.code)}`} target="_blank" className="mt-3 inline-flex text-[13px] font-semibold !text-brand-text">
               Open the public verification page
             </Link>
           </div>

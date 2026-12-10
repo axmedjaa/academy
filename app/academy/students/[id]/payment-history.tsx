@@ -20,9 +20,9 @@ const PAGE_ROWS = 6;
 
 /** Design `methodChip`: label, icon and tint per method. */
 const METHOD: Record<PaymentHistoryRow["method"], { label: string; icon: string; className: string }> = {
-  cash: { label: "Cash", icon: "cash", className: "bg-brand-tint text-brand" },
-  mobile_money: { label: "Mobile money", icon: "phone", className: "bg-[rgba(245,182,56,0.28)] text-ink" },
-  bank_transfer: { label: "Bank transfer", icon: "bank", className: "bg-[#EEF2F6] text-[#374151]" },
+  cash: { label: "Cash", icon: "cash", className: "bg-brand-tint text-brand-text" },
+  mobile_money: { label: "Mobile money", icon: "phone", className: "bg-[rgba(169,191,3,0.28)] text-ink" },
+  bank_transfer: { label: "Bank transfer", icon: "bank", className: "bg-subtle-mid text-text2" },
 };
 
 /** Design `pStatus` wording: an approved payment reads "Posted". */
@@ -135,7 +135,7 @@ export function PaymentHistoryPanel({
                   <span className="flex items-center gap-3">
                     <StudentAvatar fullName={studentName} photoUrl={photoUrl} sizeClassName="h-10 w-10" textClassName="text-sm" />
                     <span className="min-w-0">
-                      <span className="block font-semibold text-brand [overflow-wrap:anywhere]">{studentName}</span>
+                      <span className="block font-semibold text-brand-text [overflow-wrap:anywhere]">{studentName}</span>
                       <span className="block text-xs text-muted">Recorded by {row.recordedByLabel}</span>
                     </span>
                   </span>
@@ -149,7 +149,7 @@ export function PaymentHistoryPanel({
                   )}
                   {row.reference && <span className="block text-xs text-muted [overflow-wrap:anywhere]">Ref {row.reference}</span>}
                   {row.refundedCents > 0 && (
-                    <span className="block text-xs font-semibold text-[#9A5B00]">
+                    <span className="block text-xs font-semibold text-warning-strong">
                       {formatMoney(row.refundedCents, row.currency)} refunded on withdrawal
                     </span>
                   )}
@@ -160,7 +160,7 @@ export function PaymentHistoryPanel({
                   <span
                     className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-2 pr-3 text-[13px] font-semibold ${method.className}`}
                   >
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/70" aria-hidden="true">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-surface/70" aria-hidden="true">
                       <Icon name={method.icon} width={14} height={14} />
                     </span>
                     {method.label}
@@ -219,7 +219,7 @@ export function PaymentHistoryPanel({
           <button type="button" className={PAGER_BUTTON} onClick={() => setPage(current - 1)} disabled={current <= 1}>
             Previous
           </button>
-          <span className="text-[13px] text-[#374151]">
+          <span className="text-[13px] text-text2">
             Page {current} of {pages} · {rows.length} payments
           </span>
           <button type="button" className={PAGER_BUTTON} onClick={() => setPage(current + 1)} disabled={current >= pages}>
@@ -410,7 +410,7 @@ export function RefundHistoryPanel({ rows }: { rows: RefundHistoryRow[] }) {
                 </td>
                 <td className={`${rtTd} whitespace-nowrap`} data-label="Method">
                   <span className={`inline-flex items-center gap-2 whitespace-nowrap rounded-full py-1.5 pl-2 pr-3 text-[13px] font-semibold ${method.className}`}>
-                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-white/70" aria-hidden="true">
+                    <span className="flex h-6 w-6 items-center justify-center rounded-full bg-surface/70" aria-hidden="true">
                       <Icon name={method.icon} width={14} height={14} />
                     </span>
                     {method.label}

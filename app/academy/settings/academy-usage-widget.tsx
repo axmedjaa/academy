@@ -63,13 +63,13 @@ export function AcademyUsageWidget({ planName, usage, limits }: Props) {
         return (
           <li key={row.label} className="min-w-0">
             <div className="mb-1.5 flex items-baseline justify-between gap-3 text-[13px]">
-              <span className="text-[#374151]">{row.label}</span>
+              <span className="text-text2">{row.label}</span>
               <span className={`tabular-nums ${ratio !== null && ratio >= 1 ? "font-bold text-danger" : "font-semibold text-ink"}`}>
                 {format(row.current)}
                 <span className="font-normal text-muted"> of {row.limit !== null ? format(row.limit) : "no limit"}</span>
               </span>
             </div>
-            <div className="h-2 overflow-hidden rounded-full bg-[#EEF0F3]">
+            <div className="h-2 overflow-hidden rounded-full bg-subtle">
               {ratio !== null && <div className={`h-full rounded-full ${tone}`} style={{ width: `${Math.max(ratio > 0 ? 2 : 0, ratio * 100)}%` }} />}
             </div>
           </li>

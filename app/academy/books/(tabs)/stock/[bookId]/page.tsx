@@ -94,10 +94,10 @@ export default async function BookStockHistoryPage({ params }: { params: Promise
                     {m.source === "adjustment" && m.reason ? STOCK_REASON_LABEL[m.reason] : STOCK_SOURCE_LABEL[m.source]}
                   </span>
                   {m.source === "adjustment" && <span className="block text-xs text-muted">{STOCK_SOURCE_LABEL.adjustment}</span>}
-                  {m.note && <span className="block text-sm text-[#4B5563] [overflow-wrap:anywhere]">{m.note}</span>}
+                  {m.note && <span className="block text-sm text-text3 [overflow-wrap:anywhere]">{m.note}</span>}
                 </td>
                 <td
-                  className={`${rtTd} text-right font-semibold tabular-nums ${m.delta > 0 ? "text-[#166534]" : m.delta < 0 ? "text-[#991B1B]" : ""}`}
+                  className={`${rtTd} text-right font-semibold tabular-nums ${m.delta > 0 ? "text-success-strong" : m.delta < 0 ? "text-danger-strong" : ""}`}
                   data-label="Change"
                 >
                   {m.delta > 0 ? `+${m.delta}` : m.delta}

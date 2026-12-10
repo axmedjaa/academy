@@ -58,7 +58,7 @@ export function StudentAvatar({
   if (!showImage) {
     return (
       <span
-        className={`flex ${sizeClassName} shrink-0 items-center justify-center rounded-full bg-brand-tint ${textClassName} font-semibold text-brand`}
+        className={`flex ${sizeClassName} shrink-0 items-center justify-center rounded-full bg-brand-tint ${textClassName} font-semibold text-brand-text`}
       >
         {getInitials(fullName)}
       </span>

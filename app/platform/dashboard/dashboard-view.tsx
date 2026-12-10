@@ -69,7 +69,7 @@ function AccessDenied({ children }: { children: ReactNode }) {
 function KpiRow({ label, value, hint, icon, href }: { label: string; value: string; hint?: string; icon: string; href?: string }) {
   const body = (
     <>
-      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-brand-tint text-brand">
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-brand-tint text-brand-text">
         <Icon name={icon} />
       </span>
       <span className="min-w-0 flex-1">
@@ -121,16 +121,16 @@ export function PlatformDashboardView({ data }: { data: PlatformDashboardData })
       <div className="mb-6">
         <h1 className="text-2xl font-bold leading-tight tracking-tight text-ink">Dashboard</h1>
         <p className="mt-1 text-muted">Academies, subscriptions and payments across the platform.</p>
-        {zeroGrants && <p className="mt-2 text-[#374151]">No platform tools are available for your account yet.</p>}
+        {zeroGrants && <p className="mt-2 text-text2">No platform tools are available for your account yet.</p>}
       </div>
 
       <div className="@container">
         <div className="dd-grid mb-6 grid grid-cols-1 items-stretch gap-6 @[720px]:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
-          <div className="relative flex min-h-[220px] flex-col justify-between gap-6 overflow-hidden rounded-card border border-border bg-[linear-gradient(135deg,#ECF2C1_0%,#D6E49A_100%)] p-7 text-ink shadow-card">
+          <div className="relative flex min-h-[220px] flex-col justify-between gap-6 overflow-hidden rounded-card border border-border bg-[linear-gradient(135deg,var(--color-brand-tint)_0%,var(--color-brand-tint-deep)_100%)] p-7 text-ink shadow-card">
             <span aria-hidden="true" className="absolute left-0 top-7 h-10 w-1 rounded-r bg-accent-gold" />
             <div className="flex items-start justify-between gap-3">
-              <span className="text-sm font-medium text-[#374151]">Total academies</span>
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-white text-brand">
+              <span className="text-sm font-medium text-text2">Total academies</span>
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-surface text-brand-text">
                 <Icon name="apartment" />
               </span>
             </div>
@@ -138,12 +138,12 @@ export function PlatformDashboardView({ data }: { data: PlatformDashboardData })
               {counts ? (
                 <Link
                   href="/platform/academies"
-                  className="block text-[56px] font-bold leading-none tracking-[-0.02em] !text-brand tabular-nums no-underline hover:no-underline sm:text-[64px]"
+                  className="block text-[56px] font-bold leading-none tracking-[-0.02em] !text-brand-text tabular-nums no-underline hover:no-underline sm:text-[64px]"
                 >
                   {counts.total.toLocaleString()}
                 </Link>
               ) : (
-                <div className="text-[56px] font-bold leading-none text-brand sm:text-[64px]" aria-label="Not available">
+                <div className="text-[56px] font-bold leading-none text-brand-text sm:text-[64px]" aria-label="Not available">
                   —
                 </div>
               )}
@@ -151,26 +151,26 @@ export function PlatformDashboardView({ data }: { data: PlatformDashboardData })
                 {counts ? (
                   <>
                     <span className="flex items-center gap-3">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-brand">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface text-brand-text">
                         <Icon name="fact_check" width={18} height={18} />
                       </span>
                       <span className="flex items-baseline gap-2">
                         <span className="text-xl font-semibold tabular-nums">{(counts.byStatus.approved ?? 0).toLocaleString()}</span>
-                        <span className="text-[13px] text-[#374151]">Approved</span>
+                        <span className="text-[13px] text-text2">Approved</span>
                       </span>
                     </span>
                     <span className="flex items-center gap-3">
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white text-brand">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-surface text-brand-text">
                         <Icon name="pending" width={18} height={18} />
                       </span>
                       <span className="flex items-baseline gap-2">
                         <span className="text-xl font-semibold tabular-nums">{(pendingCount ?? 0).toLocaleString()}</span>
-                        <span className="text-[13px] text-[#374151]">Awaiting approval</span>
+                        <span className="text-[13px] text-text2">Awaiting approval</span>
                       </span>
                     </span>
                   </>
                 ) : (
-                  <span className="text-[13px] text-[#374151]">Academy totals are available to Platform Owner accounts only.</span>
+                  <span className="text-[13px] text-text2">Academy totals are available to Platform Owner accounts only.</span>
                 )}
               </div>
             </div>
@@ -227,7 +227,7 @@ export function PlatformDashboardView({ data }: { data: PlatformDashboardData })
                 Pending approvals
               </h2>
               {data.pendingApprovals && data.pendingApprovals.length > 0 && (
-                <Link href="/platform/academies" className="text-[13px] !text-brand hover:underline">
+                <Link href="/platform/academies" className="text-[13px] !text-brand-text hover:underline">
                   View all
                 </Link>
               )}
@@ -244,7 +244,7 @@ export function PlatformDashboardView({ data }: { data: PlatformDashboardData })
                       href={`/platform/academies/${academy.id}`}
                       className="-mx-2 flex items-center gap-3 rounded-lg px-2 py-2.5 text-ink no-underline transition-colors duration-150 hover:bg-app hover:no-underline"
                     >
-                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-tint text-xs font-semibold text-brand">
+                      <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-brand-tint text-xs font-semibold text-brand-text">
                         {getInitials(academy.name)}
                       </span>
                       <span className="min-w-0 flex-1">
@@ -276,7 +276,7 @@ export function PlatformDashboardView({ data }: { data: PlatformDashboardData })
               {expiring && expiring.length > 0 && (
                 <Link
                   href={data.canRenewSubscriptions ? "/platform/subscriptions" : "/platform/reports"}
-                  className="shrink-0 text-[13px] !text-brand hover:underline"
+                  className="shrink-0 text-[13px] !text-brand-text hover:underline"
                 >
                   {data.canRenewSubscriptions ? "Renew" : "Reports"}
                 </Link>
@@ -305,7 +305,7 @@ export function PlatformDashboardView({ data }: { data: PlatformDashboardData })
                 Recent payments
               </h2>
               {data.recentPayments && (
-                <Link href="/platform/payments" className="text-[13px] !text-brand hover:underline">
+                <Link href="/platform/payments" className="text-[13px] !text-brand-text hover:underline">
                   View all
                 </Link>
               )}

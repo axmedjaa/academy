@@ -16,7 +16,7 @@ export default function ResourcesLoading() {
               <Bone className="h-4 w-3/4" />
               <Bone className="h-3 w-full" />
             </div>
-            <div className="flex items-center justify-between border-t border-[#EEF0F3] px-1.5 pb-1 pt-2.5">
+            <div className="flex items-center justify-between border-t border-subtle px-1.5 pb-1 pt-2.5">
               <Bone className="h-3 w-20" />
               <Bone className="h-11 w-28 rounded-full" />
             </div>

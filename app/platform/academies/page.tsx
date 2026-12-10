@@ -96,7 +96,7 @@ export default async function AcademiesPage({
                 <td className={rtTd} data-label="Academy">
                   <Link
                     href={`/platform/academies/${academy.id}`}
-                    className="block min-h-11 py-0.5 font-semibold !text-ink no-underline hover:!text-brand hover:underline"
+                    className="block min-h-11 py-0.5 font-semibold !text-ink no-underline hover:!text-brand-text hover:underline"
                   >
                     <span className="block [overflow-wrap:anywhere]">{academy.name}</span>
                     <span className="block font-mono text-xs font-normal text-muted [overflow-wrap:anywhere]">{academy.slug}</span>

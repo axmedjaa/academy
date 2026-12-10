@@ -2,7 +2,7 @@ import { headers } from "next/headers";
 import { verifyCertificate } from "@/lib/academies/certificates";
 import { getClientIp } from "@/lib/http/client-ip";
 import { AuthLogo } from "@/lib/ui/auth-components";
-import { color, radius, spacing } from "@/lib/ui/theme";
+import { cssColor as color, radius, spacing } from "@/lib/ui/theme";
 import { VerifyLookupForm } from "../lookup-form";
 
 /**

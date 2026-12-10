@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { PrimaryButton } from "@/lib/ui/auth-components";
-import { color, radius, spacing } from "@/lib/ui/theme";
+import { cssColor as color, radius, spacing } from "@/lib/ui/theme";
 
 interface Props {
   recoveryCodes: string[];
@@ -27,7 +27,7 @@ export function RecoveryCodesReveal({ recoveryCodes, onContinue }: Props) {
           fontWeight: 700,
           color: color.statusAmber,
           backgroundColor: color.statusAmberBg,
-          border: `1px solid ${color.statusAmber}33`,
+          border: `1px solid ${color.statusAmberLine}`,
           borderRadius: radius.control,
           padding: `${spacing.sm} ${spacing.sm}`,
           fontSize: "0.9rem",

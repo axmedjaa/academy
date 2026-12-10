@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import Link from "next/link";
-import { color, radius, shadow, spacing } from "@/lib/ui/theme";
+import { cssColor as color, radius, shadow, spacing } from "@/lib/ui/theme";
 
 /**
  * Shared presentational primitives for the public/unauthenticated and
@@ -41,8 +41,8 @@ export function AuthShell({ children, maxWidth = 420 }: { children: ReactNode; m
 
 /** The Hirgal wordmark (`public/hirgal-logo.png`, trimmed from the supplied
  * artwork, transparent background), used on every spacious pre-auth/account
- * screen (`AuthCard`'s full card layout). Every usage sits on a near-white
- * surface. `alt` carries the brand name since nothing else on these
+ * screen (`AuthCard`'s full card layout). The white version shows in dark mode.
+ * `alt` carries the brand name since nothing else on these
  * screens announces it. */
 export function AuthLogo() {
   const LOGO_ASPECT_RATIO = 716 / 262;
@@ -53,7 +53,9 @@ export function AuthLogo() {
       {/* The logo returns to the public website (/). */}
       <Link href="/" aria-label="Hirgal home" style={{ display: "block", borderRadius: radius.control }}>
         {/* eslint-disable-next-line @next/next/no-img-element -- this codebase renders every image via a plain <img> (see student-avatar.tsx), no next/image usage anywhere */}
-        <img src="/hirgal-logo.png" alt="Hirgal" width={width} height={height} style={{ display: "block" }} />
+        <img src="/hirgal-logo.png" alt="Hirgal" width={width} height={height} className="theme-img-light" />
+        {/* eslint-disable-next-line @next/next/no-img-element -- plain <img>, as above; white version for dark mode */}
+        <img src="/hirgal-logo-white.png" alt="Hirgal" width={width} height={height} className="theme-img-dark" />
       </Link>
     </div>
   );
@@ -246,7 +248,7 @@ export function Pill({ label, tone = "blue" }: { label: string; tone?: "blue" | 
 
 export function AuthLink(props: React.AnchorHTMLAttributes<HTMLAnchorElement>) {
   const { style, ...rest } = props;
-  return <a {...rest} style={{ color: color.primaryBlue, fontSize: "0.85rem", textDecoration: "none", ...style }} />;
+  return <a {...rest} style={{ color: color.brandText, fontSize: "0.85rem", textDecoration: "none", ...style }} />;
 }
 
 /** Generic credential/validation error (red) — DESIGN.md §11.8: "Invalid
@@ -259,7 +261,7 @@ export function ErrorBanner({ message }: { message: string }) {
         margin: 0,
         color: color.statusRed,
         backgroundColor: color.statusRedBg,
-        border: `1px solid ${color.statusRed}33`,
+        border: `1px solid ${color.statusRedLine}`,
         borderRadius: radius.control,
         padding: `${spacing.xs} ${spacing.sm}`,
         fontSize: "0.85rem",
@@ -282,7 +284,7 @@ export function LockoutBanner({ message }: { message: string }) {
         margin: 0,
         color: color.statusAmber,
         backgroundColor: color.statusAmberBg,
-        border: `1px solid ${color.statusAmber}33`,
+        border: `1px solid ${color.statusAmberLine}`,
         borderRadius: radius.control,
         padding: `${spacing.xs} ${spacing.sm}`,
         fontSize: "0.85rem",
@@ -301,7 +303,7 @@ export function SuccessBanner({ message }: { message: string }) {
         margin: 0,
         color: color.statusGreen,
         backgroundColor: color.statusGreenBg,
-        border: `1px solid ${color.statusGreen}33`,
+        border: `1px solid ${color.statusGreenLine}`,
         borderRadius: radius.control,
         padding: `${spacing.xs} ${spacing.sm}`,
         fontSize: "0.85rem",

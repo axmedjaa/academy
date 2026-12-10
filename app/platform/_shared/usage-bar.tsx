@@ -40,10 +40,10 @@ export function UsageBar({
     return (
       <div>
         <div className="mb-1 flex items-baseline justify-between gap-3 text-[13px]">
-          <span className="text-[#374151]">{label}</span>
-          <span className="tabular-nums text-[#374151]">{format(current)} / Unlimited</span>
+          <span className="text-text2">{label}</span>
+          <span className="tabular-nums text-text2">{format(current)} / Unlimited</span>
         </div>
-        <div className="h-1.5 w-full rounded-full bg-[#EEF0F3]" aria-hidden="true" />
+        <div className="h-1.5 w-full rounded-full bg-subtle" aria-hidden="true" />
       </div>
     );
   }
@@ -53,14 +53,14 @@ export function UsageBar({
   return (
     <div>
       <div className="mb-1 flex items-baseline justify-between gap-3 text-[13px]">
-        <span className="text-[#374151]">{label}</span>
-        <span className={`tabular-nums ${atLimit ? "font-semibold text-danger" : "text-[#374151]"}`}>
+        <span className="text-text2">{label}</span>
+        <span className={`tabular-nums ${atLimit ? "font-semibold text-danger" : "text-text2"}`}>
           {format(current)} / {format(limit)}
           {over ? " · Over limit" : atLimit ? <span className="sr-only"> (at limit)</span> : null}
         </span>
       </div>
       <div
-        className="h-1.5 w-full overflow-hidden rounded-full bg-[#EEF0F3]"
+        className="h-1.5 w-full overflow-hidden rounded-full bg-subtle"
         role="meter"
         aria-label={label}
         aria-valuemin={0}

@@ -62,7 +62,7 @@ export function PendingInvitations({
                   {invite.email} · {ACADEMY_ROLE_LABELS[invite.role]} · {where}
                 </div>
               </div>
-              <span className={`text-xs font-semibold ${invite.expired ? "text-[#991B1B]" : "text-muted"}`}>
+              <span className={`text-xs font-semibold ${invite.expired ? "text-danger-strong" : "text-muted"}`}>
                 {invite.expired ? "Expired" : `Expires ${invite.expiresAt.toISOString().slice(0, 10)}`}
               </span>
               <div className="flex gap-2">
@@ -76,7 +76,7 @@ export function PendingInvitations({
                       else showSuccessToast("Invitation cancelled.");
                     })
                   }
-                  className="inline-flex min-h-10 items-center rounded-lg border border-border-strong bg-surface px-3 text-sm font-semibold text-[#B91C1C] hover:bg-[#FEF2F2] disabled:opacity-60"
+                  className="inline-flex min-h-10 items-center rounded-lg border border-border-strong bg-surface px-3 text-sm font-semibold text-danger hover:bg-danger-bg disabled:opacity-60"
                 >
                   Cancel
                 </button>

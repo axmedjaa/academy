@@ -209,13 +209,13 @@ export function AcademyLogoUpload({ currentLogoUrl, canEdit = true }: Props) {
         </div>
 
         {!canEdit ? (
-          <p className="min-w-0 flex-1 text-sm text-[#374151]">
+          <p className="min-w-0 flex-1 text-sm text-text2">
             Only the academy owner, or a member with access to all branches, can change the logo.
           </p>
         ) : (
         <div className="flex min-w-0 flex-1 flex-col gap-2.5">
           <div className="flex flex-wrap items-center gap-2">
-            <label className="relative inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg border border-dashed border-brand px-4 text-sm font-semibold text-brand hover:bg-brand-tint">
+            <label className="relative inline-flex h-11 cursor-pointer items-center gap-2 rounded-lg border border-dashed border-brand px-4 text-sm font-semibold text-brand-text hover:bg-brand-tint">
               <Icon name="upload" width={16} height={16} />
               {selectedFile ? "Choose another image" : currentLogoUrl ? "Change logo" : "Choose image"}
               <input

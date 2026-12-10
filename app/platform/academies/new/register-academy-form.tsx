@@ -121,7 +121,7 @@ function WizardHeader({ step }: { step: number }) {
               )}
               <span
                 className={`relative flex h-7 w-7 items-center justify-center rounded-full border-2 border-white text-xs font-bold ${
-                  state === "current" ? "bg-white text-brand" : state === "done" ? "bg-white/90 text-brand" : "bg-brand text-white"
+                  state === "current" ? "bg-surface text-brand-text" : state === "done" ? "bg-surface/90 text-brand-text" : "bg-brand text-white"
                 }`}
               >
                 {state === "done" ? "✓" : index + 1}
@@ -150,8 +150,8 @@ function FieldGroup({ title, first, children }: { title: string; first?: boolean
 // equal-width buttons, an outlined "Previous step" and a filled primary.
 const FOOTER_BUTTON =
   "h-11 min-w-0 flex-1 whitespace-nowrap rounded-lg px-3 font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50";
-const PREVIOUS_BUTTON = `${FOOTER_BUTTON} border-[1.5px] border-brand bg-surface text-brand hover:bg-brand-tint`;
-const PRIMARY_BUTTON = `${FOOTER_BUTTON} border-0 bg-brand text-white hover:bg-[#2C4100]`;
+const PREVIOUS_BUTTON = `${FOOTER_BUTTON} border-[1.5px] border-brand bg-surface text-brand-text hover:bg-brand-tint`;
+const PRIMARY_BUTTON = `${FOOTER_BUTTON} border-0 bg-brand text-white hover:bg-brand-hover`;
 
 function StepFooter({
   onBack,
@@ -179,11 +179,11 @@ function StepFooter({
 /** Design `wzErr`: the reason Continue did not move on. */
 function StepError({ message }: { message: string }) {
   return (
-    <div role="alert" className="mt-4 flex items-start gap-3 rounded-card border border-[#FECACA] bg-[#FEF2F2] px-3.5 py-3">
+    <div role="alert" className="mt-4 flex items-start gap-3 rounded-card border border-danger-line bg-danger-bg px-3.5 py-3">
       <span aria-hidden="true" className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full bg-[#B91C1C] text-[13px] font-bold text-white">
         !
       </span>
-      <span className="text-[13px] font-medium leading-normal text-[#7F1D1D]">{message}</span>
+      <span className="text-[13px] font-medium leading-normal text-danger-strong">{message}</span>
     </div>
   );
 }
@@ -526,7 +526,7 @@ export function RegisterAcademyForm({ activePlans }: RegisterAcademyFormProps) {
                   <div className="mt-0.5 font-medium text-ink">{form.name}</div>
                   <div className="text-sm text-muted">{form.defaultCurrency}</div>
                 </div>
-                <button type="button" onClick={() => setStep(0)} className="shrink-0 text-sm text-brand hover:underline">
+                <button type="button" onClick={() => setStep(0)} className="shrink-0 text-sm text-brand-text hover:underline">
                   Edit
                 </button>
               </div>
@@ -536,7 +536,7 @@ export function RegisterAcademyForm({ activePlans }: RegisterAcademyFormProps) {
                   <div className="text-xs text-muted">Academy Owner</div>
                   <div className="mt-0.5 font-medium text-ink">{form.ownerEmail}</div>
                 </div>
-                <button type="button" onClick={() => setStep(1)} className="shrink-0 text-sm text-brand hover:underline">
+                <button type="button" onClick={() => setStep(1)} className="shrink-0 text-sm text-brand-text hover:underline">
                   Edit
                 </button>
               </div>
@@ -548,7 +548,7 @@ export function RegisterAcademyForm({ activePlans }: RegisterAcademyFormProps) {
                     {form.branchName} <span className="font-normal text-muted">({form.branchCode})</span>
                   </div>
                 </div>
-                <button type="button" onClick={() => setStep(2)} className="shrink-0 text-sm text-brand hover:underline">
+                <button type="button" onClick={() => setStep(2)} className="shrink-0 text-sm text-brand-text hover:underline">
                   Edit
                 </button>
               </div>
@@ -563,7 +563,7 @@ export function RegisterAcademyForm({ activePlans }: RegisterAcademyFormProps) {
                     </div>
                   )}
                 </div>
-                <button type="button" onClick={() => setStep(3)} className="shrink-0 text-sm text-brand hover:underline">
+                <button type="button" onClick={() => setStep(3)} className="shrink-0 text-sm text-brand-text hover:underline">
                   Edit
                 </button>
               </div>
@@ -575,7 +575,7 @@ export function RegisterAcademyForm({ activePlans }: RegisterAcademyFormProps) {
                     {form.startTrial ? `Trial, ${form.trialDays} day(s)` : "Draft (no trial — activation happens later)"}
                   </div>
                 </div>
-                <button type="button" onClick={() => setStep(4)} className="shrink-0 text-sm text-brand hover:underline">
+                <button type="button" onClick={() => setStep(4)} className="shrink-0 text-sm text-brand-text hover:underline">
                   Edit
                 </button>
               </div>

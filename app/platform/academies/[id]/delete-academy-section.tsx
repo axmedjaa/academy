@@ -36,7 +36,7 @@ export function DeleteAcademySection({ eligibility }: { eligibility: AcademyDele
         <button type="button" disabled aria-describedby="delete-why" className={ROW_BTN_DANGER}>
           Delete academy
         </button>
-        <p id="delete-why" className="min-w-0 flex-[1_1_220px] text-xs text-[#4B5563]">
+        <p id="delete-why" className="min-w-0 flex-[1_1_220px] text-xs text-text3">
           Unavailable: this academy has {reasons.join(", ")}. Close it instead; closed academies keep their full history
           and stay verifiable.
         </p>
@@ -46,7 +46,7 @@ export function DeleteAcademySection({ eligibility }: { eligibility: AcademyDele
 
   return (
     <div className="flex flex-col gap-3">
-      <p className="text-xs text-[#4B5563]">
+      <p className="text-xs text-text3">
         This academy has no financial, subscription-payment, certificate or exam-result history, so it can be
         permanently deleted.
       </p>

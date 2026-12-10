@@ -22,7 +22,7 @@ import {
  * real component, not a copy. Only configured fields render.
  */
 
-const BODY = "text-[#374151]";
+const BODY = "text-text2";
 
 const ICONS: Record<string, string> = {
   mail: "M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2zM22 6l-10 7L2 6",
@@ -65,8 +65,8 @@ export function ContactIcon({ path, size = 20 }: { path: string; size?: number }
 
 function ContactItem({ icon, label, children }: { icon: string; label: string; children: ReactNode }) {
   return (
-    <div className="flex items-start gap-4 bg-white px-5 py-5">
-      <div className="flex h-11 w-11 flex-none items-center justify-center rounded-[10px] bg-brand-tint text-brand">
+    <div className="flex items-start gap-4 bg-surface px-5 py-5">
+      <div className="flex h-11 w-11 flex-none items-center justify-center rounded-[10px] bg-brand-tint text-brand-text">
         <ContactIcon path={ICONS[icon]} />
       </div>
       <div className="min-w-0">
@@ -77,14 +77,14 @@ function ContactItem({ icon, label, children }: { icon: string; label: string; c
   );
 }
 
-const LINK = "font-semibold !text-brand no-underline hover:!text-brand-hover hover:!underline";
+const LINK = "font-semibold !text-brand-text no-underline hover:!text-brand-hover hover:!underline";
 
 export function SocialLinks({ contact, tone = "light" }: { contact: PublicContactSettings; tone?: "light" | "dark" }) {
   if (contact.socials.length === 0) return null;
   const style =
     tone === "dark"
-      ? "border-[#374151] !text-[#E5E7EB] hover:border-accent-gold hover:!text-white"
-      : "border-border bg-white !text-brand hover:border-brand hover:bg-brand-tint";
+      ? "border-text2 !text-border hover:border-accent-gold hover:!text-white"
+      : "border-border bg-surface !text-brand-text hover:border-brand hover:bg-brand-tint";
   return (
     <ul className="m-0 flex list-none flex-wrap gap-2 p-0">
       {contact.socials.map((social) => (
@@ -151,7 +151,7 @@ export function ContactDetails({ contact }: { contact: PublicContactSettings }) 
   }
   if (items.length === 0 && contact.socials.length === 0) return null;
   return (
-    <div className="overflow-hidden rounded-xl border border-border bg-white">
+    <div className="overflow-hidden rounded-xl border border-border bg-surface">
       {items.length > 0 && <div className="grid gap-px bg-border">{items}</div>}
       {contact.socials.length > 0 && (
         <div className={`flex flex-wrap items-center justify-between gap-3 px-5 py-4 ${items.length > 0 ? "border-t border-border" : ""}`}>
@@ -233,12 +233,12 @@ export function ContactForm({
   if (sent) {
     return (
       <div role="status" className="flex flex-col items-start gap-3 rounded-lg bg-brand-tint p-5">
-        <div className="text-lg font-semibold text-brand">Thank you, your message has been received.</div>
+        <div className="text-lg font-semibold text-brand-text">Thank you, your message has been received.</div>
         <p className={`text-[15px] ${BODY}`}>The Hirgal team reviews every message and will contact you by phone or email.</p>
         <button
           type="button"
           onClick={() => setDismissedSentAt(state.sentAt ?? null)}
-          className="h-10 cursor-pointer rounded-lg border border-brand bg-white px-4 text-sm font-semibold text-brand hover:bg-white/70"
+          className="h-10 cursor-pointer rounded-lg border border-brand bg-surface px-4 text-sm font-semibold text-brand-text hover:bg-app"
         >
           Send another message
         </button>
@@ -342,7 +342,7 @@ export function ContactSection({ contact, preview = false }: { contact: PublicCo
   return (
     <section id="contact" className="scroll-mt-20 px-6 py-[72px]">
       <div className="mx-auto max-w-[1160px]">
-        <div data-rv className="mb-2 text-[13px] font-semibold tracking-[0.06em] text-brand uppercase">
+        <div data-rv className="mb-2 text-[13px] font-semibold tracking-[0.06em] text-brand-text uppercase">
           Contact
         </div>
         <h2 data-rv className="mb-3 text-[clamp(26px,3.4vw,36px)] leading-[1.2] font-normal text-balance">
@@ -363,7 +363,7 @@ export function ContactSection({ contact, preview = false }: { contact: PublicCo
             </div>
           )}
           {contact.contactFormEnabled && (
-            <div data-rv style={{ transitionDelay: "90ms" }} className="rounded-xl border border-border bg-white p-6">
+            <div data-rv style={{ transitionDelay: "90ms" }} className="rounded-xl border border-border bg-surface p-6">
               <h3 className="mb-1 text-xl font-normal">Send us a message</h3>
               <p className="mb-5 text-sm text-muted">All fields are required.</p>
               <ContactForm idPrefix="contact-section" preview={preview} />
@@ -378,7 +378,7 @@ export function ContactSection({ contact, preview = false }: { contact: PublicCo
 /** The footer's contact column: configured details and social links. */
 export function FooterContact({ contact }: { contact: PublicContactSettings }) {
   const lines: ReactNode[] = [];
-  const footLink = "!text-[#E5E7EB] no-underline hover:!text-white hover:!underline [overflow-wrap:anywhere]";
+  const footLink = "!text-border no-underline hover:!text-white hover:!underline [overflow-wrap:anywhere]";
   if (contact.supportEmail)
     lines.push(
       <a key="email" href={`mailto:${contact.supportEmail}`} className={footLink}>
@@ -399,7 +399,7 @@ export function FooterContact({ contact }: { contact: PublicContactSettings }) {
     );
   if (contact.officeAddress)
     lines.push(
-      <address key="address" className="whitespace-pre-line text-[#9CA3AF] not-italic">
+      <address key="address" className="whitespace-pre-line text-faint not-italic">
         {contact.officeAddress}
       </address>,
     );

@@ -390,15 +390,18 @@ export function Icon({ name, ...props }: { name: string } & IconProps) {
 }
 
 /** Hirgal brand images, trimmed from the supplied artwork (transparent
- * background, fixed colours, for light surfaces):
- * - "wordmark": `public/hirgal-logo.png`, the full "Hirgal" logo (716×262).
- * - "mark": `public/hirgal-mark.png`, the "Hi" monogram (234×201), for the
- *   collapsed sidebar rail and small identity tiles.
+ * background, fixed colours), each with a white version for dark mode:
+ * - "wordmark": `public/hirgal-logo.png` / `hirgal-logo-white.png`, the full
+ *   "Hirgal" logo (716×262).
+ * - "mark": `public/hirgal-mark.png` / `hirgal-mark-white.png`, the "Hi"
+ *   monogram (234×201), for the collapsed sidebar rail and small tiles.
  * `size` is the rendered height in px. `alt` defaults to "" (decorative)
- * because every call site sits inside a labelled link or button. */
+ * because every call site sits inside a labelled link or button.
+ * `onLight` keeps the colour version in dark mode too, for a logo that sits
+ * on a white plate. */
 const BRAND_IMAGES = {
-  wordmark: { src: "/hirgal-logo.png", ratio: 716 / 262 },
-  mark: { src: "/hirgal-mark.png", ratio: 234 / 201 },
+  wordmark: { src: "/hirgal-logo.png", darkSrc: "/hirgal-logo-white.png", ratio: 716 / 262 },
+  mark: { src: "/hirgal-mark.png", darkSrc: "/hirgal-mark-white.png", ratio: 234 / 201 },
 } as const;
 
 export function BrandMark({
@@ -406,15 +409,31 @@ export function BrandMark({
   variant = "mark",
   alt = "",
   className,
+  onLight = false,
 }: {
   size?: number;
   variant?: keyof typeof BRAND_IMAGES;
   alt?: string;
   className?: string;
+  onLight?: boolean;
 }) {
-  const { src, ratio } = BRAND_IMAGES[variant];
+  const { src, darkSrc, ratio } = BRAND_IMAGES[variant];
+  const width = Math.round(size * ratio);
+  if (onLight) {
+    return (
+      // eslint-disable-next-line @next/next/no-img-element -- this codebase renders every image via a plain <img> (see student-avatar.tsx), no next/image usage anywhere
+      <img src={src} alt={alt} width={width} height={size} className={`block shrink-0 ${className ?? ""}`} />
+    );
+  }
+  // Both versions in the markup; CSS (app/globals.css, .theme-img-*) shows
+  // the one for the current theme, so there is no swap after hydration.
+  // The wrapper carries `className`, so layout classes never fight the swap.
   return (
-    // eslint-disable-next-line @next/next/no-img-element -- this codebase renders every image via a plain <img> (see student-avatar.tsx), no next/image usage anywhere
-    <img src={src} alt={alt} width={Math.round(size * ratio)} height={size} className={`block shrink-0 ${className ?? ""}`} />
+    <span className={`block shrink-0 ${className ?? ""}`}>
+      {/* eslint-disable-next-line @next/next/no-img-element -- plain <img>, as above */}
+      <img src={src} alt={alt} width={width} height={size} className="theme-img-light block" />
+      {/* eslint-disable-next-line @next/next/no-img-element -- plain <img>, as above */}
+      <img src={darkSrc} alt={alt} width={width} height={size} className="theme-img-dark" />
+    </span>
   );
 }

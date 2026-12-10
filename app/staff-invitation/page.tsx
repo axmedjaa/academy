@@ -1,7 +1,7 @@
 import { getAuthContext } from "@/lib/auth/auth-context";
 import { describeStaffInvitation } from "@/lib/academies/staff-invitations";
 import { AuthCard, AuthLink, ErrorBanner } from "@/lib/ui/auth-components";
-import { color } from "@/lib/ui/theme";
+import { cssColor as color } from "@/lib/ui/theme";
 import { NO_INDEX } from "@/lib/marketing/seo";
 import { AcceptInvitationForm, CreateAccountForm, SignInToAcceptForm } from "./invitation-forms";
 

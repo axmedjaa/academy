@@ -102,7 +102,7 @@ export function ExpiringList({
         {more && viewAllHref && (
           <Link
             href={viewAllHref}
-            className="mt-2 flex min-h-11 w-full items-center justify-center rounded-lg border border-border bg-surface text-[13px] font-semibold !text-brand no-underline transition-colors duration-150 hover:bg-brand-tint hover:no-underline"
+            className="mt-2 flex min-h-11 w-full items-center justify-center rounded-lg border border-border bg-surface text-[13px] font-semibold !text-brand-text no-underline transition-colors duration-150 hover:bg-brand-tint hover:no-underline"
           >
             View all {total}
           </Link>
@@ -129,7 +129,7 @@ export function ExpiringList({
           <button type="button" className={PAGER_BUTTON} onClick={() => setPage(current - 1)} disabled={current <= 1} aria-label="Previous page">
             Previous
           </button>
-          <span className="text-center text-[13px] text-[#374151]">
+          <span className="text-center text-[13px] text-text2">
             Page {current} of {pages}
           </span>
           <button type="button" className={PAGER_BUTTON} onClick={() => setPage(current + 1)} disabled={current >= pages} aria-label="Next page">

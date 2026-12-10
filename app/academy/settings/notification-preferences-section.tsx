@@ -81,15 +81,15 @@ export function NotificationPreferencesSection({ academyId, preferences }: Props
                 aria-label={label}
                 disabled={preference.mandatory || isPending}
                 onClick={() => handleToggle(preference.templateId, !on)}
-                className="group inline-flex min-h-11 shrink-0 items-center gap-2.5 text-[13px] font-semibold text-[#374151] disabled:cursor-not-allowed"
+                className="group inline-flex min-h-11 shrink-0 items-center gap-2.5 text-[13px] font-semibold text-text2 disabled:cursor-not-allowed"
               >
                 {on ? "On" : "Off"}
                 <span
                   aria-hidden="true"
-                  className={`relative h-6 w-11 shrink-0 rounded-full transition-colors duration-150 ${on ? "bg-brand" : "bg-[#CBD5E1]"} ${preference.mandatory ? "opacity-60" : ""}`}
+                  className={`relative h-6 w-11 shrink-0 rounded-full transition-colors duration-150 ${on ? "bg-brand" : "bg-border-strong"} ${preference.mandatory ? "opacity-60" : ""}`}
                 >
                   <span
-                    className={`absolute left-0 top-0.5 h-5 w-5 rounded-full bg-white shadow transition-transform duration-150 motion-reduce:transition-none ${on ? "translate-x-[22px]" : "translate-x-0.5"}`}
+                    className={`absolute left-0 top-0.5 h-5 w-5 rounded-full bg-surface shadow transition-transform duration-150 motion-reduce:transition-none ${on ? "translate-x-[22px]" : "translate-x-0.5"}`}
                   />
                 </span>
               </button>

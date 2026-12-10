@@ -59,7 +59,7 @@ export default async function AccountSecurityPage() {
 
       <section className={CARD} aria-labelledby="profile-heading">
         <div className="mb-4 flex items-center gap-3">
-          <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-tint text-base font-bold text-brand">
+          <span aria-hidden="true" className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-brand-tint text-base font-bold text-brand-text">
             {initialsOf(identity.name)}
           </span>
           <div className="min-w-0">
@@ -67,7 +67,7 @@ export default async function AccountSecurityPage() {
               {identity.name}
             </h2>
             {identity.roleLabel && (
-              <span className="mt-0.5 inline-flex rounded-full bg-brand-tint px-2.5 py-0.5 text-xs font-semibold text-brand">{identity.roleLabel}</span>
+              <span className="mt-0.5 inline-flex rounded-full bg-brand-tint px-2.5 py-0.5 text-xs font-semibold text-brand-text">{identity.roleLabel}</span>
             )}
           </div>
         </div>

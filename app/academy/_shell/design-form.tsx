@@ -26,7 +26,7 @@ export const fieldControl =
   "h-11 w-full rounded-lg border bg-surface px-3 text-[15px] font-normal text-ink placeholder:text-muted focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20 disabled:bg-app disabled:text-muted";
 export const fieldControlArea =
   "w-full rounded-lg border bg-surface px-3 py-2.5 text-[15px] font-normal text-ink placeholder:text-muted focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/20";
-const borderFor = (invalid: boolean) => (invalid ? "border-[#B91C1C]" : "border-border-strong");
+const borderFor = (invalid: boolean) => (invalid ? "border-danger" : "border-border-strong");
 
 export function controlClass(invalid: boolean, area = false) {
   return `${area ? fieldControlArea : fieldControl} ${borderFor(invalid)}`;
@@ -88,7 +88,7 @@ export function DesignDialog({
               </div>
               <DialogPrimitive.Close
                 aria-label="Close"
-                className="-mr-2.5 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-[#374151] transition-colors duration-150 hover:bg-app"
+                className="-mr-2.5 -mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-text2 transition-colors duration-150 hover:bg-app"
               >
                 <Icon name="close" />
               </DialogPrimitive.Close>
@@ -153,7 +153,7 @@ export function DialogFooter({
   cancelLabel?: string;
 }) {
   return (
-    <div className="flex flex-wrap justify-end gap-3 border-t border-border bg-[#FAFBFC] px-6 py-4">
+    <div className="flex flex-wrap justify-end gap-3 border-t border-border bg-subtle-soft px-6 py-4">
       <button
         type="button"
         onClick={onCancel}
@@ -178,10 +178,10 @@ export function DialogFooter({
 export function FormSummary({ items }: { items: { label: string; value: ReactNode }[] }) {
   if (items.length === 0) return null;
   return (
-    <div className="mb-4 grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-x-4 gap-y-2 rounded-xl border border-[#DCE8A8] bg-brand-tint px-3.5 py-3">
+    <div className="mb-4 grid grid-cols-[repeat(auto-fit,minmax(150px,1fr))] gap-x-4 gap-y-2 rounded-xl border border-brand-tint-strong bg-brand-tint px-3.5 py-3">
       {items.map((item) => (
         <div key={item.label} className="min-w-0">
-          <div className="text-xs text-[#374151]">{item.label}</div>
+          <div className="text-xs text-text2">{item.label}</div>
           <div className="text-sm font-bold leading-snug tabular-nums [overflow-wrap:anywhere]">{item.value}</div>
         </div>
       ))}
@@ -230,7 +230,7 @@ export function DField({
       <span id={group ? `fl-${name}` : undefined}>
         {label}
         {required && (
-          <span aria-hidden="true" className="text-[#B91C1C]">
+          <span aria-hidden="true" className="text-danger">
             {" "}
             *
           </span>
@@ -239,7 +239,7 @@ export function DField({
       {children}
       {hint && !error && <span className="text-xs font-normal text-muted">{hint}</span>}
       {error && (
-        <span id={`fe-${name}`} role="alert" className="flex items-start gap-1.5 text-xs font-medium leading-snug text-[#B91C1C]">
+        <span id={`fe-${name}`} role="alert" className="flex items-start gap-1.5 text-xs font-medium leading-snug text-danger">
           <span
             aria-hidden="true"
             className="mt-px inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#B91C1C] text-[11px] font-bold text-white"
@@ -301,7 +301,7 @@ export function PhoneField({
 export function FormErrorBanner({ message }: { message?: string | null }) {
   if (!message) return null;
   return (
-    <div role="alert" className="mt-4 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-3 py-2.5 text-[13px] text-[#991B1B]">
+    <div role="alert" className="mt-4 rounded-lg border border-danger-line bg-danger-bg px-3 py-2.5 text-[13px] text-danger-strong">
       {message}
     </div>
   );
@@ -443,7 +443,7 @@ export function ChoiceChips({
       {options.map((option) => (
         <label
           key={option.value}
-          className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-app has-[:checked]:border-brand has-[:checked]:bg-brand-tint has-[:checked]:text-brand has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/30"
+          className="inline-flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-border-strong bg-surface px-3.5 text-sm font-semibold text-ink transition-colors duration-150 hover:bg-app has-[:checked]:border-brand has-[:checked]:bg-brand-tint has-[:checked]:text-brand-text has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-brand/30"
         >
           <input
             type="radio"

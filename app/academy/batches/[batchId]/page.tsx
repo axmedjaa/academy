@@ -275,7 +275,7 @@ export default async function BatchDetailPage({ params }: { params: Promise<{ ba
       <div
         role="status"
         className={`mb-6 flex items-start gap-3 rounded-card border px-4 py-3 text-sm ${
-          acceptsEnrollment(batch.status) ? "border-[#BBE5C8] bg-success-bg text-ink" : "border-border bg-app text-[#374151]"
+          acceptsEnrollment(batch.status) ? "border-success-line bg-success-bg text-ink" : "border-border bg-app text-text2"
         }`}
       >
         <span className={`mt-0.5 shrink-0 ${acceptsEnrollment(batch.status) ? "text-success" : "text-muted"}`}>
@@ -339,7 +339,7 @@ export default async function BatchDetailPage({ params }: { params: Promise<{ ba
                 <td className={rtTd} data-label="Course">
                   <Link
                     href={`/academy/courses/${course.id}`}
-                    className="inline-flex min-h-11 items-center font-semibold !text-brand no-underline hover:underline"
+                    className="inline-flex min-h-11 items-center font-semibold !text-brand-text no-underline hover:underline"
                   >
                     {course.name}
                     {course.code ? ` (${course.code})` : ""}
@@ -388,7 +388,7 @@ export default async function BatchDetailPage({ params }: { params: Promise<{ ba
         <>
           <BlockTitle
             actions={
-              <Link href="/academy/timetable" className="text-sm font-semibold !text-brand no-underline hover:underline">
+              <Link href="/academy/timetable" className="text-sm font-semibold !text-brand-text no-underline hover:underline">
                 Open timetable
               </Link>
             }

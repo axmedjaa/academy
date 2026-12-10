@@ -90,7 +90,7 @@ export default async function MyActivityPage({
       </FilterBar>
 
       {!response.ok ? (
-        <div role="alert" className="mb-6 rounded-lg border border-[#FECACA] bg-[#FEF2F2] px-3 py-2.5 text-[13px] text-[#991B1B]">
+        <div role="alert" className="mb-6 rounded-lg border border-danger-line bg-danger-bg px-3 py-2.5 text-[13px] text-danger-strong">
           {response.error.message}
         </div>
       ) : response.data.rows.length === 0 ? (

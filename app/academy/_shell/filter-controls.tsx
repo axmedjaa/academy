@@ -120,11 +120,11 @@ export function FilterDropdown({
           open
             ? "border-brand shadow-[0_0_0_3px_rgba(61,89,1,0.12)]"
             : active
-              ? "border-[#CBD6A6] bg-[#F7FAE6]"
+              ? "border-brand-line bg-brand-tint-soft"
               : "border-border-strong bg-surface"
         } ${pending ? "opacity-70" : ""}`}
       >
-        <span className="inline-flex text-brand">
+        <span className="inline-flex text-brand-text">
           <Icon name={icon} width={18} height={18} />
         </span>
         <span className="flex min-w-0 flex-col items-start leading-[1.15]">
@@ -155,7 +155,7 @@ export function FilterDropdown({
                   on ? "bg-brand-tint font-semibold" : "bg-transparent font-medium"
                 }`}
               >
-                <span className="inline-flex w-[18px] text-brand">{on && <Icon name="check_circle" width={16} height={16} />}</span>
+                <span className="inline-flex w-[18px] text-brand-text">{on && <Icon name="check_circle" width={16} height={16} />}</span>
                 <span className="flex-1 whitespace-nowrap">{option.label}</span>
                 {option.count !== undefined && <span className="text-xs font-semibold text-muted">{option.count}</span>}
               </button>
@@ -176,7 +176,7 @@ export function ClearFilters({ params, compact = false }: { params: string[]; co
     <button
       type="button"
       onClick={() => write(Object.fromEntries(params.map((key) => [key, null])))}
-      className={`${compact ? "h-11 text-sm" : "h-12"} border-0 bg-transparent px-3.5 font-semibold text-brand hover:underline`}
+      className={`${compact ? "h-11 text-sm" : "h-12"} border-0 bg-transparent px-3.5 font-semibold text-brand-text hover:underline`}
     >
       Clear filters
     </button>
@@ -227,7 +227,7 @@ export function FilterSelect({ param, label, options }: { param: string; label: 
 export function DateParamField({ param, label }: { param: string; label: string }) {
   const { write, searchParams } = useParamWriter();
   return (
-    <label className="flex h-11 items-center gap-2 rounded-lg border border-border-strong bg-surface pl-3 pr-2 text-[13px] font-semibold text-[#374151] focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/15">
+    <label className="flex h-11 items-center gap-2 rounded-lg border border-border-strong bg-surface pl-3 pr-2 text-[13px] font-semibold text-text2 focus-within:border-brand focus-within:ring-2 focus-within:ring-brand/15">
       {label}
       <input
         type="date"
@@ -253,7 +253,7 @@ export function ChipParamFilter({
   const { write, searchParams } = useParamWriter();
   const current = searchParams.get(param) ?? "";
   return (
-    <div role="group" aria-label={label} className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-xl bg-[#EEF0F3] p-1">
+    <div role="group" aria-label={label} className="flex w-fit max-w-full gap-1 overflow-x-auto rounded-xl bg-subtle p-1">
       {options.map((option) => {
         const on = current === option.value;
         return (
@@ -263,7 +263,7 @@ export function ChipParamFilter({
             aria-pressed={on}
             onClick={() => write({ [param]: option.value || null })}
             className={`inline-flex min-h-10 shrink-0 items-center whitespace-nowrap rounded-lg px-3.5 text-[13px] font-semibold transition-colors duration-150 ${
-              on ? "bg-surface text-brand shadow-card" : "text-[#374151] hover:text-ink"
+              on ? "bg-surface text-brand-text shadow-card" : "text-text2 hover:text-ink"
             }`}
           >
             {option.icon && <Icon name={option.icon} width={16} height={16} className="mr-1.5" />}

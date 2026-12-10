@@ -68,7 +68,7 @@ export function IdCardFront({ card, studentName, studentNumber, batch, branch, a
       </div>
       <div className="h-[3px] bg-[#A9BF03]" />
       <span aria-hidden="true" className="absolute -bottom-[18%] right-[-6%] h-[62%] w-[42%] rounded-full bg-brand-tint" />
-      <span aria-hidden="true" className="absolute -bottom-[28%] right-[10%] h-[52%] w-[34%] rounded-full bg-[rgba(245,182,56,0.28)]" />
+      <span aria-hidden="true" className="absolute -bottom-[28%] right-[10%] h-[52%] w-[34%] rounded-full bg-[rgba(169,191,3,0.28)]" />
       <div className="relative flex gap-3 px-3.5 pt-2.5">
         {photoUrl ? (
           // eslint-disable-next-line @next/next/no-img-element -- signed storage URL
@@ -149,7 +149,7 @@ export function IdCardBack({ card, academy, qrDataUrl }: IdCardFaceProps) {
  * is the only thing the print stylesheet keeps. */
 export function IdCardPreview(props: IdCardFaceProps) {
   return (
-    <div id="id-card-printable" className="mb-6 grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),340px))]">
+    <div id="id-card-printable" className="theme-light mb-6 grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),340px))]">
       <IdCardFront {...props} />
       <IdCardBack {...props} />
       <style>{`

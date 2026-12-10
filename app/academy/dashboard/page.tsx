@@ -31,11 +31,11 @@ import { BranchSelect } from "./branch-select";
  */
 
 const PANEL =
-  "dd-lift rounded-[20px] border border-[#E5E7EB] bg-surface p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_8px_20px_-12px_rgba(17,24,39,0.14)]";
+  "dd-lift rounded-[20px] border border-border bg-surface p-6 shadow-[0_1px_2px_rgba(17,24,39,0.04),0_8px_20px_-12px_rgba(17,24,39,0.14)]";
 
 const TILE_TONES = [
-  { bg: "#ECF2C1", fg: "text-brand" },
-  { bg: "rgba(245,182,56,0.28)", fg: "text-ink" },
+  { bg: "var(--color-brand-tint)", fg: "text-brand-text" },
+  { bg: "rgba(169,191,3,0.28)", fg: "text-ink" },
 ] as const;
 
 function getInitials(fullName: string): string {
@@ -91,20 +91,20 @@ function HeroCard({ label, value, hint, icon, href }: { label: string; value: st
   return (
     <Link
       href={href}
-      className="relative flex h-full min-h-[200px] flex-col justify-between gap-7 overflow-hidden rounded-[20px] border border-[#DCE8A8] bg-[linear-gradient(135deg,#ECF2C1_0%,#D6E49A_100%)] p-7 text-ink no-underline shadow-[0_4px_14px_rgba(61,89,1,0.12)] transition-shadow duration-200 hover:no-underline hover:shadow-[0_8px_22px_rgba(61,89,1,0.18)] @[480px]:col-span-2 @[860px]:col-span-1 @[860px]:row-span-2"
+      className="relative flex h-full min-h-[200px] flex-col justify-between gap-7 overflow-hidden rounded-[20px] border border-brand-tint-strong bg-[linear-gradient(135deg,var(--color-brand-tint)_0%,var(--color-brand-tint-deep)_100%)] p-7 text-ink no-underline shadow-[0_4px_14px_rgba(61,89,1,0.12)] transition-shadow duration-200 hover:no-underline hover:shadow-[0_8px_22px_rgba(61,89,1,0.18)] @[480px]:col-span-2 @[860px]:col-span-1 @[860px]:row-span-2"
     >
-      <span aria-hidden="true" className="absolute -right-[50px] -top-[50px] h-[190px] w-[190px] rounded-full border-[30px] border-white/40" />
+      <span aria-hidden="true" className="absolute -right-[50px] -top-[50px] h-[190px] w-[190px] rounded-full border-[30px] border-surface/40" />
       <span className="relative flex items-center gap-3">
-        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] bg-white text-brand shadow-[0_1px_3px_rgba(17,24,39,0.12)]">
+        <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] bg-surface text-brand-text shadow-[0_1px_3px_rgba(17,24,39,0.12)]">
           {icon}
         </span>
         <span className="font-bold">{label}</span>
       </span>
       <span className="relative block">
-        <span className="block text-[56px] font-bold leading-none tracking-[-0.03em] text-brand tabular-nums sm:text-[72px]">
+        <span className="block text-[56px] font-bold leading-none tracking-[-0.03em] text-brand-text tabular-nums sm:text-[72px]">
           {value}
         </span>
-        {hint && <span className="mt-2.5 block font-medium text-[#374151]">{hint}</span>}
+        {hint && <span className="mt-2.5 block font-medium text-text2">{hint}</span>}
       </span>
     </Link>
   );
@@ -133,20 +133,20 @@ function KpiCard({
         style={{ background: tone.bg }}
       />
       <span
-        className={`relative flex h-[46px] w-[46px] items-center justify-center rounded-[14px] bg-white shadow-[0_1px_3px_rgba(17,24,39,0.12),0_0_0_1px_rgba(17,24,39,0.04)] ${tone.fg}`}
+        className={`relative flex h-[46px] w-[46px] items-center justify-center rounded-[14px] bg-surface shadow-[0_1px_3px_rgba(17,24,39,0.12),0_0_0_1px_rgba(17,24,39,0.04)] ${tone.fg}`}
       >
         {icon}
       </span>
       <span className="relative block min-w-0">
         <span className="block truncate text-[36px] font-bold leading-none tracking-[-0.025em] text-ink tabular-nums">{value}</span>
-        <span className="mt-2.5 block text-[13px] font-semibold leading-tight tracking-[0.02em] text-[#374151]">{label}</span>
+        <span className="mt-2.5 block text-[13px] font-semibold leading-tight tracking-[0.02em] text-text2">{label}</span>
         {hint && <span className="mt-[3px] block text-[12.5px] leading-snug text-muted">{hint}</span>}
       </span>
     </>
   );
   const className =
-    "relative flex min-w-0 flex-col gap-[22px] overflow-hidden rounded-[20px] border border-[#E5E7EB] p-[22px] text-ink no-underline shadow-[0_1px_2px_rgba(17,24,39,0.04),0_8px_20px_-12px_rgba(17,24,39,0.18)] hover:border-[#CBD6A6] hover:no-underline hover:shadow-[0_6px_18px_rgba(17,24,39,0.08)]";
-  const style = { background: `linear-gradient(160deg,#fff 55%,${tone.bg} 160%)` };
+    "relative flex min-w-0 flex-col gap-[22px] overflow-hidden rounded-[20px] border border-border p-[22px] text-ink no-underline shadow-[0_1px_2px_rgba(17,24,39,0.04),0_8px_20px_-12px_rgba(17,24,39,0.18)] hover:border-brand-line hover:no-underline hover:shadow-[0_6px_18px_rgba(17,24,39,0.08)]";
+  const style = { background: `linear-gradient(160deg,var(--color-surface) 55%,${tone.bg} 160%)` };
   return href ? (
     <Link href={href} className={className} style={style}>
       {body}
@@ -162,9 +162,9 @@ function PaymentsStrip({ value, hint, href }: { value: string; hint: string; hre
   return (
     <Link
       href={href}
-      className="flex flex-wrap items-center gap-x-5 gap-y-4 rounded-2xl bg-brand px-6 py-5 !text-white no-underline shadow-[0_4px_14px_rgba(61,89,1,0.25)] transition-colors duration-150 hover:bg-[#2C4100] hover:text-white hover:no-underline @[480px]:col-span-2 @[860px]:col-span-3"
+      className="flex flex-wrap items-center gap-x-5 gap-y-4 rounded-2xl bg-brand px-6 py-5 !text-white no-underline shadow-[0_4px_14px_rgba(61,89,1,0.25)] transition-colors duration-150 hover:bg-brand-hover hover:text-white hover:no-underline @[480px]:col-span-2 @[860px]:col-span-3"
     >
-      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] bg-accent-gold text-ink">
+      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-[14px] bg-accent-gold text-night">
         <Icon name="payments" />
       </span>
       <span className="min-w-0 flex-[1_1_200px]">
@@ -178,9 +178,9 @@ function PaymentsStrip({ value, hint, href }: { value: string; hint: string; hre
 
 type AttentionTone = "red" | "amber" | "blue" | "green";
 const ATTENTION_TILE: Record<AttentionTone, string> = {
-  red: "bg-[#FEF2F2] text-[#991B1B]",
-  amber: "bg-[#FFFBEB] text-[#92400E]",
-  blue: "bg-[#EFF6FF] text-[#1E40AF]",
+  red: "bg-danger-bg text-danger-strong",
+  amber: "bg-warning-bg text-warning-strong",
+  blue: "bg-info-bg text-info-strong",
   green: "bg-success-bg text-success",
 };
 
@@ -412,7 +412,7 @@ export default async function AcademyDashboardPage({
                 <h2 id="dash-recent-payments" className="text-base font-bold tracking-[-0.01em] text-ink">
                   Recent payments
                 </h2>
-                <span className="rounded-full bg-[#ECFDF5] px-2.5 py-1 text-xs font-semibold text-[#047857]">Latest 5</span>
+                <span className="rounded-full bg-success-bg px-2.5 py-1 text-xs font-semibold text-success">Latest 5</span>
               </div>
               {data.recentPayments.length === 0 ? (
                 <EmptyState message="No payments recorded yet." icon={<Icon name="payments" />} />
@@ -426,7 +426,7 @@ export default async function AcademyDashboardPage({
                           href={`/academy/students/${payment.studentId}`}
                           className="-mx-2.5 flex min-h-[60px] items-center gap-3 rounded-xl px-2.5 py-2.5 text-ink no-underline transition-colors duration-150 hover:bg-app hover:no-underline"
                         >
-                          <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,#ECF2C1,#D6E49A)] text-xs font-bold text-brand">
+                          <span className="flex h-[38px] w-[38px] shrink-0 items-center justify-center rounded-full bg-[linear-gradient(135deg,var(--color-brand-tint),var(--color-brand-tint-deep))] text-xs font-bold text-brand-text">
                             {getInitials(payment.studentName)}
                           </span>
                           <span className="min-w-0 flex-1">
@@ -448,7 +448,7 @@ export default async function AcademyDashboardPage({
                 </ul>
               )}
               <div className="mt-2 border-t border-border pt-3 text-right">
-                <Link href="/academy/finance" className="text-sm font-medium !text-brand hover:underline">
+                <Link href="/academy/finance" className="text-sm font-medium !text-brand-text hover:underline">
                   View all payments
                 </Link>
               </div>
@@ -461,11 +461,11 @@ export default async function AcademyDashboardPage({
                 Requires attention
               </h2>
               {openItems > 0 ? (
-                <span className="rounded-full bg-[#FFFBEB] px-2.5 py-1 text-xs font-semibold text-[#B45309]">
+                <span className="rounded-full bg-warning-bg px-2.5 py-1 text-xs font-semibold text-warning">
                   {plural(openItems, "to do", "to do")}
                 </span>
               ) : (
-                <span className="rounded-full bg-[#ECFDF5] px-2.5 py-1 text-xs font-semibold text-[#047857]">All clear</span>
+                <span className="rounded-full bg-success-bg px-2.5 py-1 text-xs font-semibold text-success">All clear</span>
               )}
             </div>
             {attention.length === 0 ? (
@@ -486,7 +486,7 @@ export default async function AcademyDashboardPage({
                     </span>
                     <Link
                       href={item.href}
-                      className="inline-flex h-8 shrink-0 items-center rounded-lg border border-border-strong bg-surface px-3 text-[13px] font-semibold text-ink no-underline transition-colors duration-150 hover:border-brand hover:bg-brand-tint hover:!text-brand hover:no-underline"
+                      className="inline-flex h-8 shrink-0 items-center rounded-lg border border-border-strong bg-surface px-3 text-[13px] font-semibold text-ink no-underline transition-colors duration-150 hover:border-brand hover:bg-brand-tint hover:!text-brand-text hover:no-underline"
                     >
                       {item.action}
                     </Link>
@@ -534,7 +534,7 @@ export default async function AcademyDashboardPage({
                     />
                     <p className="text-xs text-muted">
                       Calculated {formatShortDate(data.usage.metrics.calculatedAt)}.{" "}
-                      <Link href="/academy/settings" className="!text-brand hover:underline">Plan details</Link>
+                      <Link href="/academy/settings" className="!text-brand-text hover:underline">Plan details</Link>
                     </p>
                   </div>
                 ) : (
