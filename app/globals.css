@@ -841,3 +841,27 @@ html {
 body:has([data-pagination-pending]) [data-pagination-list] {
   opacity: 0.55;
 }
+
+/* 404 page (app/not-found.tsx): the compass needle rests off north; with
+   motion allowed it swings in once and settles there. */
+.nf-needle {
+  transform-box: view-box;
+  transform-origin: 190px 92px;
+  transform: rotate(32deg);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .nf-needle {
+    animation: nf-needle 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both;
+  }
+}
+@keyframes nf-needle {
+  0% {
+    transform: rotate(-70deg);
+  }
+  55% {
+    transform: rotate(52deg);
+  }
+  100% {
+    transform: rotate(32deg);
+  }
+}
