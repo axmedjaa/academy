@@ -9,6 +9,7 @@ import { DataTable, NoteBlock, rtTh } from "@/app/academy/_shell/page-blocks";
 import { ClearFilters, DateParamField, FilterBar, FilterDropdown, SearchField } from "@/app/academy/_shell/filter-controls";
 import { Icon } from "@/app/academy/_shell/icons";
 import { PaginationNav } from "@/components/pagination-nav";
+import { LIST_PAGE_SIZE_OPTIONS, parsePageSizeParam } from "@/lib/ui/pagination";
 import { AuditRows } from "@/app/academy/audit-logs/audit-rows";
 import { PlatformAuditExportButton } from "./export-button";
 
@@ -62,6 +63,7 @@ export default async function AuditLogsPage({
   const createdTo = get("createdTo");
   const pageParam = Number.parseInt(get("page"), 10);
   const page = Number.isFinite(pageParam) && pageParam > 0 ? pageParam : 1;
+  const pageSize = parsePageSizeParam(params);
 
   const filters: AuditLogFilters = {
     search: search || undefined,
@@ -73,7 +75,7 @@ export default async function AuditLogsPage({
     createdFrom: createdFrom ? new Date(`${createdFrom}T00:00:00`) : undefined,
     createdTo: createdTo ? new Date(`${createdTo}T23:59:59.999`) : undefined,
   };
-  const response = await queryAuditLogs(filters, { page });
+  const response = await queryAuditLogs(filters, { page, pageSize });
   const filtered = Boolean(search || actorRole || action || academyId || branchId || result || createdFrom || createdTo);
 
   return (
@@ -122,6 +124,7 @@ export default async function AuditLogsPage({
                 pageSize={response.data.pageSize}
                 totalCount={response.data.totalCount}
                 searchParams={params}
+                pageSizeOptions={LIST_PAGE_SIZE_OPTIONS}
               />
             </>
           }

@@ -5,10 +5,9 @@ import { listPlatformSubscriptionsPage } from "@/lib/subscriptions/renew";
 import { SubscriptionsManager } from "./subscriptions-manager";
 import { PAGE_WRAP, PageHeader, PageMessage } from "@/app/academy/_shell/ui";
 import { PaginationNav } from "@/components/pagination-nav";
-import { LIST_PAGE_SIZE_MAX, parsePageParam } from "@/lib/ui/pagination";
+import { LIST_PAGE_SIZE_OPTIONS, parsePageParam, parsePageSizeParam } from "@/lib/ui/pagination";
 
 const RENEW_CAPABILITY = "renewSubscription";
-const PAGE_SIZE = LIST_PAGE_SIZE_MAX;
 
 /** The time this request is rendered at (terms are counted from it). */
 function requestTime(): number {
@@ -56,11 +55,12 @@ export default async function PlatformSubscriptionsPage({
   // is untouched — lib/subscriptions/expiry-reminder-job.ts still needs
   // every row, never one page of them.
   const params = await searchParams;
+  const pageSize = parsePageSizeParam(params, LIST_PAGE_SIZE_OPTIONS);
   const page = parsePageParam(params);
-  const { subscriptions, totalCount } = await listPlatformSubscriptionsPage(page, PAGE_SIZE);
+  const { subscriptions, totalCount } = await listPlatformSubscriptionsPage(page, pageSize);
 
-  const from = totalCount === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
-  const to = Math.min(page * PAGE_SIZE, totalCount);
+  const from = totalCount === 0 ? 0 : (page - 1) * pageSize + 1;
+  const to = Math.min(page * pageSize, totalCount);
 
   return (
     <div className={PAGE_WRAP}>
@@ -68,7 +68,7 @@ export default async function PlatformSubscriptionsPage({
       <SubscriptionsManager subscriptions={subscriptions} now={requestTime()} />
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <p className="text-[13px] text-muted">{totalCount > 0 ? `Showing ${from}–${to} of ${totalCount.toLocaleString("en-US")}` : ""}</p>
-        <PaginationNav page={page} pageSize={PAGE_SIZE} totalCount={totalCount} searchParams={params} showTotal={false} />
+        <PaginationNav page={page} pageSize={pageSize} totalCount={totalCount} searchParams={params} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} showTotal={false} />
       </div>
       {/* Design P05: a plain grey note under the list, not a callout. */}
       <p className="mb-8 text-[13px] text-muted">

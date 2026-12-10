@@ -8,8 +8,8 @@ import { getBooksOverview } from "../../books-data";
 import { GatedAction, ToneBadge } from "../../books-sections";
 import { CARD, EmptyCard, InfoNote, KpiGrid, Pager, SectionHead, paginate, readParams } from "../../books-ui";
 import { BUYER_TYPE_LABEL, formatIsoDate, orderNo, orderPaymentBadge, sumByCurrency } from "../../books-view";
+import { LIST_PAGE_SIZE_OPTIONS, parsePageSizeParam } from "@/lib/ui/pagination";
 
-const PAGE_SIZE = 10;
 
 /**
  * Payments: money RECEIVED from book buyers (students and other buyers) for
@@ -26,6 +26,7 @@ export default async function BookPaymentsPage({ searchParams }: { searchParams:
     return <PageMessage title={ordersResult.error.code === "blocked" ? "Access unavailable" : "Access denied"} message={ordersResult.error.message} />;
   }
   const params = await searchParams;
+  const pageSize = parsePageSizeParam(params, LIST_PAGE_SIZE_OPTIONS);
   const { get, page } = readParams(params);
   // "Balance" (orders still owing) opens first; "History" is the last tab.
   const view = get("view") === "history" ? "history" : "balances";
@@ -101,7 +102,7 @@ export default async function BookPaymentsPage({ searchParams }: { searchParams:
           <EmptyCard title={payments.length ? "No payments match" : "No payments yet"} description={payments.length ? "Try a different search or filter." : "Payments appear here when a buyer pays for an order."} />
         ) : (
           <div className={`${CARD} overflow-hidden`}>
-            {paginate(histRows, page, PAGE_SIZE).map(({ p, o }, i) => (
+            {paginate(histRows, page, pageSize).map(({ p, o }, i) => (
               <div key={p.id} className={`grid grid-cols-2 items-center gap-3 px-4 py-3 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.5fr)_minmax(0,1.1fr)_minmax(0,1fr)] ${i ? "border-t border-border" : ""}`}>
                 <div>
                   <p className="font-bold tabular-nums">{formatMoney(p.amountCents, o.currency)}</p>
@@ -129,7 +130,7 @@ export default async function BookPaymentsPage({ searchParams }: { searchParams:
         <EmptyCard title={owing.length ? "No orders match" : "No balances to collect"} description={owing.length ? "Try a different search." : "Every open order is fully paid."} />
       ) : (
         <div className={`${CARD} overflow-hidden`}>
-          {paginate(balanceRows, page, PAGE_SIZE).map((o, i) => (
+          {paginate(balanceRows, page, pageSize).map((o, i) => (
             <div key={o.id} className={`grid grid-cols-2 items-center gap-3 px-4 py-3 md:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))_auto] ${i ? "border-t border-border" : ""}`}>
               <div className="col-span-2 min-w-0 md:col-span-1">
                 <Link href={`/academy/books/orders/${o.id}`} className="block truncate font-semibold">
@@ -160,7 +161,7 @@ export default async function BookPaymentsPage({ searchParams }: { searchParams:
         </div>
       )}
       <div className="mt-2">
-        <Pager page={page} pageSize={PAGE_SIZE} total={view === "history" ? histRows.length : balanceRows.length} params={params} />
+        <Pager page={page} pageSize={pageSize} total={view === "history" ? histRows.length : balanceRows.length} params={params} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} />
       </div>
     </>
   );

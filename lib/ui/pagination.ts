@@ -8,14 +8,49 @@
 export type PaginationItem = number | "ellipsis";
 
 /**
- * Maximum (and default) number of records shown per page or returned by
- * one list request anywhere in the app. Applies only to how many rows a
- * list displays at once — never to business limits such as a plan's
- * maximum students. Server-only batch reads (exports, picker option
- * loads) use their own larger internal batch sizes; every client-callable
- * list action validates against this.
+ * Rows a list shows per page when the person hasn't picked a size.
  */
-export const LIST_PAGE_SIZE_MAX = 10;
+export const LIST_PAGE_SIZE_DEFAULT = 10;
+
+/**
+ * The sizes a table list's rows-per-page box offers (default first).
+ */
+export const LIST_PAGE_SIZE_OPTIONS = [10, 20, 50] as const;
+
+/**
+ * Maximum number of records shown per page or returned by one list request
+ * anywhere in the app — the largest rows-per-page choice. Applies only to
+ * how many rows a list displays at once — never to business limits such as
+ * a plan's maximum students. Server-only batch reads (exports, picker
+ * option loads) use their own larger internal batch sizes; every
+ * client-callable list action validates against this.
+ */
+export const LIST_PAGE_SIZE_MAX = 50;
+
+/**
+ * The rows-per-page query param that goes with a page param: `pageSize`
+ * for `page`, otherwise `<paramName>Size` (e.g. `chargesPageSize`), so two
+ * lists on one page keep separate sizes.
+ */
+export function pageSizeParamName(paramName = "page"): string {
+  return paramName === "page" ? "pageSize" : `${paramName}Size`;
+}
+
+/**
+ * Reads the rows-per-page choice from `searchParams`. Only a value from
+ * `options` is accepted; anything else (missing, typed by hand, a size
+ * another list offers) falls back to the first option.
+ */
+export function parsePageSizeParam(
+  searchParams: Record<string, string | string[] | undefined>,
+  options: readonly number[] = LIST_PAGE_SIZE_OPTIONS,
+  paramName = "page",
+): number {
+  const value = searchParams[pageSizeParamName(paramName)];
+  const raw = Array.isArray(value) ? value[0] : value;
+  const parsed = Number.parseInt(raw ?? "", 10);
+  return options.includes(parsed) ? parsed : options[0];
+}
 
 /**
  * Parses a Next.js server-component `searchParams`' `page` value into a

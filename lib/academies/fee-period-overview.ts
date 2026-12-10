@@ -1,5 +1,5 @@
 import { and, eq, ilike, inArray, isNull, or, type SQL } from "drizzle-orm";
-import { LIST_PAGE_SIZE_MAX } from "@/lib/ui/pagination";
+import { LIST_PAGE_SIZE_DEFAULT, LIST_PAGE_SIZE_MAX } from "@/lib/ui/pagination";
 import { db } from "@/lib/db";
 import { batchEnrollments, batches, courses, enrollmentFeeSchedules, feePeriods, programEnrollments, programs, students } from "@/lib/db/schema";
 import { checkAcademyAccessForContext } from "@/lib/academies/access-gate";
@@ -76,7 +76,7 @@ export async function listFeePeriodOverview(
   }
   const canManage = level === "full" || level === "manage";
   const page = Math.max(1, options.page ?? 1);
-  const pageSize = Math.min(LIST_PAGE_SIZE_MAX, Math.max(1, options.pageSize ?? LIST_PAGE_SIZE_MAX));
+  const pageSize = Math.min(LIST_PAGE_SIZE_MAX, Math.max(1, options.pageSize ?? LIST_PAGE_SIZE_DEFAULT));
   const empty = { ok: true as const, rows: [], totalCount: 0, page, pageSize, canManage };
 
   const scope = await resolveScope(access, actorContext.userId, undefined);

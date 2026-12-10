@@ -11,11 +11,10 @@ import { PaymentsManager } from "./payments-manager";
 import { PAGE_WRAP, PageHeader, PageMessage } from "@/app/academy/_shell/ui";
 import { NoteBlock } from "@/app/academy/_shell/page-blocks";
 import { PaginationNav } from "@/components/pagination-nav";
-import { LIST_PAGE_SIZE_MAX, parsePageParam } from "@/lib/ui/pagination";
+import { LIST_PAGE_SIZE_OPTIONS, parsePageParam, parsePageSizeParam } from "@/lib/ui/pagination";
 
 const RECORD_PAYMENT_CAPABILITY = "recordSubscriptionPayment";
 const VERIFY_PAYMENT_CAPABILITY = "verifySubscriptionPayment";
-const PAGE_SIZE = LIST_PAGE_SIZE_MAX;
 
 // PLAN.md Item 25 / DESIGN.md §8: "/platform/payments... grantable to
 // platform_admin [for recording]. Row actions: Verify / Reject / Reverse...
@@ -46,6 +45,7 @@ export default async function PlatformPaymentsPage({
 
   const canVerify = await hasPermission(context, VERIFY_PAYMENT_CAPABILITY);
   const params = await searchParams;
+  const pageSize = parsePageSizeParam(params, LIST_PAGE_SIZE_OPTIONS);
   const page = parsePageParam(params);
   // Perf investigation (Afoogy slow-dashboard task): previously
   // listSubscriptionPayments() (every row, no DB-level LIMIT/OFFSET) then
@@ -68,7 +68,7 @@ export default async function PlatformPaymentsPage({
   // URL params applied in SQL so paging stays server-side.
   const filters = parsePaymentFilters(params);
   const [{ payments, totalCount, overallCount, verifiedTotals }, subscriptionOptions, filterOptions] = await Promise.all([
-    listFilteredSubscriptionPaymentsPage(filters, page, PAGE_SIZE),
+    listFilteredSubscriptionPaymentsPage(filters, page, pageSize),
     listAcademySubscriptionOptions({ limit: RECORD_PAYMENT_PICKER_LIMIT }),
     getSubscriptionPaymentFilterOptions(),
   ]);
@@ -79,8 +79,8 @@ export default async function PlatformPaymentsPage({
       ? await listAcademySubscriptionOptions({ subscriptionIds: [...new Set(payments.map((payment) => payment.subscriptionId))] })
       : [];
   const academyNames = Object.fromEntries(pageOptions.map((option) => [option.academyId, option.academyName]));
-  const first = totalCount === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
-  const last = Math.min(totalCount, page * PAGE_SIZE);
+  const first = totalCount === 0 ? 0 : (page - 1) * pageSize + 1;
+  const last = Math.min(totalCount, page * pageSize);
 
   return (
     <div className={PAGE_WRAP}>
@@ -96,7 +96,7 @@ export default async function PlatformPaymentsPage({
         overallCount={overallCount}
         verifiedTotals={verifiedTotals}
       />
-      <PaginationNav page={page} pageSize={PAGE_SIZE} totalCount={totalCount} searchParams={params} showTotal={false} />
+      <PaginationNav page={page} pageSize={pageSize} totalCount={totalCount} searchParams={params} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} showTotal={false} />
       {totalCount > 0 && (
         <NoteBlock>
           Rows {first}–{last} of {totalCount.toLocaleString("en-US")}. Reversing a payment marks the same row Reversed; no linked record is created.

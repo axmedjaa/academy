@@ -12,8 +12,8 @@ import { PaginationNav } from "@/components/pagination-nav";
 import { getBooksOverview } from "../../books-data";
 import { StockAdjustButton, StockBadge } from "../../books-client";
 import { sumByCurrency } from "../../books-view";
+import { LIST_PAGE_SIZE_OPTIONS, parsePageSizeParam } from "@/lib/ui/pagination";
 
-const PAGE_SIZE = 10;
 
 /** A title's level as the Stock tab shows it: inactive titles are their own group. */
 type Level = "in_stock" | "low_stock" | "out_of_stock" | "inactive";
@@ -70,6 +70,7 @@ export default async function AcademyBooksStockPage({
     );
   }
   const params = await searchParams;
+  const pageSize = parsePageSizeParam(params, LIST_PAGE_SIZE_OPTIONS);
   const get = (key: string) => {
     const value = params[key];
     return (Array.isArray(value) ? value[0] : value)?.trim() ?? "";
@@ -101,10 +102,10 @@ export default async function AcademyBooksStockPage({
       const rank = (book: BookRecord) => (book.status === "active" ? 0 : 1);
       return rank(a) - rank(b) || a.stockQuantity - b.stockQuantity || a.name.localeCompare(b.name);
     });
-  const pageCount = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
   const pageParam = Number.parseInt(get("page"), 10);
   const page = Number.isFinite(pageParam) ? Math.min(Math.max(pageParam, 1), pageCount) : 1;
-  const rows = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const rows = filtered.slice((page - 1) * pageSize, page * pageSize);
 
   // Covers are signed per request: only for the rows on this page.
   const coverUrls = Object.fromEntries(
@@ -221,7 +222,7 @@ export default async function AcademyBooksStockPage({
       ) : (
         <DataTable
           stackBelow={760}
-          footer={<PaginationNav page={page} pageSize={PAGE_SIZE} totalCount={filtered.length} searchParams={params} />}
+          footer={<PaginationNav page={page} pageSize={pageSize} totalCount={filtered.length} searchParams={params} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} />}
         >
           <thead>
             <tr>

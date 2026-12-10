@@ -5,7 +5,7 @@ import { checkAllowance } from "@/lib/subscriptions/usage";
 import { getAssignedBranchIds } from "@/lib/academies/branch-access";
 import { z } from "zod";
 import { db, type DbClient } from "@/lib/db";
-import { LIST_PAGE_SIZE_MAX } from "@/lib/ui/pagination";
+import { LIST_PAGE_SIZE_DEFAULT } from "@/lib/ui/pagination";
 import {
   batchEnrollments,
   bookIssues,
@@ -328,7 +328,7 @@ export const studentRegisteredDate = sql<string>`coalesce(${students.registratio
 /** Its month, "YYYY-MM" (the filter's By month list). */
 export const studentRegisteredMonth = sql<string>`to_char(${studentRegisteredDate}, 'YYYY-MM')`;
 
-export const STUDENTS_DEFAULT_PAGE_SIZE = LIST_PAGE_SIZE_MAX;
+export const STUDENTS_DEFAULT_PAGE_SIZE = LIST_PAGE_SIZE_DEFAULT;
 /** Ceiling for server-only option loads (student pickers) and export
  * batches — never a displayed list page, which uses the default above. */
 export const STUDENTS_MAX_PAGE_SIZE = 100;

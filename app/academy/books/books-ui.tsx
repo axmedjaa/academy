@@ -91,13 +91,15 @@ export function Pager({
   pageSize,
   total,
   params,
+  pageSizeOptions,
 }: {
   page: number;
   pageSize: number;
   total: number;
   params: Record<string, string | string[] | undefined>;
+  pageSizeOptions?: readonly number[];
 }) {
-  return <PaginationNav page={page} pageSize={pageSize} totalCount={total} searchParams={params} />;
+  return <PaginationNav page={page} pageSize={pageSize} totalCount={total} searchParams={params} pageSizeOptions={pageSizeOptions} />;
 }
 
 /** URL param helpers shared by the section pages. */

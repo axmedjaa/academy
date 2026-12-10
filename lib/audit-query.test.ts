@@ -249,9 +249,9 @@ describe("fetchAuditLogs", () => {
     expect(page1Ids.some((id) => page2Ids.includes(id))).toBe(false);
   });
 
-  it("shows 10 rows per page by default and accepts at most 10 per list request", () => {
+  it("shows 10 rows per page by default and accepts at most 50 per list request", () => {
     expect(AUDIT_LOG_DEFAULT_PAGE_SIZE).toBe(10);
-    expect(AUDIT_LOG_MAX_PAGE_SIZE).toBe(10);
+    expect(AUDIT_LOG_MAX_PAGE_SIZE).toBe(50);
   });
 
   it("clamps a requested page size above the server-only batch ceiling", async () => {

@@ -122,7 +122,7 @@ function MoneyFields({
         <span id={`${idPrefix}-scholarship`} className="text-[13px] font-semibold text-ink">
           Scholarship
         </span>
-        <div role="radiogroup" aria-labelledby={`${idPrefix}-scholarship`} className="grid grid-cols-3 gap-2">
+        <div role="radiogroup" aria-labelledby={`${idPrefix}-scholarship`} className="grid grid-cols-2 gap-2">
           {SCHOLARSHIPS.map(([value, label]) => (
             <button
               key={value}

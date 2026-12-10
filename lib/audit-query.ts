@@ -1,13 +1,13 @@
 import { and, count, desc, eq, gte, ilike, lte, inArray, or, sql, type SQL } from "drizzle-orm";
 import { db, type DbClient } from "@/lib/db";
 import { auditLogs, users } from "@/lib/db/schema";
-import { LIST_PAGE_SIZE_MAX } from "@/lib/ui/pagination";
+import { LIST_PAGE_SIZE_DEFAULT, LIST_PAGE_SIZE_MAX } from "@/lib/ui/pagination";
 
 // PLAN.md "Pagination, Search & Export Limits" (Planning Gaps Resolution §9)
 // — the project-wide rule, applied here since this is the first real list
 // page that needs it: default 15 / max 100 / offset-based (page, pageSize).
 /** Rows per page and the most any client-callable list action accepts. */
-export const AUDIT_LOG_DEFAULT_PAGE_SIZE = LIST_PAGE_SIZE_MAX;
+export const AUDIT_LOG_DEFAULT_PAGE_SIZE = LIST_PAGE_SIZE_DEFAULT;
 export const AUDIT_LOG_MAX_PAGE_SIZE = LIST_PAGE_SIZE_MAX;
 /** Ceiling for server-only batch reads (CSV/JSON export), never a displayed page. */
 export const AUDIT_LOG_BATCH_PAGE_SIZE = 100;

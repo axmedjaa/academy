@@ -36,12 +36,11 @@ import { PaginationNav } from "@/components/pagination-nav";
 import { FinanceCreateAction, FinanceExportButton } from "./finance-create";
 import { ExpensesTable, IncomeTable, PaymentsTable } from "./finance-tables";
 import { categoryChip } from "./finance-chips";
-import { LIST_PAGE_SIZE_MAX } from "@/lib/ui/pagination";
+import { LIST_PAGE_SIZE_OPTIONS, parsePageSizeParam } from "@/lib/ui/pagination";
 import { ChipParamFilter, ClearFilters, FilterBar, FilterSelect, SearchField } from "@/app/academy/_shell/filter-controls";
 import { describeAllocations } from "@/lib/ui/payment-allocations";
 import { getRefundedAmountsForPayments } from "@/lib/academies/course-refunds";
 
-const FINANCE_PAGE_SIZE = LIST_PAGE_SIZE_MAX;
 
 type FinanceTab = "charges" | "payments" | "income" | "expenses";
 const TAB_LABEL: Record<FinanceTab, string> = { charges: "Charges", payments: "Payments", income: "Income", expenses: "Expenses" };
@@ -93,6 +92,7 @@ export default async function AcademyFinancePage({
   const tab: FinanceTab = tabs.includes(requested) ? requested : tabs[0];
   const pageParam = Number.parseInt(get("page"), 10);
   const page = Number.isFinite(pageParam) && pageParam > 0 ? pageParam : 1;
+  const pageSize = parsePageSizeParam(params);
 
   const tabLinks = tabs.map((key) => ({ key, label: TAB_LABEL[key], href: `/academy/finance?tab=${key}` }));
 
@@ -133,7 +133,7 @@ export default async function AcademyFinancePage({
 
   /* ---------------------------------------------------------------- */
   if (tab === "charges") {
-    const chargesResult = await listStudentCharges(context, {}, { page, pageSize: FINANCE_PAGE_SIZE });
+    const chargesResult = await listStudentCharges(context, {}, { page, pageSize });
     if (!chargesResult.ok) return <PageMessage title="Access denied" message={chargesResult.error.message} />;
     const canManage = chargesResult.canManage;
 
@@ -214,9 +214,10 @@ export default async function AcademyFinancePage({
             footer={
               <PaginationNav
                 page={page}
-                pageSize={FINANCE_PAGE_SIZE}
+                pageSize={pageSize}
                 totalCount={chargesResult.totalCount ?? chargesResult.charges.length}
                 searchParams={params}
+                pageSizeOptions={LIST_PAGE_SIZE_OPTIONS}
               />
             }
           >
@@ -280,7 +281,7 @@ export default async function AcademyFinancePage({
     const method = (STUDENT_PAYMENT_METHODS as readonly string[]).includes(methodParam) ? (methodParam as StudentPaymentMethod) : undefined;
     const filtered = Boolean(q || status || method);
 
-    const paymentsResult = await listStudentPayments(context, { q, status, method }, { page, pageSize: FINANCE_PAGE_SIZE });
+    const paymentsResult = await listStudentPayments(context, { q, status, method }, { page, pageSize });
     if (!paymentsResult.ok) return <PageMessage title="Access denied" message={paymentsResult.error.message} />;
     const payments = paymentsResult.payments;
     const canManage = paymentsResult.canManage;
@@ -386,9 +387,10 @@ export default async function AcademyFinancePage({
             footer={
               <PaginationNav
                 page={page}
-                pageSize={FINANCE_PAGE_SIZE}
+                pageSize={pageSize}
                 totalCount={paymentsResult.totalCount ?? payments.length}
                 searchParams={params}
+                pageSizeOptions={LIST_PAGE_SIZE_OPTIONS}
               />
             }
           />

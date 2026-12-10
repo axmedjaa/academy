@@ -20,7 +20,7 @@ import { Icon } from "@/app/academy/_shell/icons";
 import { PaginationNav } from "@/components/pagination-nav";
 import { IdCardHeaderActions, IdCardPhotoField, ReprintButton } from "./id-card-lookup";
 import { IdCardPreview } from "./id-card-visual";
-import { LIST_PAGE_SIZE_MAX } from "@/lib/ui/pagination";
+import { LIST_PAGE_SIZE_OPTIONS, parsePageSizeParam } from "@/lib/ui/pagination";
 
 const NOTE = "Cards have no expiry date. Issuing always creates a new card; reprinting only counts prints.";
 
@@ -200,12 +200,13 @@ export default async function AcademyIdCardsPage({
 
   const pageParam = Number.parseInt(get("page"), 10);
   const page = Number.isFinite(pageParam) && pageParam > 0 ? pageParam : 1;
+  const pageSize = parsePageSizeParam(params);
   // Branch-limited roles are offered only students whose card they can open.
   const branchIds = await getIdCardBranchScope(context);
   const result = await searchStudents(
     context,
     { searchTerm: q || undefined, status: "active", ...(branchIds ? { branchIds } : {}) },
-    { page, pageSize: LIST_PAGE_SIZE_MAX },
+    { page, pageSize },
   );
   const rows = result.ok ? result.data.rows : [];
   const ids = rows.map((row) => row.id);
@@ -273,9 +274,15 @@ export default async function AcademyIdCardsPage({
               );
             })}
           </ul>
-          {result.ok && result.data.totalCount > result.data.pageSize && (
-            <div className="border-t border-border px-4 py-3">
-              <PaginationNav page={result.data.page} pageSize={result.data.pageSize} totalCount={result.data.totalCount} searchParams={params} />
+          {result.ok && result.data.totalCount > LIST_PAGE_SIZE_OPTIONS[0] && (
+            <div className="border-t border-border px-4 pb-3">
+              <PaginationNav
+                page={result.data.page}
+                pageSize={result.data.pageSize}
+                totalCount={result.data.totalCount}
+                searchParams={params}
+                pageSizeOptions={LIST_PAGE_SIZE_OPTIONS}
+              />
             </div>
           )}
         </section>

@@ -23,6 +23,7 @@ import { PAGE_WRAP, PageHeader, PageMessage } from "@/app/academy/_shell/ui";
 import { NoteBlock, StatBento } from "@/app/academy/_shell/page-blocks";
 import { ClearFilters, FilterBar, FilterDropdown, SearchField } from "@/app/academy/_shell/filter-controls";
 import { PaginationNav } from "@/components/pagination-nav";
+import { LIST_PAGE_SIZE_OPTIONS, parsePageSizeParam } from "@/lib/ui/pagination";
 import { monthLabel, registrationPresetOptions, registrationToday, resolveRegistrationPeriod } from "@/lib/academies/registration-periods";
 import { RegistrationDateFilter } from "./registration-date-filter";
 
@@ -77,6 +78,7 @@ export default async function AcademyStudentsPage({
   const pay = payParam === "unpaid" || payParam === "overdue" || payParam === "paid" ? payParam : null;
   const pageParam = Number.parseInt(get("page"), 10);
   const page = Number.isFinite(pageParam) && pageParam > 0 ? pageParam : 1;
+  const pageSize = parsePageSizeParam(params);
 
   const filters: StudentSearchFilters = {
     searchTerm: searchTerm || undefined,
@@ -106,10 +108,10 @@ export default async function AcademyStudentsPage({
           searchStudents(
             context,
             { ...filters, studentIds: overviewForPay.ok ? (overviewForPay.overview.finance?.paymentIds[pay] ?? []) : [] },
-            { page },
+            { page, pageSize },
           ),
         )
-      : searchStudents(context, filters, { page }),
+      : searchStudents(context, filters, { page, pageSize }),
     listBranches(context),
     canManageByRole ? getEnrollBatchOptions(context) : Promise.resolve({ canEnroll: false, batches: [] }),
     canManageByRole ? listProgramBatchOptions(context) : Promise.resolve({ ok: true as const, batches: [] }),
@@ -327,7 +329,7 @@ export default async function AcademyStudentsPage({
       />
       </div>
 
-      <PaginationNav page={data.page} pageSize={data.pageSize} totalCount={data.totalCount} searchParams={params} />
+      <PaginationNav page={data.page} pageSize={data.pageSize} totalCount={data.totalCount} searchParams={params} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} />
 
       {canDelete && (
         <NoteBlock>

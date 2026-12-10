@@ -11,9 +11,11 @@ import { getBooksOverview } from "../../books-data";
 import { SaleActions } from "../../books-client";
 import { GatedAction } from "../../books-sections";
 import { CARD, Pager, SectionHead } from "../../books-ui";
+import { parsePageSizeParam } from "@/lib/ui/pagination";
 
 // The design pages recent sales six at a time.
-const PAGE_SIZE = 6;
+/** Rows-per-page choices for this card grid (three cards a row). */
+const BOOK_CARD_PAGE_SIZES = [6, 12, 24] as const;
 
 const buyerOf = (sale: BookSaleListRow) =>
   sale.buyerType === "student" ? (sale.studentName ?? "Student") : (sale.otherBuyerName ?? "Other person");
@@ -43,6 +45,7 @@ export default async function BookSalesPage({
   }
 
   const params = await searchParams;
+  const pageSize = parsePageSizeParam(params, BOOK_CARD_PAGE_SIZES);
   const get = (key: string) => {
     const value = params[key];
     return (Array.isArray(value) ? value[0] : value)?.trim() ?? "";
@@ -67,7 +70,7 @@ export default async function BookSalesPage({
     if (to && sale.createdAt > to) return false;
     return true;
   });
-  const rows = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const rows = filtered.slice((page - 1) * pageSize, page * pageSize);
   const books = booksResult.ok ? booksResult.books : [];
   const filteredBy = Boolean(q || status || bookId || method || from || to);
 
@@ -229,7 +232,7 @@ export default async function BookSalesPage({
         </div>
       )}
       <div className="mt-2">
-        <Pager page={page} pageSize={PAGE_SIZE} total={filtered.length} params={params} />
+        <Pager page={page} pageSize={pageSize} total={filtered.length} params={params} pageSizeOptions={BOOK_CARD_PAGE_SIZES} />
       </div>
     </>
   );

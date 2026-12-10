@@ -71,7 +71,7 @@ function PaginationLink({ className, isActive, href, ...props }: PaginationLinkP
       data-active={isActive}
       className={cn(
         LINK_BASE,
-        isActive ? "bg-brand-tint font-semibold text-brand-text" : "text-ink hover:bg-app",
+        isActive ? "bg-brand font-semibold !text-white hover:bg-brand-hover" : "text-ink hover:bg-app",
         className,
       )}
       {...props}
@@ -81,17 +81,15 @@ function PaginationLink({ className, isActive, href, ...props }: PaginationLinkP
 
 function PaginationPrevious({ className, ...props }: React.ComponentProps<typeof PaginationLink>) {
   return (
-    <PaginationLink aria-label="Go to previous page" className={cn("gap-1 pl-2.5", className)} {...props}>
+    <PaginationLink aria-label="Go to previous page" className={cn("px-0", className)} {...props}>
       <ChevronLeftIcon className="size-4" />
-      <span className="hidden sm:inline">Previous</span>
     </PaginationLink>
   )
 }
 
 function PaginationNext({ className, ...props }: React.ComponentProps<typeof PaginationLink>) {
   return (
-    <PaginationLink aria-label="Go to next page" className={cn("gap-1 pr-2.5", className)} {...props}>
-      <span className="hidden sm:inline">Next</span>
+    <PaginationLink aria-label="Go to next page" className={cn("px-0", className)} {...props}>
       <ChevronRightIcon className="size-4" />
     </PaginationLink>
   )
