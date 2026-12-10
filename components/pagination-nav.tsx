@@ -1,5 +1,5 @@
-import { buildPaginationItems } from "@/lib/ui/pagination";
-import { PaginationLinks } from "@/components/pagination-links";
+import { buildPaginationItems, pageSizeParamName } from "@/lib/ui/pagination";
+import { GoToPage, PageSizeSelect, PaginationLinks } from "@/components/pagination-links";
 import {
   Pagination,
   PaginationContent,
@@ -28,25 +28,31 @@ export interface PaginationNavProps {
   paramName?: string;
   /** Set false when the page already shows its own "Showing X of Y" line. */
   showTotal?: boolean;
+  /** Rows-per-page choices (default first). When given, a size box is shown
+   * and writes `pageSize` (or `<paramName>Size`); the page must read it back
+   * with `parsePageSizeParam` and pass the result as `pageSize`. */
+  pageSizeOptions?: readonly number[];
 }
 
-/** `searchParams` -> a `?query=string`, replacing `paramName` with the
- * given value and dropping any empty-string params (same normalization
- * every consumer of this pattern already did locally, e.g. the old
- * per-page `paramsToRecord`). */
-function buildPageHref(
-  searchParams: Record<string, string | string[] | undefined>,
-  page: number,
-  paramName: string,
-): string {
+/** `searchParams` as plain strings, without the page param (the client
+ * controls add it back), dropping empty values. */
+function toQuery(searchParams: Record<string, string | string[] | undefined>, paramName: string): Record<string, string> {
   const record: Record<string, string> = {};
   for (const [key, value] of Object.entries(searchParams)) {
     if (key === paramName) continue;
     const v = Array.isArray(value) ? value[0] : value;
     if (v) record[key] = v;
   }
-  record[paramName] = String(page);
-  return `?${new URLSearchParams(record).toString()}`;
+  return record;
+}
+
+/** The href for one page: every other filter/search param is kept. */
+function buildPageHref(
+  searchParams: Record<string, string | string[] | undefined>,
+  page: number,
+  paramName: string,
+): string {
+  return `?${new URLSearchParams({ ...toQuery(searchParams, paramName), [paramName]: String(page) }).toString()}`;
 }
 
 /**
@@ -62,47 +68,77 @@ function buildPageHref(
  * re-navigate, server-render" convention those pages already used — no
  * client JS, no new fetch, no change to how any page loads its data.
  *
- * Renders nothing at all when there's only one page (or none) — DESIGN.md's
- * "never show a control with nothing useful to do" — matching this
- * feature's own "hide pagination entirely for one page" requirement.
+ * Layout: "Total N" and the rows-per-page box on the left; "Go to" and the
+ * page numbers on the right (wrapping on narrow screens).
+ *
+ * Renders nothing at all when there's only one page (or none) and no size
+ * box to undo — DESIGN.md's "never show a control with nothing useful to
+ * do".
  */
-export function PaginationNav({ page, pageSize, totalCount, searchParams, paramName = "page", showTotal = true }: PaginationNavProps) {
+export function PaginationNav({
+  page,
+  pageSize,
+  totalCount,
+  searchParams,
+  paramName = "page",
+  showTotal = true,
+  pageSizeOptions,
+}: PaginationNavProps) {
   const totalPages = Math.max(1, Math.ceil(totalCount / pageSize));
-  if (totalPages <= 1) {
+  const sizeParam = pageSizeParamName(paramName);
+  // With a rows-per-page box the bar stays while there are more rows than
+  // the smallest size, so a bigger choice can always be taken back.
+  const canResize = Boolean(pageSizeOptions?.length) && totalCount > (pageSizeOptions?.[0] ?? Infinity);
+  if (totalPages <= 1 && !canResize) {
     return null;
   }
 
   const items = buildPaginationItems(page, totalPages);
   const hasPrevious = page > 1;
   const hasNext = page < totalPages;
+  const query = toQuery(searchParams, paramName);
 
   return (
-    <nav aria-label="Results pagination" className="mt-4 flex flex-col items-center gap-2 sm:flex-row sm:justify-between">
-      {showTotal && <p className="text-sm text-muted">{totalCount} total</p>}
-      <PaginationLinks>
-      <Pagination className="mx-0 w-auto justify-end">
-        <PaginationContent>
-          <PaginationItem>
-            <PaginationPrevious href={hasPrevious ? buildPageHref(searchParams, page - 1, paramName) : undefined} />
-          </PaginationItem>
-          {items.map((item, index) =>
-            item === "ellipsis" ? (
-              <PaginationItem key={`ellipsis-${index}`}>
-                <PaginationEllipsis />
-              </PaginationItem>
-            ) : (
-              <PaginationItem key={item}>
-                <PaginationLink href={buildPageHref(searchParams, item, paramName)} isActive={item === page}>
-                  {item}
-                </PaginationLink>
-              </PaginationItem>
-            ),
+    <nav aria-label="Results pagination" className="mt-4">
+      <PaginationLinks className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+        <div className="flex flex-wrap items-center gap-3">
+          {showTotal && (
+            <p className="text-sm text-muted">
+              Total <span className="font-semibold text-ink tabular-nums">{totalCount.toLocaleString("en-US")}</span>
+            </p>
           )}
-          <PaginationItem>
-            <PaginationNext href={hasNext ? buildPageHref(searchParams, page + 1, paramName) : undefined} />
-          </PaginationItem>
-        </PaginationContent>
-      </Pagination>
+          {canResize && pageSizeOptions && (
+            <PageSizeSelect query={query} pageParam={paramName} sizeParam={sizeParam} pageSize={pageSize} options={pageSizeOptions} />
+          )}
+        </div>
+        {totalPages > 1 && (
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 max-sm:w-full max-sm:justify-between">
+            <GoToPage query={query} pageParam={paramName} page={page} totalPages={totalPages} />
+            <Pagination className="mx-0 w-auto justify-end">
+              <PaginationContent>
+                <PaginationItem>
+                  <PaginationPrevious href={hasPrevious ? buildPageHref(searchParams, page - 1, paramName) : undefined} />
+                </PaginationItem>
+                {items.map((item, index) =>
+                  item === "ellipsis" ? (
+                    <PaginationItem key={`ellipsis-${index}`}>
+                      <PaginationEllipsis />
+                    </PaginationItem>
+                  ) : (
+                    <PaginationItem key={item}>
+                      <PaginationLink href={buildPageHref(searchParams, item, paramName)} isActive={item === page}>
+                        {item}
+                      </PaginationLink>
+                    </PaginationItem>
+                  ),
+                )}
+                <PaginationItem>
+                  <PaginationNext href={hasNext ? buildPageHref(searchParams, page + 1, paramName) : undefined} />
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
+          </div>
+        )}
       </PaginationLinks>
     </nav>
   );

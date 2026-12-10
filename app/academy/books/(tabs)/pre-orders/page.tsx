@@ -6,8 +6,8 @@ import { PageMessage } from "@/app/academy/_shell/ui";
 import { getPreorderHistory } from "../../books-data";
 import { CARD, EmptyCard, InfoNote, KpiGrid, Pager, SectionHead, paginate, readParams } from "../../books-ui";
 import { formatIsoDate, sumByCurrency } from "../../books-view";
+import { LIST_PAGE_SIZE_OPTIONS, parsePageSizeParam } from "@/lib/ui/pagination";
 
-const PAGE_SIZE = 10;
 
 /**
  * Old pre-orders (read only): the student pre-orders, their payments and
@@ -22,6 +22,7 @@ export default async function OldPreordersPage({ searchParams }: { searchParams:
     return <PageMessage title={result.error.code === "blocked" ? "Access unavailable" : "Access denied"} message={result.error.message} />;
   }
   const params = await searchParams;
+  const pageSize = parsePageSizeParam(params, LIST_PAGE_SIZE_OPTIONS);
   const { page } = readParams(params);
   const { orders, campaigns } = result.overview;
   const campaignName = new Map(campaigns.map((c) => [c.id, c.name]));
@@ -49,7 +50,7 @@ export default async function OldPreordersPage({ searchParams }: { searchParams:
           />
           <h3 className="mb-2 font-bold">Pre-orders</h3>
           <div className={`${CARD} overflow-hidden`}>
-            {paginate(orders, page, PAGE_SIZE).map((o, i) => (
+            {paginate(orders, page, pageSize).map((o, i) => (
               <div key={o.id} className={`grid grid-cols-2 items-center gap-3 px-4 py-3 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_repeat(3,minmax(0,0.8fr))_minmax(0,1fr)] ${i ? "border-t border-border" : ""}`}>
                 <div className="col-span-2 min-w-0 md:col-span-1">
                   <p className="truncate font-semibold">{o.buyerName}</p>
@@ -79,7 +80,7 @@ export default async function OldPreordersPage({ searchParams }: { searchParams:
             ))}
           </div>
           <div className="mt-2">
-            <Pager page={page} pageSize={PAGE_SIZE} total={orders.length} params={params} />
+            <Pager page={page} pageSize={pageSize} total={orders.length} params={params} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} />
           </div>
 
           <h3 className="mb-2 mt-6 font-bold">Payments received</h3>

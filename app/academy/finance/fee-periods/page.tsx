@@ -12,6 +12,7 @@ import { DataTable, NoteBlock, PersonCell, ROW_BTN, ROW_BTN_PRIMARY, rtTd, rtTh 
 import { ChipParamFilter, FilterBar, SearchField } from "@/app/academy/_shell/filter-controls";
 import { Icon } from "@/app/academy/_shell/icons";
 import { PaginationNav } from "@/components/pagination-nav";
+import { LIST_PAGE_SIZE_OPTIONS, parsePageSizeParam } from "@/lib/ui/pagination";
 import { ChangeFeeButton } from "./change-fee";
 
 const STATUSES: EnrollmentPaymentStatus[] = ["overdue", "partially_paid", "unpaid", "paid"];
@@ -40,8 +41,9 @@ export default async function FeePeriodsPage({
   const status = STATUSES.includes(get("status") as EnrollmentPaymentStatus) ? (get("status") as EnrollmentPaymentStatus) : undefined;
   const pageParam = Number.parseInt(get("page"), 10);
   const page = Number.isFinite(pageParam) && pageParam > 0 ? pageParam : 1;
+  const pageSize = parsePageSizeParam(params);
 
-  const result = await listFeePeriodOverview(context, { searchTerm: q || undefined, status, page });
+  const result = await listFeePeriodOverview(context, { searchTerm: q || undefined, status, page, pageSize });
   if (!result.ok) {
     return <PageMessage title={result.error.code === "blocked" ? "Access unavailable" : "Access denied"} message={result.error.message} />;
   }
@@ -78,7 +80,7 @@ export default async function FeePeriodsPage({
       ) : (
         <DataTable
           stackBelow={1040}
-          footer={<PaginationNav page={result.page} pageSize={result.pageSize} totalCount={result.totalCount} searchParams={params} />}
+          footer={<PaginationNav page={result.page} pageSize={result.pageSize} totalCount={result.totalCount} searchParams={params} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} />}
         >
           <thead>
             <tr>

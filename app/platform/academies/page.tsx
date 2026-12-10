@@ -9,9 +9,8 @@ import { formatDate } from "@/lib/ui/date";
 import { approvalLabel, approvalTone, subscriptionLabel, subscriptionTone } from "../_shared/status";
 import { Icon } from "@/app/academy/_shell/icons";
 import { PaginationNav } from "@/components/pagination-nav";
-import { LIST_PAGE_SIZE_MAX, parsePageParam } from "@/lib/ui/pagination";
+import { LIST_PAGE_SIZE_OPTIONS, parsePageParam, parsePageSizeParam } from "@/lib/ui/pagination";
 
-const PAGE_SIZE = LIST_PAGE_SIZE_MAX;
 
 // "approveAcademy" is in UNGRANTABLE_CAPABILITIES (lib/auth/permissions.ts),
 // so hasPermission() returns true here only for platform_owner. DESIGN.md
@@ -50,11 +49,12 @@ export default async function AcademiesPage({
   // `listAcademies()` itself is untouched and still used where it must
   // keep returning every row (e.g. lib/academies/onboarding-checklist.ts).
   const params = await searchParams;
+  const pageSize = parsePageSizeParam(params, LIST_PAGE_SIZE_OPTIONS);
   const page = parsePageParam(params);
-  const { academies, totalCount } = await listAcademiesPage({ page, pageSize: PAGE_SIZE });
+  const { academies, totalCount } = await listAcademiesPage({ page, pageSize: pageSize });
 
-  const from = totalCount === 0 ? 0 : (page - 1) * PAGE_SIZE + 1;
-  const to = Math.min(page * PAGE_SIZE, totalCount);
+  const from = totalCount === 0 ? 0 : (page - 1) * pageSize + 1;
+  const to = Math.min(page * pageSize, totalCount);
 
   // Design P02: name and slug together, two independent badges (approval,
   // subscription), plan, branches and created date. Owner only; no search,
@@ -127,7 +127,7 @@ export default async function AcademiesPage({
         <p className="text-[13px] text-muted">
           {totalCount > 0 ? `Showing ${from}–${to} of ${totalCount.toLocaleString("en-US")}` : ""}
         </p>
-        <PaginationNav page={page} pageSize={PAGE_SIZE} totalCount={totalCount} searchParams={params} />
+        <PaginationNav page={page} pageSize={pageSize} totalCount={totalCount} searchParams={params} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} />
       </div>
     </div>
   );

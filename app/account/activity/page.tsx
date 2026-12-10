@@ -7,6 +7,7 @@ import { Badge, EmptyState, PageHeader } from "@/app/academy/_shell/ui";
 import { ClearFilters, DateParamField, FilterBar, FilterDropdown, SearchField } from "@/app/academy/_shell/filter-controls";
 import { Icon } from "@/app/academy/_shell/icons";
 import { PaginationNav } from "@/components/pagination-nav";
+import { LIST_PAGE_SIZE_OPTIONS, parsePageSizeParam } from "@/lib/ui/pagination";
 import { ACCOUNT_WRAP, AccountTabs, notificationsHrefFor } from "../account-tabs";
 
 const WHEN = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", hour: "2-digit", minute: "2-digit", hourCycle: "h23" });
@@ -50,6 +51,7 @@ export default async function MyActivityPage({
   const createdTo = get("createdTo");
   const pageParam = Number.parseInt(get("page"), 10);
   const page = Number.isFinite(pageParam) && pageParam > 0 ? pageParam : 1;
+  const pageSize = parsePageSizeParam(params);
   const filtered = Boolean(action || result || createdFrom || createdTo);
 
   const [response, access] = await Promise.all([
@@ -61,7 +63,7 @@ export default async function MyActivityPage({
         // Inclusive "to" day: up to the end of that day.
         createdTo: createdTo ? new Date(`${createdTo}T23:59:59.999Z`) : undefined,
       },
-      { page },
+      { page, pageSize },
     ),
     context.platformRole ? Promise.resolve(null) : checkAcademyAccessForContext(context),
   ]);
@@ -124,9 +126,7 @@ export default async function MyActivityPage({
           <p className="mb-4 text-[13px] text-muted">
             Showing {response.data.rows.length} of {response.data.totalCount}.
           </p>
-          {response.data.totalCount > response.data.pageSize && (
-            <PaginationNav page={response.data.page} pageSize={response.data.pageSize} totalCount={response.data.totalCount} searchParams={params} />
-          )}
+          <PaginationNav page={response.data.page} pageSize={response.data.pageSize} totalCount={response.data.totalCount} searchParams={params} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} />
         </>
       )}
     </div>

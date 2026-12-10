@@ -5,9 +5,8 @@ import { listAcademyUsageOverviewPage, USAGE_VIEW_CAPABILITY } from "@/lib/subsc
 import { UsageManager } from "./usage-manager";
 import { PAGE_WRAP, PageHeader, PageMessage } from "@/app/academy/_shell/ui";
 import { PaginationNav } from "@/components/pagination-nav";
-import { LIST_PAGE_SIZE_MAX, parsePageParam } from "@/lib/ui/pagination";
+import { LIST_PAGE_SIZE_OPTIONS, parsePageParam, parsePageSizeParam } from "@/lib/ui/pagination";
 
-const PAGE_SIZE = LIST_PAGE_SIZE_MAX;
 
 // PLAN.md Item 29 / DESIGN.md §7: "/platform/usage | A | Per-academy usage
 // bars vs. plan limits; over-limit rows visually flagged even though this
@@ -44,8 +43,9 @@ export default async function PlatformUsagePage({
   // paginates the driving academies query in SQL and scopes the
   // subscription/usage lookups to just this page's academies.
   const params = await searchParams;
+  const pageSize = parsePageSizeParam(params, LIST_PAGE_SIZE_OPTIONS);
   const page = parsePageParam(params);
-  const { rows, totalCount } = await listAcademyUsageOverviewPage(page, PAGE_SIZE);
+  const { rows, totalCount } = await listAcademyUsageOverviewPage(page, pageSize);
 
   return (
     <div className={PAGE_WRAP}>
@@ -54,7 +54,7 @@ export default async function PlatformUsagePage({
         description="Allowance snapshot per academy. Creating records always checks live allowances, not this snapshot."
       />
       <UsageManager rows={rows} />
-      <PaginationNav page={page} pageSize={PAGE_SIZE} totalCount={totalCount} searchParams={params} />
+      <PaginationNav page={page} pageSize={pageSize} totalCount={totalCount} searchParams={params} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} />
     </div>
   );
 }

@@ -7,10 +7,9 @@ import { PAGE_WRAP, PageHeader, PageMessage } from "@/app/academy/_shell/ui";
 import { TabLinks } from "@/app/academy/_shell/page-blocks";
 import { ClearFilters, FilterBar, FilterDropdown, SearchField } from "@/app/academy/_shell/filter-controls";
 import { PaginationNav } from "@/components/pagination-nav";
-import { LIST_PAGE_SIZE_MAX, parsePageParam } from "@/lib/ui/pagination";
+import { LIST_PAGE_SIZE_OPTIONS, parsePageParam, parsePageSizeParam } from "@/lib/ui/pagination";
 
 const STAFF_MANAGE_CAPABILITY = "platform.staff.manage";
-const PAGE_SIZE = LIST_PAGE_SIZE_MAX;
 
 const TABS = ["active", "archived", "all"] as const;
 type Tab = (typeof TABS)[number];
@@ -55,6 +54,7 @@ export default async function PlatformStaffPage({
   }
 
   const params = await searchParams;
+  const pageSize = parsePageSizeParam(params, LIST_PAGE_SIZE_OPTIONS);
   const tabParam = one(params.tab);
   const tab: Tab = (TABS as readonly string[]).includes(tabParam) ? (tabParam as Tab) : "active";
   const roleParam = one(params.role);
@@ -82,8 +82,8 @@ export default async function PlatformStaffPage({
       (!q || account.email.includes(q) || (account.fullName ?? "").toLowerCase().includes(q)),
   );
   const totalCount = filtered.length;
-  const offset = (page - 1) * PAGE_SIZE;
-  const staff = filtered.slice(offset, offset + PAGE_SIZE);
+  const offset = (page - 1) * pageSize;
+  const staff = filtered.slice(offset, offset + pageSize);
 
   return (
     <div className={PAGE_WRAP}>
@@ -130,7 +130,7 @@ export default async function PlatformStaffPage({
         tab={tab}
         ungrantableCapabilities={[...UNGRANTABLE_CAPABILITIES]}
       />
-      <PaginationNav page={page} pageSize={PAGE_SIZE} totalCount={totalCount} searchParams={params} />
+      <PaginationNav page={page} pageSize={pageSize} totalCount={totalCount} searchParams={params} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} />
     </div>
   );
 }

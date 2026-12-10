@@ -14,9 +14,8 @@ import { ChipParamFilter, ClearFilters, FilterBar, FilterDropdown, SearchField }
 import { Icon } from "@/app/academy/_shell/icons";
 import { PaginationNav } from "@/components/pagination-nav";
 import { CancelCertificateButton, IssueCertificateButton, VerifyCertificateCard, type CertificateBatchOption } from "./certificates-client";
-import { LIST_PAGE_SIZE_MAX } from "@/lib/ui/pagination";
+import { LIST_PAGE_SIZE_OPTIONS, parsePageSizeParam } from "@/lib/ui/pagination";
 
-const PAGE_SIZE = LIST_PAGE_SIZE_MAX;
 
 /**
  * Certificates (design A17): verify a code the way the public page does,
@@ -80,6 +79,7 @@ export default async function AcademyCertificatesPage({
   const courseById = new Map(courseRows.map((row) => [row.id, row]));
 
   const params = await searchParams;
+  const pageSize = parsePageSizeParam(params, LIST_PAGE_SIZE_OPTIONS);
   const get = (key: string) => {
     const value = params[key];
     return (Array.isArray(value) ? value[0] : value)?.trim() ?? "";
@@ -106,7 +106,7 @@ export default async function AcademyCertificatesPage({
   const filtered = base
     .filter((c) => !status || c.status === status)
     .sort((a, b) => b.issuedAt.getTime() - a.issuedAt.getTime());
-  const rows = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+  const rows = filtered.slice((page - 1) * pageSize, page * pageSize);
   const years = [...new Set(certificates.map((c) => yearOf(c.issuedAt)))].sort().reverse();
 
   let studentOptions: { id: string; fullName: string; studentNumber: string; phone: string | null }[] = [];
@@ -203,7 +203,7 @@ export default async function AcademyCertificatesPage({
       ) : (
         <DataTable
           stackBelow={900}
-          footer={<PaginationNav page={page} pageSize={PAGE_SIZE} totalCount={filtered.length} searchParams={params} />}
+          footer={<PaginationNav page={page} pageSize={pageSize} totalCount={filtered.length} searchParams={params} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} />}
         >
           <thead>
             <tr>

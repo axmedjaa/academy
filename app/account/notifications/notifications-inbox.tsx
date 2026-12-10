@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
 import { getAuthContext } from "@/lib/auth/auth-context";
 import { listNotificationsForUser, MAX_BULK_MARK_READ_IDS } from "@/lib/notifications/list-notifications";
-import { LIST_PAGE_SIZE_MAX, parsePageParam } from "@/lib/ui/pagination";
+import { LIST_PAGE_SIZE_OPTIONS, parsePageParam, parsePageSizeParam } from "@/lib/ui/pagination";
 import { PaginationNav } from "@/components/pagination-nav";
 import { PageHeader } from "@/app/academy/_shell/ui";
 import { ACCOUNT_WRAP, AccountTabs } from "../account-tabs";
@@ -37,9 +37,10 @@ export async function NotificationsInbox({
   const all = await listNotificationsForUser(context, {});
   const unread = all.filter((n) => n.readAt === null);
   const matching = unreadOnly ? unread : all;
-  const lastPage = Math.max(1, Math.ceil(matching.length / LIST_PAGE_SIZE_MAX));
+  const pageSize = parsePageSizeParam(params);
+  const lastPage = Math.max(1, Math.ceil(matching.length / pageSize));
   const page = Math.min(parsePageParam(params), lastPage);
-  const shown = matching.slice((page - 1) * LIST_PAGE_SIZE_MAX, page * LIST_PAGE_SIZE_MAX);
+  const shown = matching.slice((page - 1) * pageSize, page * pageSize);
 
   return (
     <div className={ACCOUNT_WRAP}>
@@ -51,10 +52,10 @@ export async function NotificationsInbox({
         unreadOnly={unreadOnly}
         unreadCount={unread.length}
         allUnreadIds={unread.slice(0, MAX_BULK_MARK_READ_IDS).map((n) => n.id)}
-        firstIndex={(page - 1) * LIST_PAGE_SIZE_MAX}
+        firstIndex={(page - 1) * pageSize}
         total={matching.length}
       />
-      <PaginationNav page={page} pageSize={LIST_PAGE_SIZE_MAX} totalCount={matching.length} searchParams={params} />
+      <PaginationNav page={page} pageSize={pageSize} totalCount={matching.length} searchParams={params} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} />
     </div>
   );
 }

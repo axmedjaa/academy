@@ -6,10 +6,9 @@ import { CreatePlanButton, PlansManager } from "./plans-manager";
 import { PAGE_WRAP, PageHeader, PageMessage } from "@/app/academy/_shell/ui";
 import { NoteBlock } from "@/app/academy/_shell/page-blocks";
 import { PaginationNav } from "@/components/pagination-nav";
-import { LIST_PAGE_SIZE_MAX, parsePageParam } from "@/lib/ui/pagination";
+import { LIST_PAGE_SIZE_OPTIONS, parsePageParam, parsePageSizeParam } from "@/lib/ui/pagination";
 
 const PLANS_MANAGE_CAPABILITY = "plans.manage";
-const PAGE_SIZE = LIST_PAGE_SIZE_MAX;
 
 // PLAN.md Item 22 / DESIGN.md §8: "/platform/plans... Entirely absent for
 // platform_admin regardless of grants (§5)." Gated exactly like
@@ -47,11 +46,12 @@ export default async function PlatformPlansPage({
   // itself is untouched for its other caller (the academy registration
   // plan picker, which still needs every row).
   const params = await searchParams;
+  const pageSize = parsePageSizeParam(params, LIST_PAGE_SIZE_OPTIONS);
   const page = parsePageParam(params);
   // Design P06 filter bar (search, status, price) as URL params, applied
   // in SQL so paging, refresh and links keep them.
   const filters = parsePlanFilters(params);
-  const { plans, totalCount, overallCount } = await listFilteredSubscriptionPlansPage(filters, page, PAGE_SIZE);
+  const { plans, totalCount, overallCount } = await listFilteredSubscriptionPlansPage(filters, page, pageSize);
   const subscriberCounts = await getPlanSubscriberCounts(plans.map((plan) => plan.id));
   const filtersActive = Object.keys(filters).length > 0;
 
@@ -66,12 +66,12 @@ export default async function PlatformPlansPage({
         plans={plans}
         subscriberCounts={subscriberCounts}
         filtersActive={filtersActive}
-        canReorder={!filtersActive && page === 1 && totalCount <= PAGE_SIZE}
+        canReorder={!filtersActive && page === 1 && totalCount <= pageSize}
         matchingCount={totalCount}
         overallCount={overallCount}
       />
       <div className="mb-4">
-        <PaginationNav page={page} pageSize={PAGE_SIZE} totalCount={totalCount} searchParams={params} showTotal={false} />
+        <PaginationNav page={page} pageSize={pageSize} totalCount={totalCount} searchParams={params} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} showTotal={false} />
       </div>
       <NoteBlock>
         Plans are never deleted. Changing a plan&apos;s limits or features applies at once to every academy on it; lowering a limit

@@ -6,8 +6,10 @@ import { getBooksOverview } from "../books-data";
 import { GatedAction, BookCard, ToggleParam } from "../books-sections";
 import { BTN_SECONDARY, EmptyCard, Pager, paginate, readParams } from "../books-ui";
 import { plural } from "../books-view";
+import { parsePageSizeParam } from "@/lib/ui/pagination";
 
-const PAGE_SIZE = 6;
+/** Rows-per-page choices for this card grid (three cards a row). */
+const BOOK_CARD_PAGE_SIZES = [6, 12, 24] as const;
 
 /**
  * Books (design B01, step 1): the catalogue as cards with cover, subject
@@ -24,6 +26,7 @@ export default async function AcademyBooksPage({ searchParams }: { searchParams:
     return <PageMessage title={booksResult.error.code === "blocked" ? "Access unavailable" : "Access denied"} message={booksResult.error.message} />;
   }
   const params = await searchParams;
+  const pageSize = parsePageSizeParam(params, BOOK_CARD_PAGE_SIZES);
   const { get, page } = readParams(params);
   const q = get("q").toLowerCase();
   const subject = get("subject");
@@ -39,7 +42,7 @@ export default async function AcademyBooksPage({ searchParams }: { searchParams:
     .filter((b) => !cls || b.classLevel === cls)
     .filter((b) => !q || [b.name, b.subject ?? "", b.author ?? "", b.isbn ?? ""].some((f) => f.toLowerCase().includes(q)))
     .sort((a, b) => (a.status === b.status ? a.name.localeCompare(b.name) : a.status === "active" ? -1 : 1));
-  const visible = paginate(rows, page, PAGE_SIZE);
+  const visible = paginate(rows, page, pageSize);
 
   return (
     <>
@@ -86,7 +89,7 @@ export default async function AcademyBooksPage({ searchParams }: { searchParams:
         </div>
       )}
       <div className="mt-4">
-        <Pager page={page} pageSize={PAGE_SIZE} total={rows.length} params={params} />
+        <Pager page={page} pageSize={pageSize} total={rows.length} params={params} pageSizeOptions={BOOK_CARD_PAGE_SIZES} />
       </div>
     </>
   );

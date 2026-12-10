@@ -11,6 +11,7 @@ import { AdmissionsList } from "./admissions-list";
 import { PAGE_WRAP, PageMessage } from "@/app/academy/_shell/ui";
 import { ClearFilters, FilterBar, FilterDropdown, SearchField } from "@/app/academy/_shell/filter-controls";
 import { PaginationNav } from "@/components/pagination-nav";
+import { LIST_PAGE_SIZE_OPTIONS, parsePageSizeParam } from "@/lib/ui/pagination";
 
 /**
  * PLAN.md Item 39: `/academy/admissions` — admissions view, distinct from
@@ -51,11 +52,12 @@ export default async function AcademyAdmissionsPage({
   const searchTerm = get("q");
   const pageParam = Number.parseInt(get("page"), 10);
   const page = Number.isFinite(pageParam) && pageParam > 0 ? pageParam : 1;
+  const pageSize = parsePageSizeParam(params);
 
   const result = await getAdmissionsView(
     context,
     { branchId: branchId || undefined, searchTerm: searchTerm || undefined },
-    { page },
+    { page, pageSize },
   );
 
   if (!result.ok) {
@@ -144,7 +146,7 @@ export default async function AcademyAdmissionsPage({
         }
       />
 
-      <PaginationNav page={data.page} pageSize={data.pageSize} totalCount={data.totalCount} searchParams={params} />
+      <PaginationNav page={data.page} pageSize={data.pageSize} totalCount={data.totalCount} searchParams={params} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} />
     </div>
   );
 }

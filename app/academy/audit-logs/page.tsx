@@ -10,6 +10,7 @@ import { DataTable, NoteBlock, rtTh } from "@/app/academy/_shell/page-blocks";
 import { ChipParamFilter, ClearFilters, DateParamField, FilterBar, FilterDropdown } from "@/app/academy/_shell/filter-controls";
 import { Icon } from "@/app/academy/_shell/icons";
 import { PaginationNav } from "@/components/pagination-nav";
+import { LIST_PAGE_SIZE_OPTIONS, parsePageSizeParam } from "@/lib/ui/pagination";
 import { AuditLogExportButton } from "./audit-log-export-button";
 import { AuditRows } from "./audit-rows";
 
@@ -39,6 +40,7 @@ export default async function AcademyAuditLogsPage({
   const createdTo = get("createdTo");
   const pageParam = Number.parseInt(get("page"), 10);
   const page = Number.isFinite(pageParam) && pageParam > 0 ? pageParam : 1;
+  const pageSize = parsePageSizeParam(params);
 
   const response = await getAuditLogsForOwnAcademy(
     {
@@ -48,7 +50,7 @@ export default async function AcademyAuditLogsPage({
       createdFrom: createdFrom ? new Date(`${createdFrom}T00:00:00`) : undefined,
       createdTo: createdTo ? new Date(`${createdTo}T23:59:59.999`) : undefined,
     },
-    { page },
+    { page, pageSize },
   );
   if (!response.ok) {
     return <PageMessage title="Access denied" message={response.error.message} />;
@@ -123,6 +125,7 @@ export default async function AcademyAuditLogsPage({
               pageSize={response.data.pageSize}
               totalCount={response.data.totalCount}
               searchParams={params}
+              pageSizeOptions={LIST_PAGE_SIZE_OPTIONS}
             />
           }
         >

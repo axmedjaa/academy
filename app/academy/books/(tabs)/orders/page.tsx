@@ -8,8 +8,8 @@ import { getBooksOverview } from "../../books-data";
 import { GatedAction, ToneBadge } from "../../books-sections";
 import { CARD, EmptyCard, KpiGrid, Pager, SectionHead, paginate, readParams } from "../../books-ui";
 import { BUYER_TYPE_LABEL, buyerOrderStatusBadge, formatIsoDate, issueBadge, issueStatusOf, orderNo, orderPaymentBadge, plural, sumByCurrency } from "../../books-view";
+import { LIST_PAGE_SIZE_OPTIONS, parsePageSizeParam } from "@/lib/ui/pagination";
 
-const PAGE_SIZE = 10;
 const PAYMENT_STATUSES: BookOrderPaymentStatus[] = ["unpaid", "partially_paid", "paid"];
 
 /**
@@ -28,6 +28,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
     return <PageMessage title={ordersResult.error.code === "blocked" ? "Access unavailable" : "Access denied"} message={ordersResult.error.message} />;
   }
   const params = await searchParams;
+  const pageSize = parsePageSizeParam(params, LIST_PAGE_SIZE_OPTIONS);
   const { get, page } = readParams(params);
   const q = get("q").toLowerCase().replace(/^#/, "");
   const type = get("type");
@@ -102,7 +103,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
         )
       ) : (
         <div className={`${CARD} overflow-hidden`}>
-          {paginate(rows, page, PAGE_SIZE).map((o, i) => (
+          {paginate(rows, page, pageSize).map((o, i) => (
             <Link
               key={o.id}
               href={`/academy/books/orders/${o.id}`}
@@ -144,7 +145,7 @@ export default async function OrdersPage({ searchParams }: { searchParams: Promi
         </div>
       )}
       <div className="mt-2">
-        <Pager page={page} pageSize={PAGE_SIZE} total={rows.length} params={params} />
+        <Pager page={page} pageSize={pageSize} total={rows.length} params={params} pageSizeOptions={LIST_PAGE_SIZE_OPTIONS} />
       </div>
     </>
   );

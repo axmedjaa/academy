@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildPaginationItems, parsePageParam } from "./pagination";
+import { buildPaginationItems, LIST_PAGE_SIZE_MAX, LIST_PAGE_SIZE_OPTIONS, pageSizeParamName, parsePageParam, parsePageSizeParam } from "./pagination";
 
 describe("parsePageParam", () => {
   it("defaults to 1 when there is no page param", () => {
@@ -54,5 +54,35 @@ describe("buildPaginationItems", () => {
   it("clamps an out-of-range current page instead of producing invalid items", () => {
     expect(buildPaginationItems(999, 10)).toEqual([1, "ellipsis", 9, 10]);
     expect(buildPaginationItems(0, 10)).toEqual([1, 2, "ellipsis", 10]);
+  });
+});
+
+describe("parsePageSizeParam", () => {
+  it("defaults to the first option when there is no size param", () => {
+    expect(parsePageSizeParam({})).toBe(10);
+  });
+
+  it("accepts any offered size", () => {
+    expect(parsePageSizeParam({ pageSize: "20" })).toBe(20);
+    expect(parsePageSizeParam({ pageSize: "50" })).toBe(50);
+  });
+
+  it.each(["7", "1000", "0", "-10", "abc", ""])("falls back to the default for a size that isn't offered %j", (value) => {
+    expect(parsePageSizeParam({ pageSize: value })).toBe(10);
+  });
+
+  it("uses a list's own options", () => {
+    expect(parsePageSizeParam({ pageSize: "12" }, [6, 12, 24])).toBe(12);
+    expect(parsePageSizeParam({ pageSize: "10" }, [6, 12, 24])).toBe(6);
+  });
+
+  it("reads the size param that belongs to a custom page param", () => {
+    expect(pageSizeParamName()).toBe("pageSize");
+    expect(pageSizeParamName("chargesPage")).toBe("chargesPageSize");
+    expect(parsePageSizeParam({ chargesPageSize: "20", pageSize: "50" }, LIST_PAGE_SIZE_OPTIONS, "chargesPage")).toBe(20);
+  });
+
+  it("never offers more rows than the list maximum", () => {
+    expect(Math.max(...LIST_PAGE_SIZE_OPTIONS)).toBeLessThanOrEqual(LIST_PAGE_SIZE_MAX);
   });
 });
