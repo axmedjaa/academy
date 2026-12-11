@@ -7,6 +7,7 @@ import {
   approveGradeConfig as approveGradeConfigForActor,
   copyGradeConfigurationAsDraft as copyGradeConfigurationAsDraftForActor,
   createGradeConfiguration as createGradeConfigurationForActor,
+  deleteGradeConfiguration as deleteGradeConfigurationForActor,
   rejectGradeConfig as rejectGradeConfigForActor,
   submitGradeConfigForApproval as submitGradeConfigForApprovalForActor,
   updateGradeBands as updateGradeBandsForActor,
@@ -184,6 +185,20 @@ export async function copyGradeConfigAction(gradeConfigurationId: string): Promi
     return { ok: false, error: UNAUTHENTICATED };
   }
   const result = await copyGradeConfigurationAsDraftForActor(context, gradeConfigurationId);
+  if (!result.ok) {
+    return { ok: false, error: result.error };
+  }
+  revalidatePath("/academy/grades");
+  return { ok: true };
+}
+
+/** Delete a draft, approved or retired configuration that no exam result uses (see deleteGradeConfiguration). */
+export async function deleteGradeConfigAction(gradeConfigurationId: string): Promise<GradeConfigLifecycleActionResult> {
+  const context = await getAuthContext();
+  if (!context) {
+    return { ok: false, error: UNAUTHENTICATED };
+  }
+  const result = await deleteGradeConfigurationForActor(context, gradeConfigurationId);
   if (!result.ok) {
     return { ok: false, error: result.error };
   }

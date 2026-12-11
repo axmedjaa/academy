@@ -1,8 +1,8 @@
-import { and, desc, eq, inArray } from "drizzle-orm";
+import { and, count, desc, eq, inArray } from "drizzle-orm";
 import { viewOnlyWithoutAllBranches } from "@/lib/academies/branch-access";
 import { z } from "zod";
 import { db, type DbClient } from "@/lib/db";
-import { approvalRequests, gradeBands, gradeConfigurations } from "@/lib/db/schema";
+import { approvalRequests, examResults, gradeBands, gradeConfigurations } from "@/lib/db/schema";
 import { checkAcademyAccessForContext } from "@/lib/academies/access-gate";
 import {
   ACADEMY_GRADE_BANDS_ACTION,
@@ -13,6 +13,7 @@ import { recordAudit } from "@/lib/audit";
 import type { AuthContext } from "@/lib/auth/auth-context";
 import type { AcademyRole } from "@/lib/auth/roles";
 import { createApprovalRequest, decideApprovalRequest } from "@/lib/academies/approval-requests";
+import { isDeletableGradeConfigStatus } from "@/lib/academies/grade-config-delete-rules";
 
 /**
  * PLAN.md Phase 3, Item 46 — "`grade_configurations`/`grade_bands` +
@@ -361,7 +362,7 @@ async function getLatestApprovalSubmitterMap(
 export type ListGradeConfigurationsResult =
   | {
       ok: true;
-      configurations: (GradeConfigurationRecord & { bands: GradeBandRecord[] })[];
+      configurations: (GradeConfigurationRecord & { bands: GradeBandRecord[]; resultCount: number })[];
       /** Can create/submit/activate (canManage's "full"-or-"manage" gate) — drives
        * whether `/academy/grades` shows Create/Submit/Activate controls at all. */
       canManage: boolean;
@@ -397,12 +398,23 @@ export async function listGradeConfigurations(
   for (const band of bandRows) {
     bandsByConfig.set(band.gradeConfigurationId, [...(bandsByConfig.get(band.gradeConfigurationId) ?? []), toBandRecord(band)]);
   }
+  // How many exam results each configuration graded — a used one can't be deleted.
+  const resultCountRows =
+    rows.length === 0
+      ? []
+      : await db
+          .select({ gradeConfigurationId: examResults.gradeConfigurationId, value: count() })
+          .from(examResults)
+          .where(inArray(examResults.gradeConfigurationId, rows.map((row) => row.id)))
+          .groupBy(examResults.gradeConfigurationId);
+  const resultCountByConfig = new Map(resultCountRows.map((row) => [row.gradeConfigurationId, row.value]));
 
   return {
     ok: true,
     configurations: rows.map((row) => ({
       ...toConfigRecord(row),
       submittedBy: submitterByConfigId.get(row.id) ?? null,
+      resultCount: resultCountByConfig.get(row.id) ?? 0,
       bands: (bandsByConfig.get(row.id) ?? []).sort((a, b) => b.minMark - a.minMark),
     })),
     canManage: canManage(permissionLevel),
@@ -568,6 +580,129 @@ export async function copyGradeConfigurationAsDraft(
 
   if (!result) return { ok: false, error: NOT_FOUND };
   return { ok: true, configuration: toConfigRecord(result) };
+}
+
+/**
+ * Postgres foreign_key_violation (23503), same double-wrapped detection as
+ * `isExclusionViolation` above. Fires when an exam result was saved against
+ * the configuration between the in-use check and the delete.
+ */
+function isForeignKeyViolation(err: unknown): boolean {
+  if (typeof err !== "object" || err === null) return false;
+  if ((err as { code?: unknown }).code === "23503") return true;
+  const cause = (err as { cause?: unknown }).cause;
+  return (
+    typeof cause === "object" && cause !== null && (cause as { code?: unknown }).code === "23503"
+  );
+}
+
+function inUseError(resultCount: number): GradeConfigActionError {
+  return {
+    code: "conflict",
+    message: `This configuration grades ${resultCount} exam result${resultCount === 1 ? "" : "s"}, so it can't be deleted.`,
+  };
+}
+
+export type DeleteGradeConfigurationResult = { ok: true } | { ok: false; error: GradeConfigActionError };
+
+/**
+ * Permanently deletes a configuration and its bands. Allowed for a draft
+ * (including one sent back by a rejection), an approved-but-never-active
+ * one, and a retired one — but never while any exam result points at it:
+ * results keep the configuration they were graded with (certificates and
+ * corrections re-read its bands), so a used configuration stays forever.
+ * Its approval requests go with it; the audit entry keeps the name and
+ * bands that were deleted.
+ */
+export async function deleteGradeConfiguration(
+  actorContext: AuthContext,
+  gradeConfigurationId: string,
+): Promise<DeleteGradeConfigurationResult> {
+  const resolved = await resolveGradeConfigAccess(actorContext);
+  if (!resolved.ok) return resolved;
+  const { academyId, membershipRole, permissionLevel } = resolved.access;
+
+  if (!canManage(permissionLevel)) {
+    return { ok: false, error: FORBIDDEN };
+  }
+  const parsedId = z.string().uuid().safeParse(gradeConfigurationId);
+  if (!parsedId.success) {
+    return { ok: false, error: NOT_FOUND };
+  }
+
+  try {
+    const result = await db.transaction(async (tx) => {
+      // FOR UPDATE: a result being saved against this configuration takes a
+      // key-share lock on it, so the two wait for each other instead of racing.
+      const [config] = await tx
+        .select()
+        .from(gradeConfigurations)
+        .where(and(eq(gradeConfigurations.id, gradeConfigurationId), eq(gradeConfigurations.academyId, academyId)))
+        .limit(1)
+        .for("update");
+      if (!config) return { kind: "not_found" as const };
+      if (!isDeletableGradeConfigStatus(config.status)) {
+        return { kind: "invalid_state" as const, status: config.status };
+      }
+
+      const [{ value: resultCount }] = await tx
+        .select({ value: count() })
+        .from(examResults)
+        .where(eq(examResults.gradeConfigurationId, config.id));
+      if (resultCount > 0) return { kind: "in_use" as const, resultCount };
+
+      const bands = await tx.select().from(gradeBands).where(eq(gradeBands.gradeConfigurationId, config.id));
+      await tx.delete(gradeBands).where(eq(gradeBands.gradeConfigurationId, config.id));
+      await tx
+        .delete(approvalRequests)
+        .where(
+          and(
+            eq(approvalRequests.academyId, academyId),
+            eq(approvalRequests.entityType, "grade_configuration"),
+            eq(approvalRequests.entityId, config.id),
+          ),
+        );
+      await tx.delete(gradeConfigurations).where(eq(gradeConfigurations.id, config.id));
+
+      await recordAudit(
+        {
+          actorUserId: actorContext.userId,
+          actorRole: membershipRole,
+          academyId,
+          action: "deleteGradeConfiguration",
+          entityType: "grade_configuration",
+          entityId: config.id,
+          before: { ...toConfigRecord(config), bands: bands.map(toBandRecord) },
+        },
+        tx,
+      );
+      return { kind: "ok" as const };
+    });
+
+    if (result.kind === "not_found") return { ok: false, error: NOT_FOUND };
+    if (result.kind === "in_use") return { ok: false, error: inUseError(result.resultCount) };
+    if (result.kind === "invalid_state") {
+      return {
+        ok: false,
+        error: {
+          code: "invalid_state",
+          message:
+            result.status === "active"
+              ? "The active configuration can't be deleted. Make another one active first."
+              : "A configuration waiting for approval can't be deleted. Reject it first.",
+        },
+      };
+    }
+    return { ok: true };
+  } catch (err) {
+    if (isForeignKeyViolation(err)) {
+      return {
+        ok: false,
+        error: { code: "conflict", message: "This configuration is now used by exam results, so it can't be deleted." },
+      };
+    }
+    throw err;
+  }
 }
 
 export type UpdateGradeBandsResult =
