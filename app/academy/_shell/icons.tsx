@@ -382,6 +382,13 @@ const ICONS: Record<string, (props: IconProps) => React.ReactElement> = {
       <path d="m3 7 9 6 9-6" />
     </Base>
   ),
+  trash: (props) => (
+    <Base {...props}>
+      <path d="M4 7h16M10 11v6M14 11v6" />
+      <path d="M6 7l1 12.5A1.5 1.5 0 0 0 8.5 21h7a1.5 1.5 0 0 0 1.5-1.5L18 7" />
+      <path d="M9 7V4.5A1.5 1.5 0 0 1 10.5 3h3A1.5 1.5 0 0 1 15 4.5V7" />
+    </Base>
+  ),
 };
 
 export function Icon({ name, ...props }: { name: string } & IconProps) {

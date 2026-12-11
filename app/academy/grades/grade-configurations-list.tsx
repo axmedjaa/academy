@@ -7,6 +7,7 @@ import {
   approveGradeConfigAction,
   copyGradeConfigAction,
   createGradeConfiguration,
+  deleteGradeConfigAction,
   rejectGradeConfigAction,
   submitGradeConfigForApprovalAction,
   updateGradeBands,
@@ -14,6 +15,7 @@ import {
   type GradeConfigLifecycleActionResult,
 } from "@/lib/academies/grade-configurations-actions";
 import type { GradeBandRecord, GradeConfigurationRecord } from "@/lib/academies/grade-configurations";
+import { isDeletableGradeConfigStatus } from "@/lib/academies/grade-config-delete-rules";
 import { NETWORK_ERROR_MESSAGE, guardAction } from "@/lib/ui/guard-action";
 import { formatDate } from "@/lib/ui/date";
 import { showErrorToast, showSuccessToast } from "@/lib/ui/toast";
@@ -47,7 +49,7 @@ import {
  * state checks.
  */
 
-type Config = GradeConfigurationRecord & { bands: GradeBandRecord[] };
+type Config = GradeConfigurationRecord & { bands: GradeBandRecord[]; resultCount: number };
 
 const STATUS_TONE: Record<Config["status"], "gray" | "amber" | "blue" | "green" | "slate"> = {
   draft: "gray",
@@ -59,6 +61,8 @@ const STATUS_TONE: Record<Config["status"], "gray" | "amber" | "blue" | "green" 
 
 const ROW_BTN =
   "inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-lg border border-border-strong bg-surface px-3.5 text-[13px] font-semibold text-ink transition-colors duration-150 hover:bg-app disabled:cursor-not-allowed disabled:opacity-50";
+const ROW_BTN_DANGER =
+  "inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-lg border border-danger/40 bg-surface px-3.5 text-[13px] font-semibold text-danger transition-colors duration-150 hover:bg-danger-bg disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:bg-surface";
 const ROW_BTN_PRIMARY =
   "inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-lg bg-brand px-3.5 text-[13px] font-semibold text-white transition-colors duration-150 hover:bg-brand-hover disabled:cursor-not-allowed disabled:opacity-50";
 
@@ -83,6 +87,7 @@ export function GradeConfigurationsList({
   const [bandsFor, setBandsFor] = useState<Config | null>(null);
   const [rejectFor, setRejectFor] = useState<Config | null>(null);
   const [activateFor, setActivateFor] = useState<Config | null>(null);
+  const [deleteFor, setDeleteFor] = useState<Config | null>(null);
 
   function run(action: () => Promise<GradeConfigLifecycleActionResult>, success: string) {
     startPending(async () => {
@@ -232,6 +237,25 @@ export function GradeConfigurationsList({
                           Copy as draft
                         </button>
                       )}
+                      {canManage && isDeletableGradeConfigStatus(config.status) && (
+                        <span
+                          title={
+                            config.resultCount > 0
+                              ? `Used by ${config.resultCount} exam result${config.resultCount === 1 ? "" : "s"}, so it can't be deleted.`
+                              : undefined
+                          }
+                        >
+                          <button
+                            type="button"
+                            className={ROW_BTN_DANGER}
+                            disabled={pending || config.resultCount > 0}
+                            onClick={() => setDeleteFor(config)}
+                          >
+                            <Icon name="trash" width={16} height={16} />
+                            Delete
+                          </button>
+                        </span>
+                      )}
                       {!canManage && !canApprove && <span className="text-muted">View only</span>}
                     </span>
                   </td>
@@ -248,6 +272,28 @@ export function GradeConfigurationsList({
         the configuration they were published under.
       </NoteBlock>
 
+      {canManage && (
+        <ConfirmButton
+          label="Delete"
+          variant="dangerSolid"
+          icon="trash"
+          open={deleteFor !== null}
+          onOpenChange={(open) => !open && setDeleteFor(null)}
+          title={`Delete "${deleteFor?.name ?? ""}"?`}
+          description={
+            <>
+              The configuration and its grade bands are removed. This can&apos;t be undone. The audit log keeps a record of
+              what was deleted.
+            </>
+          }
+          successMessage="Grade configuration deleted."
+          onConfirm={() => (deleteFor ? deleteGradeConfigAction(deleteFor.id) : Promise.resolve({ ok: true }))}
+          onSuccess={() => {
+            setDeleteFor(null);
+            router.refresh();
+          }}
+        />
+      )}
       {canManage && (
         <DesignDialog
           open={createOpen}
